@@ -1,18 +1,9 @@
-collections:
-  writings:
-    output: true
-    permalink: /writings/:name/
-  quotes:
-    output: true
-    permalink: /quotes/:name/
-defaults:
-  - scope:
-      path: ""
-      type: writings
-    values:
-      layout: entry
-  - scope:
-      path: ""
-      type: quotes
-    values:
-      layout: entry
+title: Justin Hedge
+description: Notes and writing by Justin Hedge.
+url: https://justinchedge.com
+baseurl: ""
+markdown: kramdown
+permalink: /:categories/:title/
+plugins:
+  - jekyll-feed
+
