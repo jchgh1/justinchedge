@@ -3,4 +3,18 @@ layout: default
 title: Reading recommendations
 permalink: /reading.html
 ---
-<main><a class="back-link" href="{{ '/' | relative_url }}">[← Home]</a><h1 class="page-title">Reading recommendations</h1><div class="prose"><p>A collection of books, essays, and other things worth reading.</p><ul><li>[Add recommendations here]</li></ul></div></main>
+<main>
+  <a class="back-link" href="{{ '/' | relative_url }}">[Home]</a>
+  <h1 class="page-title">Reading recommendations</h1>
+  <p class="article-excerpt">{{ site.data.books | where: "recommend", true | size }} books marked yes to recommend.</p>
+  <div class="book-search"><input id="book-search" type="search" placeholder="Find a book..." oninput="searchBooks()" aria-label="Find a book"></div>
+  <div class="book-list">
+    {% assign books = site.data.books | sort: "title" %}
+    {% for book in books %}
+      <article class="book-entry">
+        <h2 class="article-title">{{ book.title }}</h2>
+        <div class="book-meta">{{ book.author }}{% if book.recommend %}<span class="recommend-label">Yes to recommend</span>{% endif %}</div>
+      </article>
+    {% endfor %}
+  </div>
+</main>
