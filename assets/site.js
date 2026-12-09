@@ -11,12 +11,6 @@ function searchArticles() {
   });
 }
 
-function searchBooks() {
-  const query = document.getElementById("book-search").value.toLowerCase().trim();
-  document.querySelectorAll("#all-books-view .book-entry").forEach(book => {
-    book.style.display = book.innerText.toLowerCase().includes(query) ? "" : "none";
-  });
-}
 
 function generateNavigation() {
   const grouped = {};
