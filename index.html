@@ -8,11 +8,10 @@ title: Notes
   {% assign sorted_posts = site.posts | sort: "date" | reverse %}
   {% for post in sorted_posts %}
     {% assign post_id = post.date | date: "article-%Y-%m-%d" %}
-    {% if forloop.first %}<article class="article" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}">{% else %}{% if forloop.index == 2 %}<div class="archive-list">{% endif %}<article class="archive-entry" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}">{% endif %}
+    {% if forloop.first %}<article class="article" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}"><a class="article-card-link" href="{{ post.url | relative_url }}">{% else %}{% if forloop.index == 2 %}<div class="archive-list">{% endif %}<article class="archive-entry" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}"><a class="article-card-link" href="{{ post.url | relative_url }}">{% endif %}
       <div class="article-date">{{ post.date | date: "%B %-d, %Y" }}</div>
-      <h2 class="article-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-      {% if forloop.first %}<p class="article-excerpt">{{ post.excerpt | strip_html | strip }}</p><a class="read-link" href="{{ post.url | relative_url }}">[Read]</a>{% endif %}
-    </article>
+      <h2 class="article-title">{{ post.title }}</h2>
+    </a></article>
     {% if forloop.last and forloop.index > 1 %}</div>{% endif %}
   {% else %}<p>No posts yet.</p>{% endfor %}
 </main>
