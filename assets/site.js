@@ -18,13 +18,6 @@ function searchBooks() {
   });
 }
 
-function showBookView(view) {
-  const showAll = view === "all";
-  document.getElementById("recommended-books-view").hidden = showAll;
-  document.getElementById("all-books-view").hidden = !showAll;
-  if (showAll) document.getElementById("book-search").focus();
-}
-
 function generateNavigation() {
   const grouped = {};
   const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
