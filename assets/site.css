@@ -8,3 +8,4 @@
 .book-entry{padding:11px 0;margin:0;border-bottom:1px solid rgba(229,229,229,.2)}.book-line{min-height:24px}.book-date{display:block;width:150px;margin:0;text-align:right;color:rgba(229,229,229,.62)}@media(max-width:480px){.book-entry{padding:10px 0}.book-date{width:105px;font-size:10px}}
 
 .book-list{border-top:1px solid #3a3a3a}.book-entry{padding:14px 0 15px;margin:0;border-bottom:1px solid #3a3a3a;line-height:1.6}.book-line{min-height:25px;justify-content:flex-start}.book-date{display:none}
+.book-list{border-top:0}.book-entry{padding:12px 0 6px;margin:0;border-bottom:0}.book-separator{display:block;width:100%;height:0;border:0;border-top:1px solid #555;margin:0 0 6px;opacity:.9}

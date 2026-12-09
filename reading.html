@@ -14,22 +14,23 @@ permalink: /reading.html
         <article class="book-entry">
           <div class="book-line"><span><span class="book-title">{{ book.title }}</span> <span class="book-author">by {{ book.author }}</span></span></div>
         </article>
+        {% unless forloop.last %}<hr class="book-separator">{% endunless %}
       {% endfor %}
     </div>
   </section>
 
   <section id="all-books" class="all-books-section" aria-label="All books read">
     <h2 class="page-title">All books</h2>
-    <nav class="top-navigation book-navigation" aria-label="Filter books by date"><div id="year-navigation"></div></nav>
     <div class="book-list">
       {% assign all_books = site.data.books | sort: "title" %}
       {% for book in all_books %}
         {% assign book_id = forloop.index | prepend: "book-" %}
-        <article class="book-entry" id="{{ book_id }}"{% if book.date_read %} data-date="{{ book.date_read }}"{% endif %}>
+        <article class="book-entry" id="{{ book_id }}">
           <div class="book-line">
             <span><span class="book-title">{{ book.title }}</span> <span class="book-author">by {{ book.author }}</span></span>
           </div>
         </article>
+        {% unless forloop.last %}<hr class="book-separator">{% endunless %}
       {% endfor %}
     </div>
   </section>
