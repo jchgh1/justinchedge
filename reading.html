@@ -28,7 +28,6 @@ permalink: /reading.html
         <article class="book-entry" id="{{ book_id }}"{% if book.date_read %} data-date="{{ book.date_read }}"{% endif %}>
           <div class="book-line">
             <span><span class="book-title">{{ book.title }}</span> <span class="book-author">by {{ book.author }}</span></span>
-            <span class="book-date">{% if book.date_read %}{{ book.date_read | date: "%B %-d, %Y" }}{% endif %}</span>
           </div>
         </article>
       {% endfor %}
