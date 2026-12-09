@@ -6,15 +6,33 @@ permalink: /reading.html
 <main>
   <a class="back-link" href="{{ '/' | relative_url }}">[Home]</a>
   <h1 class="page-title">Reading recommendations</h1>
-  <p class="article-excerpt">{{ site.data.books | where: "recommend", true | size }} books marked yes to recommend.</p>
-  <div class="book-search"><input id="book-search" type="search" placeholder="Find a book..." oninput="searchBooks()" aria-label="Find a book"></div>
-  <div class="book-list">
-    {% assign books = site.data.books | sort: "title" %}
-    {% for book in books %}
-      <article class="book-entry">
-        <h2 class="article-title">{{ book.title }}</h2>
-        <div class="book-meta">{{ book.author }}{% if book.recommend %}<span class="recommend-label">Yes to recommend</span>{% endif %}</div>
-      </article>
-    {% endfor %}
-  </div>
+
+  <section id="recommended-books-view">
+    <div class="book-list">
+      {% assign recommended_books = site.data.books | where: "recommend", true | sort: "title" %}
+      {% for book in recommended_books %}
+        <article class="book-entry">
+          <h2 class="article-title">{{ book.title }}</h2>
+          <div class="book-meta">{{ book.author }}</div>
+        </article>
+      {% endfor %}
+    </div>
+    <button class="view-button" type="button" onclick="showBookView('all')">All books</button>
+  </section>
+
+  <section id="all-books-view" hidden>
+    <button class="view-button" type="button" onclick="showBookView('recommended')">Recommended</button>
+    <nav class="top-navigation book-navigation" aria-label="Filter books by date"><div id="year-navigation"></div></nav>
+    <div class="book-search"><input id="book-search" type="search" placeholder="Find a book..." oninput="searchBooks()" aria-label="Find a book"></div>
+    <div class="book-list">
+      {% assign all_books = site.data.books | sort: "title" %}
+      {% for book in all_books %}
+        {% assign book_id = forloop.index | prepend: "book-" %}
+        <article class="book-entry" id="{{ book_id }}"{% if book.date_read %} data-date="{{ book.date_read }}"{% endif %}>
+          <h2 class="article-title">{{ book.title }}</h2>
+          <div class="book-meta">{{ book.author }}<span class="book-date">{% if book.date_read %}{{ book.date_read | date: "%B %-d, %Y" }}{% else %}Date not listed{% endif %}</span></div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
 </main>
