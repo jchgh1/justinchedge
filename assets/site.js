@@ -64,4 +64,38 @@ function generateNavigation() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", generateNavigation);
+function setupMobileMenu() {
+  const menu = document.querySelector(".site-menu");
+  const toggle = document.getElementById("menu-toggle");
+  const navigation = document.getElementById("site-navigation");
+  if (!menu || !toggle || !navigation) return;
+
+  const setOpen = open => {
+    toggle.setAttribute("aria-expanded", String(open));
+    navigation.classList.toggle("open", open);
+  };
+
+  toggle.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  document.addEventListener("pointerdown", event => {
+    if (!menu.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener("touchend", event => {
+    if (toggle.getAttribute("aria-expanded") !== "true") return;
+    const touch = event.changedTouches[0];
+    const target = document.elementFromPoint(touch.clientX, touch.clientY);
+    if (target && !menu.contains(target)) setOpen(false);
+  }, { passive: true });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setOpen(false);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  generateNavigation();
+  setupMobileMenu();
+});
