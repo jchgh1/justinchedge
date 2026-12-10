@@ -21,7 +21,8 @@ function generateNavigation() {
     if (Number.isNaN(date.getTime())) return;
     const year = date.getFullYear();
     const month = date.toLocaleString("en-US", { month: "long" });
-    (grouped[year] ??= {})[month] ??= [];
+    if (!grouped[year]) grouped[year] = {};
+    if (!grouped[year][month]) grouped[year][month] = [];
     grouped[year][month].push({ day: date.getDate(), id: article.id });
   });
 
@@ -74,11 +75,6 @@ function setupMobileMenu() {
     toggle.setAttribute("aria-expanded", String(open));
     navigation.classList.toggle("open", open);
   };
-
-  toggle.addEventListener("click", () => {
-    setOpen(toggle.getAttribute("aria-expanded") !== "true");
-  });
-
   document.addEventListener("pointerdown", event => {
     if (!menu.contains(event.target)) setOpen(false);
   });
@@ -93,6 +89,15 @@ function setupMobileMenu() {
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") setOpen(false);
   });
+}
+
+function toggleMobileMenu() {
+  const toggle = document.getElementById("menu-toggle");
+  const navigation = document.getElementById("site-navigation");
+  if (!toggle || !navigation) return;
+  const open = toggle.getAttribute("aria-expanded") !== "true";
+  toggle.setAttribute("aria-expanded", String(open));
+  navigation.classList.toggle("open", open);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
