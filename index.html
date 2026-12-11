@@ -4,7 +4,7 @@ layout: default
 <main>
   <section class="about-section">
     <p class="about-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p>
-    <p class="about-location">Currently in the United States.</p>
+    <p class="about-location"><a href="{{ '/country.html' | relative_url }}">Where is Justin</a></p>
   </section>
 
   <section class="archive-feed">
@@ -20,8 +20,8 @@ layout: default
     <div id="articles">
       <article class="archive-entry pinned-reading" id="reading-recommendations" data-date="2026-12-09" data-search="Reading recommendations December 9, 2026 Dec 9, 2026 2026-12-09 12/9/2026 Books I’ve read, with recommendations and the full reading list.">
         <a class="article-card-link" href="{{ '/reading.html' | relative_url }}">
-          <div class="article-date"><span class="pinned-indicator">Pinned</span>December 9, 2026</div>
           <h2 class="article-title">Reading recommendations</h2>
+          <div class="article-date">December 9, 2026</div>
         </a>
       </article>
       {% assign sorted_posts = site.posts | sort: "date" | reverse %}
@@ -29,8 +29,8 @@ layout: default
         {% assign post_id = post.date | date: "article-%Y-%m-%d" %}
         <article class="archive-entry" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.date | date: '%B %-d, %Y' }} {{ post.date | date: '%b %-d, %Y' }} {{ post.date | date: '%Y-%m-%d' }} {{ post.date | date: '%-m/%-d/%Y' }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}" id="{{ post_id }}">
           <a class="article-card-link" href="{{ post.url | relative_url }}">
-            <div class="article-date">{{ post.date | date: "%B %-d, %Y" }}</div>
             <h2 class="article-title">{{ post.title }}</h2>
+            <div class="article-date">{{ post.date | date: "%B %-d, %Y" }}</div>
           </a>
         </article>
       {% else %}<p>No posts yet.</p>{% endfor %}

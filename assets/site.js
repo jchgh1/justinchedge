@@ -91,12 +91,24 @@ function clearArticleSearch() {
   input.focus();
 }
 
+function estimateReadingTime() {
+  const body = document.getElementById("post-body");
+  const output = document.getElementById("reading-time");
+  if (!body || !output) return;
+  const words = (body.innerText || body.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+  if (!words) return;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  output.textContent = `~${minutes} min read`;
+  output.dataset.wordCount = String(words);
+}
+
 function generateArticleToc() {
   const body = document.getElementById("post-body");
   const toc = document.getElementById("article-toc");
   const list = document.getElementById("article-toc-list");
   if (!body || !toc || !list) return;
   const sectionLabels = body.querySelectorAll("p > strong:only-child, p > b:only-child");
+  const sections = [];
   sectionLabels.forEach((label, index) => {
     const title = label.textContent.trim();
     if (!title) return;
@@ -108,13 +120,41 @@ function generateArticleToc() {
     const link = document.createElement("a");
     link.href = "#" + id;
     link.textContent = title;
+    link.className = "article-toc-link";
+    link.addEventListener("click", () => setActiveTocLink(link));
     item.appendChild(link);
     list.appendChild(item);
+    sections.push({ section, link });
   });
-  if (list.children.length) toc.hidden = false;
+  if (list.children.length) {
+    toc.hidden = false;
+    setActiveTocLink(sections[0].link);
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (!visible.length) return;
+        const active = sections.find(item => item.section === visible[0].target);
+        if (active) setActiveTocLink(active.link);
+      }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+      sections.forEach(item => observer.observe(item.section));
+    }
+  }
+}
+
+function setActiveTocLink(link) {
+  const list = document.getElementById("article-toc-list");
+  if (!list) return;
+  list.querySelectorAll("a").forEach(item => {
+    const active = item === link;
+    item.classList.toggle("is-active", active);
+    if (active) item.setAttribute("aria-current", "location");
+    else item.removeAttribute("aria-current");
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   generateArticleToc();
+  estimateReadingTime();
   searchArticles();
 });

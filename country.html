@@ -1,19 +1,44 @@
 ---
 layout: default
-title: Current country
+title: Where is Justin?
 permalink: /country.html
 ---
-<main>
+<main class="country-page">
   <a class="back-link" href="{{ '/' | relative_url }}">[Home]</a>
-  <h1 class="page-title country-title">What country is Justin in right now?</h1>
-  <div class="prose"><p>The United States
+  <h1 class="page-title country-title">Where is Justin?</h1>
 
+  <section class="current-location" aria-label="Current location">
+    <div class="location-label">Currently in</div>
+    <p class="current-country">{{ site.data.location.current_country }}</p>
+  </section>
 
+  {% assign country_history = site.data.country_history %}
+  {% assign history_by_year = country_history | group_by_exp: "visit", "visit.month | date: '%Y'" %}
+  {% if history_by_year.size > 0 %}
+    <div class="country-history">
+      {% for year_group in history_by_year reversed %}
+        <section class="country-year">
+          <h2>{{ year_group.name }}</h2>
+          <ul>
+            {% assign seen_months = "|" %}
+            {% for visit in year_group.items %}
+              {% assign month_key = visit.month | date: "%Y-%m" %}
+              {% assign month_token = month_key | prepend: "|" | append: "|" %}
+              {% unless seen_months contains month_token %}
+                <li>
+                  <time datetime="{{ month_key }}">{{ visit.month | date: "%B" }}</time>
+                  <span>{{ visit.country }}</span>
+                </li>
+                {% capture seen_months %}{{ seen_months }}{{ month_key }}|{% endcapture %}
+              {% endunless %}
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="country-empty">No earlier locations yet.</p>
+  {% endif %}
 
-
-
-  </p></div>
-  
-  
-
+  <p class="tracking-note">Started tracking in {{ site.data.location.tracking_started }}.</p>
 </main>

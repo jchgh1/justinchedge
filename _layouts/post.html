@@ -8,8 +8,11 @@ layout: default
     <ol id="article-toc-list"></ol>
   </nav>
   <article class="prose">
-    {% if page.date %}<div class="article-date">{{ page.date | date: "%B %-d, %Y" }}</div>{% endif %}
     <h1 class="article-title">{{ page.title }}</h1>
+    <div class="post-meta">
+      {% if page.date %}<span class="article-date">{{ page.date | date: "%B %-d, %Y" }}</span>{% endif %}
+      <span class="reading-time" id="reading-time" aria-live="polite"></span>
+    </div>
     <div class="post-body" id="post-body">{{ content }}</div>
   </article>
 </main>

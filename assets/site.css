@@ -64,3 +64,43 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 @media(max-width:480px){.brand-mark::after{inset:5px}.pinned-reading{margin-bottom:40px!important}}
 .site-header{grid-template-columns:1fr 1fr}
 @media(max-width:480px){.site-header{grid-template-columns:1fr 1fr}}
+
+/* The page header is text only; the color mark remains a favicon. */
+.brand-mark{display:none!important}
+.site-header{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+#articles>.archive-entry .article-title{margin:0!important}
+#articles>.archive-entry .article-date{display:block;margin:3px 0 0!important;color:rgba(182,191,193,.72);font-size:11px;line-height:1.35}
+.pinned-reading .article-title{font-size:18px!important}
+.pinned-indicator{display:none!important}
+.article-toc ol{align-items:center}
+.article-toc a.article-toc-link{display:inline-block;padding:3px 0;border-bottom:1px solid transparent;transition:color .18s ease,border-color .18s ease}
+.article-toc a.article-toc-link.is-active{color:var(--red);border-color:var(--red)}
+.post-meta{display:flex;align-items:center;gap:12px;margin:-5px 0 20px;color:var(--muted);font-size:11px}
+.post-meta .article-date{margin:0;color:var(--muted);font-size:11px}
+.reading-time{opacity:.75}
+
+.about-location a{color:var(--muted);text-decoration:none}
+.about-location a:hover,.about-location a:focus-visible{color:var(--red-hover);text-decoration:underline}
+.country-page .country-title{margin:0 0 30px;font-size:30px;line-height:1.25}
+.current-location{margin:0 0 56px}
+.location-label{color:var(--muted);font-size:12px}
+.current-country{margin:4px 0 0;font-size:24px;line-height:1.35}
+.country-history{display:flex;flex-direction:column;gap:38px}
+.country-year h2{margin:0 0 16px;font-size:28px;font-weight:400;line-height:1.2}
+.country-year ul{margin:0;padding:0;list-style:none}
+.country-year li{display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:18px;align-items:baseline;padding:9px 0}
+.country-year li time{color:var(--muted);font-size:13px}
+.country-year li span{color:var(--text);font-size:16px}
+.country-empty{margin:0;color:var(--muted);font-size:13px}
+.tracking-note{margin:44px 0 0;color:rgba(182,191,193,.68);font-size:11px}
+@media(max-width:480px){.country-page .country-title{font-size:26px}.current-location{margin-bottom:42px}.country-year h2{font-size:25px}.country-year li{grid-template-columns:90px 1fr;gap:12px}}
+
+.about-location a{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border:1px solid rgba(182,191,193,.52);background:rgba(182,191,193,.07);color:var(--text);text-decoration:none;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.about-location a:hover,.about-location a:focus-visible{border-color:var(--red);background:rgba(241,90,48,.12);color:var(--text);text-decoration:none;outline:0}
+.country-year ul{position:relative;padding:0 0 0 25px}
+.country-year ul::before{position:absolute;top:11px;bottom:11px;left:6px;width:1px;background:rgba(182,191,193,.42);content:""}
+.country-year li{position:relative;grid-template-columns:minmax(90px,120px) 1fr;gap:16px;padding:11px 0}
+.country-year li::before{position:absolute;top:19px;left:-23px;width:7px;height:7px;border:1px solid var(--background);border-radius:50%;background:var(--red);box-shadow:0 0 0 1px rgba(241,90,48,.7);content:""}
+.country-year li time{font-size:12px}
+.country-year li span{font-size:16px}
+@media(max-width:480px){.country-year ul{padding-left:23px}.country-year li{grid-template-columns:82px 1fr;gap:12px}.country-year li::before{left:-21px}}
