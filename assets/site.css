@@ -121,3 +121,10 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 #search-box .search-row{width:100%;border-bottom:1px solid rgba(182,191,193,.55)}
 #search-box .search-row:focus-within{border-color:var(--red)}
 #search-box .search-row #search-input{border-bottom:0!important}
+.about-section,.archive-feed,#search-box,.search-row{width:100%}
+#search-box .search-row #search-input{text-align:left}
+#search-status{text-align:right}
+.date-suggestion{justify-content:flex-start;gap:12px}
+.date-suggestion span:first-child{flex:0 0 138px}
+.date-suggestion span:last-child{flex:1;min-width:0;text-align:left}
+@media(max-width:480px){.date-suggestion span:first-child{flex-basis:112px}}
