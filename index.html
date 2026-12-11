@@ -19,11 +19,13 @@ layout: default
     <div id="articles">
       <article class="archive-entry pinned-reading" id="reading-recommendations" data-date="2026-12-09" data-search="Reading recommendations December 9, 2026 Dec 9, 2026 2026-12-09 12/9/2026 Books I’ve read, with recommendations and the full reading list.">
         <a class="article-card-link" href="{{ '/reading.html' | relative_url }}">
+          <div class="feed-section-label">Start here</div>
           <h2 class="article-title">Reading recommendations</h2>
           <div class="article-date">December 9, 2026</div>
         </a>
       </article>
       {% assign sorted_posts = site.posts | sort: "date" | reverse %}
+      {% if site.posts.size > 0 %}<div id="all-posts-label" class="feed-section-label">All posts</div>{% endif %}
       {% for post in sorted_posts %}
         {% assign post_id = post.date | date: "article-%Y-%m-%d" %}
         <article class="archive-entry" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.date | date: '%B %-d, %Y' }} {{ post.date | date: '%b %-d, %Y' }} {{ post.date | date: '%Y-%m-%d' }} {{ post.date | date: '%-m/%-d/%Y' }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}" id="{{ post_id }}">

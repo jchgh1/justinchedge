@@ -47,6 +47,8 @@ function searchArticles() {
   const empty = document.getElementById("search-empty");
   const clear = document.querySelector(".search-clear");
   const suggestions = document.getElementById("date-suggestions");
+  const allPostsLabel = document.getElementById("all-posts-label");
+  if (allPostsLabel) allPostsLabel.hidden = !entries.some(entry => !entry.classList.contains("pinned-reading") && !entry.hidden);
   if (status) status.textContent = query ? `${matching.length} ${matching.length === 1 ? "result" : "results"}` : "";
   if (empty) empty.hidden = !query || matching.length > 0;
   if (clear) clear.hidden = !query;
@@ -102,69 +104,7 @@ function estimateReadingTime() {
   output.dataset.wordCount = String(words);
 }
 
-function generateArticleToc() {
-  const body = document.getElementById("post-body");
-  const toc = document.getElementById("article-toc");
-  const list = document.getElementById("article-toc-list");
-  if (!body || !toc || !list) return;
-  const sectionLabels = body.querySelectorAll("p > strong:only-child, p > b:only-child");
-  const sections = [];
-  sectionLabels.forEach((label, index) => {
-    const title = label.textContent.trim();
-    if (!title) return;
-    const section = label.parentElement;
-    const id = "post-section-" + (index + 1);
-    section.id = id;
-    section.classList.add("post-section-label");
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = "#" + id;
-    link.textContent = title;
-    link.className = "article-toc-link";
-    link.addEventListener("click", () => setActiveTocLink(link));
-    item.appendChild(link);
-    list.appendChild(item);
-    sections.push({ section, link });
-  });
-  if (list.children.length) {
-    toc.hidden = false;
-    const toggle = document.getElementById("article-toc-toggle");
-    if (toggle) {
-      toggle.hidden = false;
-      toggle.addEventListener("click", () => {
-        const expanded = toggle.getAttribute("aria-expanded") !== "true";
-        toggle.setAttribute("aria-expanded", String(expanded));
-        list.hidden = !expanded;
-        toc.classList.toggle("is-open", expanded);
-      });
-    }
-    setActiveTocLink(sections[0].link);
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        const visible = entries.filter(entry => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (!visible.length) return;
-        const active = sections.find(item => item.section === visible[0].target);
-        if (active) setActiveTocLink(active.link);
-      }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
-      sections.forEach(item => observer.observe(item.section));
-    }
-  }
-}
-
-function setActiveTocLink(link) {
-  const list = document.getElementById("article-toc-list");
-  if (!list) return;
-  list.querySelectorAll("a").forEach(item => {
-    const active = item === link;
-    item.classList.toggle("is-active", active);
-    if (active) item.setAttribute("aria-current", "location");
-    else item.removeAttribute("aria-current");
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
-  generateArticleToc();
   estimateReadingTime();
   searchArticles();
 });
