@@ -128,6 +128,16 @@ function generateArticleToc() {
   });
   if (list.children.length) {
     toc.hidden = false;
+    const toggle = document.getElementById("article-toc-toggle");
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(expanded));
+        list.hidden = !expanded;
+        toc.classList.toggle("is-open", expanded);
+      });
+    }
     setActiveTocLink(sections[0].link);
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(entries => {

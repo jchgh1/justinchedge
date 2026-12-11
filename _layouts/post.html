@@ -4,8 +4,10 @@ layout: default
 <main class="post-page">
   <a class="back-link" href="{{ '/' | relative_url }}">[Home]</a>
   <nav class="article-toc" id="article-toc" aria-label="Table of contents" hidden>
-    <div class="article-toc-title">On this page</div>
-    <ol id="article-toc-list"></ol>
+    <button class="article-toc-toggle" id="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-list">
+      <span>On this page</span><span class="article-toc-chevron" aria-hidden="true"></span>
+    </button>
+    <ol id="article-toc-list" hidden></ol>
   </nav>
   <article class="prose">
     <h1 class="article-title">{{ page.title }}</h1>

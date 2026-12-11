@@ -104,3 +104,15 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 .country-year li time{font-size:12px}
 .country-year li span{font-size:16px}
 @media(max-width:480px){.country-year ul{padding-left:23px}.country-year li{grid-template-columns:82px 1fr;gap:12px}.country-year li::before{left:-21px}}
+.pinned-reading{margin-bottom:18px!important}
+@media(max-width:480px){.pinned-reading{margin-bottom:18px!important}}
+
+/* Keep the homepage search visible despite the legacy collapsed-search rule. */
+#search-box{display:block!important}
+.article-toc-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;padding:6px 0;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.article-toc-toggle:hover,.article-toc-toggle:focus-visible{color:var(--text);outline:0}
+.article-toc-toggle[hidden]{display:none}
+.article-toc-chevron{width:7px;height:7px;margin-right:4px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease}
+.article-toc.is-open .article-toc-chevron{transform:rotate(225deg) translate(-2px,-1px)}
+.article-toc ol[hidden]{display:none}
+.article-toc.is-open ol{display:flex;margin-top:8px}
