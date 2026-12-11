@@ -100,14 +100,18 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 .country-year li time{font-size:14px}
 .country-year li span{font-size:18px}
 @media(max-width:480px){.country-year ul{padding-left:23px}.country-year li{grid-template-columns:82px 1fr;gap:12px}.country-year li::before{left:-21px}}
-.pinned-reading{margin-bottom:8px!important}
-@media(max-width:480px){.pinned-reading{margin-bottom:8px!important}}
+.pinned-reading{margin-bottom:18px!important}
+@media(max-width:480px){.pinned-reading{margin-bottom:18px!important}}
 
 /* Keep the homepage search visible despite the legacy collapsed-search rule. */
 #search-box{display:block!important}
 
 /* Narrower reading column and slightly larger type across the site. */
-.container,.site-header{max-width:510px}
+.container,.site-header{max-width:663px}
 
 .feed-section-label{margin:0 0 8px;color:var(--muted);font-size:13px;line-height:1.3;letter-spacing:.04em}
 .feed-section-label[hidden]{display:none}
+.article-date{font-size:11.2px}
+#articles .article-date{font-size:10.4px!important}
+.post-meta .article-date{font-size:10.4px}
+.date-suggestion span:first-child{font-size:13.6px}
