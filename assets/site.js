@@ -47,6 +47,10 @@ function searchArticles() {
   const empty = document.getElementById("search-empty");
   const clear = document.querySelector(".search-clear");
   const suggestions = document.getElementById("date-suggestions");
+  const articles = document.getElementById("articles");
+  if (articles) articles.classList.toggle("searching", Boolean(query));
+  const pinnedLabel = document.querySelector(".pinned-reading .feed-section-label");
+  if (pinnedLabel) pinnedLabel.hidden = Boolean(query);
   const allPostsLabel = document.getElementById("all-posts-label");
   if (allPostsLabel) allPostsLabel.hidden = !entries.some(entry => !entry.classList.contains("pinned-reading") && !entry.hidden);
   if (status) status.textContent = query ? `${matching.length} ${matching.length === 1 ? "result" : "results"}` : "";
