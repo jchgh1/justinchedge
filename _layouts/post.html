@@ -1,4 +1,15 @@
 ---
 layout: default
 ---
-<main><a class="back-link" href="{{ '/' | relative_url }}">[Home]</a><article class="prose"><div class="article-date">{{ page.date | date: "%B %-d, %Y" }}</div><h1 class="article-title">{{ page.title }}</h1>{{ content }}</article></main>
+<main class="post-page">
+  <a class="back-link" href="{{ '/' | relative_url }}">[Home]</a>
+  <nav class="article-toc" id="article-toc" aria-label="Table of contents" hidden>
+    <div class="article-toc-title">On this page</div>
+    <ol id="article-toc-list"></ol>
+  </nav>
+  <article class="prose">
+    {% if page.date %}<div class="article-date">{{ page.date | date: "%B %-d, %Y" }}</div>{% endif %}
+    <h1 class="article-title">{{ page.title }}</h1>
+    <div class="post-body" id="post-body">{{ content }}</div>
+  </article>
+</main>

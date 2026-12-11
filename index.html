@@ -1,6 +1,5 @@
 ---
 layout: default
-title: Notes
 ---
 <nav class="top-navigation" aria-label="Archive navigation"><div id="year-navigation"></div><button class="search-toggle" type="button" onclick="toggleSearch()">[Search]</button></nav>
 <div id="search-box"><input id="search-input" type="search" placeholder="Search articles..." oninput="searchArticles()" aria-label="Search articles"></div>
@@ -14,4 +13,10 @@ title: Notes
     </a></article>
     {% if forloop.last and forloop.index > 1 %}</div>{% endif %}
   {% else %}<p>No posts yet.</p>{% endfor %}
+  <article class="archive-entry archive-page-entry">
+    <a class="article-card-link" href="{{ '/reading.html' | relative_url }}">
+      <h2 class="article-title">Reading recommendations</h2>
+      <p class="article-excerpt">Books I’ve read, with recommendations and the full reading list.</p>
+    </a>
+  </article>
 </main>

@@ -100,7 +100,35 @@ function toggleMobileMenu() {
   navigation.classList.toggle("open", open);
 }
 
+function generateArticleToc() {
+  const body = document.getElementById("post-body");
+  const toc = document.getElementById("article-toc");
+  const list = document.getElementById("article-toc-list");
+  if (!body || !toc || !list) return;
+
+  const sectionLabels = body.querySelectorAll("p > strong:only-child, p > b:only-child");
+  sectionLabels.forEach((label, index) => {
+    const title = label.textContent.trim();
+    if (!title) return;
+
+    const section = label.parentElement;
+    const id = "post-section-" + (index + 1);
+    section.id = id;
+    section.classList.add("post-section-label");
+
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "#" + id;
+    link.textContent = title;
+    item.appendChild(link);
+    list.appendChild(item);
+  });
+
+  if (list.children.length) toc.hidden = false;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   generateNavigation();
   setupMobileMenu();
+  generateArticleToc();
 });
