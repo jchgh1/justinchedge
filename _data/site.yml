@@ -1,0 +1,9 @@
+# Edit this file for homepage details that change occasionally.
+bio: >-
+  My personal website where I provide life updates and writings when I have the itch. I have quit my finance job at the bank and I now travel around, losing my retirement funding. Hope you enjoy reading.
+
+# Add a list item for each homepage item you want to keep pinned.
+pinned_posts:
+  - title: Reading recommendations
+    url: /reading.html
+    date: "2026-12-09"

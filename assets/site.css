@@ -128,3 +128,9 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 .date-suggestion span:first-child{flex:0 0 138px}
 .date-suggestion span:last-child{flex:1;min-width:0;text-align:left}
 @media(max-width:480px){.date-suggestion span:first-child{flex-basis:112px}}
+.home-page .about-section{margin-bottom:40px!important}
+.home-page .search-box{margin-bottom:38px!important}
+.home-page #articles>.archive-entry{margin-bottom:36px}
+.home-page #articles>.pinned-reading{margin-bottom:26px!important}
+.home-page #articles.searching>.pinned-reading{margin-bottom:36px!important}
+.home-page .feed-section-label{margin-bottom:12px}

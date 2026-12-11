@@ -1,116 +1,812 @@
-- {"title":"Slouching Towards Bethlehem","author":"Joan Didion","recommend":false,"rating":null,"original_year":"1968","pages":238,"date_read":"2026-11-15"}
-- {"title":"Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel","author":"Rolf Potts","recommend":true,"rating":null,"original_year":"2002","pages":205,"date_read":"2026-10-28"}
-- {"title":"Good-Bye","author":"Osamu Dazai","recommend":false,"rating":null,"original_year":null,"pages":192,"date_read":"2026-09-12"}
-- {"title":"Self Portraits","author":"Osamu Dazai","recommend":true,"rating":5.0,"original_year":"1991","pages":256,"date_read":"2026-03-29"}
-- {"title":"Fathers and Sons","author":"Ivan Turgenev","recommend":false,"rating":null,"original_year":"1862","pages":244,"date_read":"2026-08-07"}
-- {"title":"The Ax","author":"Donald E. Westlake","recommend":true,"rating":4.0,"original_year":"1997","pages":352,"date_read":"2026-07-11"}
-- {"title":"Fear and Trembling","author":"Søren Kierkegaard","recommend":false,"rating":null,"original_year":"1843","pages":152,"date_read":"2026-06-27"}
-- {"title":"Eyeless in Gaza","author":"Aldous Huxley","recommend":true,"rating":4.0,"original_year":"1936","pages":528,"date_read":"2026-06-25"}
-- {"title":"The Temple of the Golden Pavilion (Vintage International)","author":"Yukio Mishima","recommend":false,"rating":4.0,"original_year":"1956","pages":281,"date_read":"2026-06-24"}
-- {"title":"Tao Te Ching","author":"Lao Tzu","recommend":false,"rating":null,"original_year":"c. 350 BCE","pages":182,"date_read":"2026-06-16"}
-- {"title":"The Master and Margarita","author":"Mikhail Bulgakov","recommend":false,"rating":null,"original_year":"1966","pages":412,"date_read":"2026-06-16"}
-- {"title":"Essays and Aphorisms","author":"Arthur Schopenhauer","recommend":true,"rating":null,"original_year":"1851","pages":240,"date_read":"2026-06-10"}
-- {"title":"A Borrowed Man","author":"Gene Wolfe","recommend":false,"rating":1.0,"original_year":"2015","pages":300,"date_read":"2026-05-19"}
-- {"title":"Silence","author":"Shūsaku Endō","recommend":true,"rating":5.0,"original_year":"1966","pages":294,"date_read":"2023-07-28"}
-- {"title":"The Sound of Waves","author":"Yukio Mishima","recommend":true,"rating":5.0,"original_year":"1954","pages":183,"date_read":"2022-05-08"}
-- {"title":"Spring Snow (The Sea of Fertility, #1)","author":"Yukio Mishima","recommend":true,"rating":5.0,"original_year":"1967","pages":389,"date_read":"2023-07-22"}
-- {"title":"Tracers in the Dark: The Global Hunt for the Crime Lords of Cryptocurrency","author":"Andy Greenberg","recommend":false,"rating":3.0,"original_year":null,"pages":367,"date_read":"2024-11-14"}
-- {"title":"The Fall","author":"Albert Camus","recommend":false,"rating":3.0,"original_year":"1956","pages":147,"date_read":"2024-11-14"}
-- {"title":"Prisoners of Geography: Ten Maps That Explain Everything About the World (Politics of Place, #1)","author":"Tim  Marshall","recommend":false,"rating":4.0,"original_year":"2015","pages":290,"date_read":"2024-11-18"}
-- {"title":"South of the Border, West of the Sun","author":"Haruki Murakami","recommend":false,"rating":3.0,"original_year":"1992","pages":213,"date_read":"2024-11-24"}
-- {"title":"Chip War: The Fight for the World's Most Critical Technology","author":"Chris   Miller","recommend":false,"rating":3.0,"original_year":"2022","pages":431,"date_read":"2024-11-28"}
-- {"title":"Digital Minimalism: Choosing a Focused Life in a Noisy World","author":"Cal Newport","recommend":false,"rating":4.0,"original_year":"2019","pages":302,"date_read":"2024-12-09"}
-- {"title":"After the Banquet","author":"Yukio Mishima","recommend":true,"rating":4.0,"original_year":"1960","pages":288,"date_read":"2024-12-18"}
-- {"title":"Snow Country","author":"Yasunari Kawabata","recommend":false,"rating":3.0,"original_year":"1948","pages":175,"date_read":"2024-12-29"}
-- {"title":"The Great Gatsby","author":"F. Scott Fitzgerald","recommend":true,"rating":4.0,"original_year":"1925","pages":180,"date_read":"2025-01-02"}
-- {"title":"Islam and the Future of Tolerance: A Dialogue","author":"Sam Harris","recommend":false,"rating":3.0,"original_year":"2015","pages":138,"date_read":"2025-01-05"}
-- {"title":"The Case for Good Jobs: How Great Companies Bring Dignity, Pay, and Meaning to Everyone's Work","author":"Zeynep Ton","recommend":false,"rating":3.0,"original_year":"2023","pages":272,"date_read":"2025-01-11"}
-- {"title":"Letters from a Stoic","author":"Seneca","recommend":true,"rating":4.0,"original_year":"64","pages":352,"date_read":"2025-01-09"}
-- {"title":"The Symposium","author":"Plato","recommend":false,"rating":1.0,"original_year":"c. 380 BCE","pages":90,"date_read":"2025-01-13"}
-- {"title":"The Count of Monte Cristo","author":"Alexandre Dumas","recommend":true,"rating":5.0,"original_year":"1846","pages":1276,"date_read":"2025-02-05"}
-- {"title":"Kokoro","author":"Natsume Sōseki","recommend":false,"rating":4.0,"original_year":"1914","pages":238,"date_read":"2025-03-02"}
-- {"title":"Infinite Jest","author":"David Foster Wallace","recommend":true,"rating":4.0,"original_year":"1996","pages":1079,"date_read":"2025-03-17"}
-- {"title":"East of Eden","author":"John Steinbeck","recommend":true,"rating":5.0,"original_year":"1952","pages":601,"date_read":"2025-04-09"}
-- {"title":"Galileo's Error: Foundations for a New Science of Consciousness","author":"Philip Goff","recommend":false,"rating":3.0,"original_year":"2019","pages":256,"date_read":"2025-08-26"}
-- {"title":"How to Change Your Mind: The New Science of Psychedelics","author":"Michael Pollan","recommend":false,"rating":3.0,"original_year":"2018","pages":480,"date_read":"2025-08-24"}
-- {"title":"Drink?: The New Science of Alcohol and Your Health","author":"David J. Nutt","recommend":true,"rating":3.0,"original_year":"2020","pages":258,"date_read":"2025-08-24"}
-- {"title":"Psychedelics: The revolutionary drugs that could change your life – a guide from the expert","author":"David J. Nutt","recommend":false,"rating":3.0,"original_year":"2023","pages":307,"date_read":"2025-08-24"}
-- {"title":"George Lucas: A Life","author":"Brian Jay Jones","recommend":false,"rating":3.0,"original_year":"2016","pages":550,"date_read":"2025-07-15"}
-- {"title":"The Future of Geography: How Power and Politics in Space Will Change Our World","author":"Tim  Marshall","recommend":false,"rating":3.0,"original_year":"2023","pages":256,"date_read":"2025-07-06"}
-- {"title":"Amusing Ourselves to Death: Public Discourse in the Age of Show Business","author":"Neil Postman","recommend":false,"rating":3.0,"original_year":"1985","pages":183,"date_read":"2025-06-24"}
-- {"title":"Murakami T: The T-Shirts I Love","author":"Haruki Murakami","recommend":false,"rating":3.0,"original_year":"2020","pages":192,"date_read":"2025-06-24"}
-- {"title":"The Old Man and the Sea","author":"Ernest Hemingway","recommend":false,"rating":3.0,"original_year":"1952","pages":96,"date_read":"2026-01-27"}
-- {"title":"A Gentleman in Moscow","author":"Amor Towles","recommend":false,"rating":4.0,"original_year":"2016","pages":495,"date_read":"2026-02-26"}
-- {"title":"In Dubious Battle","author":"John Steinbeck","recommend":false,"rating":3.0,"original_year":"1936","pages":304,"date_read":"2026-03-10"}
-- {"title":"Of Mice and Men","author":"John Steinbeck","recommend":false,"rating":3.0,"original_year":"1937","pages":107,"date_read":"2026-03-30"}
-- {"title":"Death in Midsummer and Other Stories","author":"Yukio Mishima","recommend":false,"rating":3.0,"original_year":"1966","pages":192,"date_read":"2026-04-28"}
-- {"title":"No Longer Human","author":"Osamu Dazai","recommend":false,"rating":4.0,"original_year":"1948","pages":177,"date_read":"2026-05-16"}
-- {"title":"The Gate","author":"Natsume Sōseki","recommend":false,"rating":5.0,"original_year":"1910","pages":256,"date_read":"2026-05-27"}
-- {"title":"The Flowers of Buffoonery","author":"Osamu Dazai","recommend":false,"rating":2.0,"original_year":"1935","pages":96,"date_read":"2026-05-19"}
-- {"title":"Essays in Idleness and Hōjōki","author":"Yoshida Kenkō","recommend":true,"rating":4.0,"original_year":"1212","pages":188,"date_read":"2026-05-27"}
-- {"title":"The Dhammapada","author":"Anonymous","recommend":true,"rating":5.0,"original_year":"c. 400 BCE","pages":114,"date_read":"2026-05-15"}
-- {"title":"The Red Pony","author":"John Steinbeck","recommend":false,"rating":3.0,"original_year":"1933","pages":95,"date_read":"2026-05-06"}
-- {"title":"The Beggar Student","author":"Osamu Dazai","recommend":false,"rating":4.0,"original_year":"1940","pages":73,"date_read":"2026-05-05"}
-- {"title":"No One Knows: Stories","author":"Osamu Dazai","recommend":false,"rating":3.0,"original_year":null,"pages":256,"date_read":"2026-05-03"}
-- {"title":"A Man Without a Country","author":"Kurt Vonnegut Jr.","recommend":false,"rating":3.0,"original_year":"2005","pages":145,"date_read":"2026-04-28"}
-- {"title":"Player Piano","author":"Kurt Vonnegut Jr.","recommend":false,"rating":3.0,"original_year":"1952","pages":341,"date_read":"2026-04-27"}
-- {"title":"Factotum","author":"Charles Bukowski","recommend":false,"rating":3.0,"original_year":"1975","pages":205,"date_read":"2026-03-31"}
-- {"title":"Ham on Rye","author":"Charles Bukowski","recommend":true,"rating":4.0,"original_year":"1982","pages":288,"date_read":"2026-03-24"}
-- {"title":"The Pearl","author":"John Steinbeck","recommend":false,"rating":4.0,"original_year":"1947","pages":96,"date_read":"2026-03-15"}
-- {"title":"Post Office","author":"Charles Bukowski","recommend":false,"rating":4.0,"original_year":"1971","pages":162,"date_read":"2025-12-21"}
-- {"title":"The Rum Diary","author":"Hunter S. Thompson","recommend":true,"rating":4.0,"original_year":"1998","pages":224,"date_read":"2025-12-21"}
-- {"title":"Death of a Salesman","author":"Arthur Miller","recommend":false,"rating":3.0,"original_year":"1949","pages":144,"date_read":"2026-02-17"}
-- {"title":"The Importance of Being Earnest","author":"Oscar Wilde","recommend":false,"rating":3.0,"original_year":"1895","pages":89,"date_read":"2026-02-06"}
-- {"title":"Fear and Loathing in Las Vegas: A Savage Journey to the Heart of the American Dream","author":"Hunter S. Thompson","recommend":true,"rating":4.0,"original_year":"1971","pages":204,"date_read":"2026-02-01"}
-- {"title":"Notes from Underground","author":"Fyodor Dostoevsky","recommend":false,"rating":4.0,"original_year":"1864","pages":136,"date_read":"2026-02-17"}
-- {"title":"Slaughterhouse-Five","author":"Kurt Vonnegut Jr.","recommend":true,"rating":5.0,"original_year":"1969","pages":275,"date_read":"2026-03-09"}
-- {"title":"The Winter of Our Discontent","author":"John Steinbeck","recommend":false,"rating":4.0,"original_year":"1961","pages":291,"date_read":"2026-03-20"}
-- {"title":"The Catcher in the Rye","author":"J.D. Salinger","recommend":true,"rating":4.0,"original_year":"1951","pages":277,"date_read":"2026-05-22"}
-- {"title":"War and Peace","author":"Leo Tolstoy","recommend":true,"rating":5.0,"original_year":"1868","pages":1296,"date_read":"2026-05-16"}
-- {"title":"Japanese Death Poems","author":"Yoel Hoffmann","recommend":false,"rating":null,"original_year":"1985","pages":368,"date_read":null}
-- {"title":"Confessions of a Mask","author":"Yukio Mishima","recommend":false,"rating":null,"original_year":"1949","pages":224,"date_read":null}
-- {"title":"Real Things Real People Are Really Doing","author":"Wayne Spear","recommend":false,"rating":null,"original_year":"2011","pages":65,"date_read":"2026-03-19"}
-- {"title":"Runaway Horses (The Sea of Fertility, #2)","author":"Yukio Mishima","recommend":true,"rating":3.0,"original_year":"1969","pages":432,"date_read":"2024-01-06"}
-- {"title":"The Temple of Dawn (The Sea of Fertility, #3)","author":"Yukio Mishima","recommend":false,"rating":1.0,"original_year":"1970","pages":336,"date_read":"2025-05-02"}
-- {"title":"The Frolic of the Beasts","author":"Yukio Mishima","recommend":false,"rating":3.0,"original_year":"1961","pages":166,"date_read":"2024-11-21"}
-- {"title":"Norwegian Wood","author":"Haruki Murakami","recommend":false,"rating":3.0,"original_year":"1987","pages":296,"date_read":"2024-03-23"}
-- {"title":"The Setting Sun","author":"Osamu Dazai","recommend":false,"rating":3.0,"original_year":"1947","pages":175,"date_read":"2024-04-02"}
-- {"title":"Novelist as a Vocation","author":"Haruki Murakami","recommend":false,"rating":4.0,"original_year":"2015","pages":224,"date_read":"2024-04-11"}
-- {"title":"The Sailor Who Fell from Grace with the Sea","author":"Yukio Mishima","recommend":false,"rating":3.0,"original_year":"1963","pages":181,"date_read":"2024-04-18"}
-- {"title":"Naoki Urasawa's Monster, Volume 1 (Naoki Urasawa's Monster: Kanzenban, #1)","author":"Naoki Urasawa","recommend":false,"rating":null,"original_year":"1995","pages":424,"date_read":"2024-06-16"}
-- {"title":"Naoki Urasawa's Monster, Volume 2 (Naoki Urasawa's Monster: Kanzenban, #2)","author":"Naoki Urasawa","recommend":false,"rating":null,"original_year":"1996","pages":400,"date_read":"2024-07-18"}
-- {"title":"Life for Sale","author":"Yukio Mishima","recommend":false,"rating":3.0,"original_year":"1968","pages":192,"date_read":"2024-10-27"}
-- {"title":"The Travelling Cat Chronicles","author":"Hiro Arikawa","recommend":false,"rating":null,"original_year":"2012","pages":281,"date_read":"2025-04-03"}
-- {"title":"In Praise of Shadows","author":"Jun'ichirō Tanizaki","recommend":false,"rating":null,"original_year":"1933","pages":56,"date_read":"2025-05-29"}
-- {"title":"Brain Droppings","author":"George Carlin","recommend":false,"rating":null,"original_year":"1997","pages":272,"date_read":null}
-- {"title":"Steve Jobs","author":"Walter Isaacson","recommend":true,"rating":null,"original_year":"2011","pages":630,"date_read":"2025-06-19"}
-- {"title":"Plunder: Private Equity's Plan to Pillage America","author":"Brendan Ballou","recommend":true,"rating":null,"original_year":"2023","pages":368,"date_read":"2025-06-05"}
-- {"title":"Elon Musk","author":"Walter Isaacson","recommend":false,"rating":null,"original_year":"2023","pages":688,"date_read":"2025-05-29"}
-- {"title":"The Razor’s Edge","author":"W. Somerset Maugham","recommend":false,"rating":1.0,"original_year":"1944","pages":314,"date_read":"2025-04-15"}
-- {"title":"Oblivion","author":"David Foster Wallace","recommend":false,"rating":null,"original_year":"2004","pages":329,"date_read":"2025-04-01"}
-- {"title":"The Big Short: Inside the Doomsday Machine","author":"Michael   Lewis","recommend":false,"rating":4.0,"original_year":"2010","pages":291,"date_read":null}
-- {"title":"The Metamorphosis","author":"Franz Kafka","recommend":false,"rating":2.0,"original_year":"1915","pages":201,"date_read":null}
-- {"title":"1984","author":"George Orwell","recommend":false,"rating":2.0,"original_year":"1949","pages":368,"date_read":null}
-- {"title":"American Cartel: Inside the Battle to Bring Down the Opioid Industry","author":"Scott Higham","recommend":false,"rating":4.0,"original_year":"2022","pages":401,"date_read":"2023-07-23"}
-- {"title":"Zero to One: Notes on Startups, or How to Build the Future","author":"Peter Thiel","recommend":false,"rating":3.0,"original_year":"2014","pages":195,"date_read":"2023-07-23"}
-- {"title":"Siddhartha","author":"Hermann Hesse","recommend":false,"rating":3.0,"original_year":"1922","pages":152,"date_read":"2024-02-24"}
-- {"title":"The Road to Serfdom","author":"Friedrich A. Hayek","recommend":false,"rating":3.0,"original_year":"1944","pages":274,"date_read":"2023-09-21"}
-- {"title":"Candide","author":"Voltaire","recommend":false,"rating":4.0,"original_year":"1759","pages":129,"date_read":"2023-08-13"}
-- {"title":"Freakonomics: A Rogue Economist Explores the Hidden Side of Everything","author":"Steven D. Levitt","recommend":false,"rating":4.0,"original_year":"2005","pages":268,"date_read":"2023-08-20"}
-- {"title":"The Early Chinese Empires: Qin and Han (History of Imperial China, #1)","author":"Mark Edward Lewis","recommend":false,"rating":3.0,"original_year":"2007","pages":336,"date_read":"2024-02-25"}
-- {"title":"Pachinko","author":"Min Jin Lee","recommend":true,"rating":4.0,"original_year":"2017","pages":496,"date_read":"2024-03-09"}
-- {"title":"Meditations","author":"Marcus Aurelius","recommend":false,"rating":3.0,"original_year":"180","pages":254,"date_read":"2024-02-05"}
-- {"title":"The Burnout Society","author":"Byung-Chul Han","recommend":false,"rating":3.0,"original_year":"2010","pages":60,"date_read":"2024-03-10"}
-- {"title":"The War on Normal People: The Truth About America's Disappearing Jobs and Why Universal Basic Income Is Our Future","author":"Andrew   Yang","recommend":false,"rating":3.0,"original_year":"2018","pages":304,"date_read":"2024-03-26"}
-- {"title":"Flowers for Algernon","author":"Daniel Keyes","recommend":false,"rating":4.0,"original_year":"1966","pages":228,"date_read":"2024-04-13"}
-- {"title":"The Art of War","author":"Sun Tzu","recommend":false,"rating":3.0,"original_year":"c. 500 BCE","pages":170,"date_read":"2024-07-15"}
-- {"title":"Nothing to Envy: Ordinary Lives in North Korea","author":"Barbara Demick","recommend":true,"rating":4.0,"original_year":"2009","pages":338,"date_read":null}
-- {"title":"Killers of the Flower Moon: The Osage Murders and the Birth of the FBI","author":"David Grann","recommend":false,"rating":3.0,"original_year":"2017","pages":338,"date_read":"2024-05-13"}
-- {"title":"Bruce Lee: A Life","author":"Matthew Polly","recommend":false,"rating":4.0,"original_year":"2018","pages":642,"date_read":"2024-06-09"}
-- {"title":"SuperFreakonomics: Global Cooling, Patriotic Prostitutes And Why Suicide Bombers Should Buy Life Insurance","author":"Steven D. Levitt","recommend":false,"rating":3.0,"original_year":"2009","pages":270,"date_read":"2024-07-10"}
-- {"title":"The Picture of Dorian Gray","author":"Oscar Wilde","recommend":true,"rating":4.0,"original_year":"1890","pages":272,"date_read":"2024-08-08"}
-- {"title":"Surveillance State: China's Quest to Launch a New Era of Social Control","author":"Josh Chin","recommend":false,"rating":4.0,"original_year":null,"pages":310,"date_read":"2024-10-06"}
-- {"title":"When Breath Becomes Air","author":"Paul Kalanithi","recommend":false,"rating":4.0,"original_year":"2016","pages":208,"date_read":"2024-10-19"}
-- {"title":"Letter to a Christian Nation","author":"Sam Harris","recommend":false,"rating":null,"original_year":"2006","pages":96,"date_read":"2022-07-10"}
-- {"title":"You Can Be a Stock Market Genius: Uncover the Secret Hiding Places of Stock Market Profits","author":"Joel Greenblatt","recommend":false,"rating":null,"original_year":"1997","pages":285,"date_read":null}
-- {"title":"Brave New World","author":"Aldous Huxley","recommend":false,"rating":3.0,"original_year":"1932","pages":239,"date_read":"2023-08-27"}
+- title: "Slouching Towards Bethlehem"
+  author: "Joan Didion"
+  recommend: false
+  rating: null
+  original_year: "1968"
+  pages: 238
+  date_read: "2026-11-15"
+- title: "Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel"
+  author: "Rolf Potts"
+  recommend: true
+  rating: null
+  original_year: "2002"
+  pages: 205
+  date_read: "2026-10-28"
+- title: "Good-Bye"
+  author: "Osamu Dazai"
+  recommend: false
+  rating: null
+  original_year: null
+  pages: 192
+  date_read: "2026-09-12"
+- title: "Self Portraits"
+  author: "Osamu Dazai"
+  recommend: true
+  rating: 5.0
+  original_year: "1991"
+  pages: 256
+  date_read: "2026-03-29"
+- title: "Fathers and Sons"
+  author: "Ivan Turgenev"
+  recommend: false
+  rating: null
+  original_year: "1862"
+  pages: 244
+  date_read: "2026-08-07"
+- title: "The Ax"
+  author: "Donald E. Westlake"
+  recommend: true
+  rating: 4.0
+  original_year: "1997"
+  pages: 352
+  date_read: "2026-07-11"
+- title: "Fear and Trembling"
+  author: "Søren Kierkegaard"
+  recommend: false
+  rating: null
+  original_year: "1843"
+  pages: 152
+  date_read: "2026-06-27"
+- title: "Eyeless in Gaza"
+  author: "Aldous Huxley"
+  recommend: true
+  rating: 4.0
+  original_year: "1936"
+  pages: 528
+  date_read: "2026-06-25"
+- title: "The Temple of the Golden Pavilion (Vintage International)"
+  author: "Yukio Mishima"
+  recommend: false
+  rating: 4.0
+  original_year: "1956"
+  pages: 281
+  date_read: "2026-06-24"
+- title: "Tao Te Ching"
+  author: "Lao Tzu"
+  recommend: false
+  rating: null
+  original_year: "c. 350 BCE"
+  pages: 182
+  date_read: "2026-06-16"
+- title: "The Master and Margarita"
+  author: "Mikhail Bulgakov"
+  recommend: false
+  rating: null
+  original_year: "1966"
+  pages: 412
+  date_read: "2026-06-16"
+- title: "Essays and Aphorisms"
+  author: "Arthur Schopenhauer"
+  recommend: true
+  rating: null
+  original_year: "1851"
+  pages: 240
+  date_read: "2026-06-10"
+- title: "A Borrowed Man"
+  author: "Gene Wolfe"
+  recommend: false
+  rating: 1.0
+  original_year: "2015"
+  pages: 300
+  date_read: "2026-05-19"
+- title: "Silence"
+  author: "Shūsaku Endō"
+  recommend: true
+  rating: 5.0
+  original_year: "1966"
+  pages: 294
+  date_read: "2023-07-28"
+- title: "The Sound of Waves"
+  author: "Yukio Mishima"
+  recommend: true
+  rating: 5.0
+  original_year: "1954"
+  pages: 183
+  date_read: "2022-05-08"
+- title: "Spring Snow (The Sea of Fertility, #1)"
+  author: "Yukio Mishima"
+  recommend: true
+  rating: 5.0
+  original_year: "1967"
+  pages: 389
+  date_read: "2023-07-22"
+- title: "Tracers in the Dark: The Global Hunt for the Crime Lords of Cryptocurrency"
+  author: "Andy Greenberg"
+  recommend: false
+  rating: 3.0
+  original_year: null
+  pages: 367
+  date_read: "2024-11-14"
+- title: "The Fall"
+  author: "Albert Camus"
+  recommend: false
+  rating: 3.0
+  original_year: "1956"
+  pages: 147
+  date_read: "2024-11-14"
+- title: "Prisoners of Geography: Ten Maps That Explain Everything About the World (Politics of Place, #1)"
+  author: "Tim  Marshall"
+  recommend: false
+  rating: 4.0
+  original_year: "2015"
+  pages: 290
+  date_read: "2024-11-18"
+- title: "South of the Border, West of the Sun"
+  author: "Haruki Murakami"
+  recommend: false
+  rating: 3.0
+  original_year: "1992"
+  pages: 213
+  date_read: "2024-11-24"
+- title: "Chip War: The Fight for the World's Most Critical Technology"
+  author: "Chris   Miller"
+  recommend: false
+  rating: 3.0
+  original_year: "2022"
+  pages: 431
+  date_read: "2024-11-28"
+- title: "Digital Minimalism: Choosing a Focused Life in a Noisy World"
+  author: "Cal Newport"
+  recommend: false
+  rating: 4.0
+  original_year: "2019"
+  pages: 302
+  date_read: "2024-12-09"
+- title: "After the Banquet"
+  author: "Yukio Mishima"
+  recommend: true
+  rating: 4.0
+  original_year: "1960"
+  pages: 288
+  date_read: "2024-12-18"
+- title: "Snow Country"
+  author: "Yasunari Kawabata"
+  recommend: false
+  rating: 3.0
+  original_year: "1948"
+  pages: 175
+  date_read: "2024-12-29"
+- title: "The Great Gatsby"
+  author: "F. Scott Fitzgerald"
+  recommend: true
+  rating: 4.0
+  original_year: "1925"
+  pages: 180
+  date_read: "2025-01-02"
+- title: "Islam and the Future of Tolerance: A Dialogue"
+  author: "Sam Harris"
+  recommend: false
+  rating: 3.0
+  original_year: "2015"
+  pages: 138
+  date_read: "2025-01-05"
+- title: "The Case for Good Jobs: How Great Companies Bring Dignity, Pay, and Meaning to Everyone's Work"
+  author: "Zeynep Ton"
+  recommend: false
+  rating: 3.0
+  original_year: "2023"
+  pages: 272
+  date_read: "2025-01-11"
+- title: "Letters from a Stoic"
+  author: "Seneca"
+  recommend: true
+  rating: 4.0
+  original_year: "64"
+  pages: 352
+  date_read: "2025-01-09"
+- title: "The Symposium"
+  author: "Plato"
+  recommend: false
+  rating: 1.0
+  original_year: "c. 380 BCE"
+  pages: 90
+  date_read: "2025-01-13"
+- title: "The Count of Monte Cristo"
+  author: "Alexandre Dumas"
+  recommend: true
+  rating: 5.0
+  original_year: "1846"
+  pages: 1276
+  date_read: "2025-02-05"
+- title: "Kokoro"
+  author: "Natsume Sōseki"
+  recommend: false
+  rating: 4.0
+  original_year: "1914"
+  pages: 238
+  date_read: "2025-03-02"
+- title: "Infinite Jest"
+  author: "David Foster Wallace"
+  recommend: true
+  rating: 4.0
+  original_year: "1996"
+  pages: 1079
+  date_read: "2025-03-17"
+- title: "East of Eden"
+  author: "John Steinbeck"
+  recommend: true
+  rating: 5.0
+  original_year: "1952"
+  pages: 601
+  date_read: "2025-04-09"
+- title: "Galileo's Error: Foundations for a New Science of Consciousness"
+  author: "Philip Goff"
+  recommend: false
+  rating: 3.0
+  original_year: "2019"
+  pages: 256
+  date_read: "2025-08-26"
+- title: "How to Change Your Mind: The New Science of Psychedelics"
+  author: "Michael Pollan"
+  recommend: false
+  rating: 3.0
+  original_year: "2018"
+  pages: 480
+  date_read: "2025-08-24"
+- title: "Drink?: The New Science of Alcohol and Your Health"
+  author: "David J. Nutt"
+  recommend: true
+  rating: 3.0
+  original_year: "2020"
+  pages: 258
+  date_read: "2025-08-24"
+- title: "Psychedelics: The revolutionary drugs that could change your life – a guide from the expert"
+  author: "David J. Nutt"
+  recommend: false
+  rating: 3.0
+  original_year: "2023"
+  pages: 307
+  date_read: "2025-08-24"
+- title: "George Lucas: A Life"
+  author: "Brian Jay Jones"
+  recommend: false
+  rating: 3.0
+  original_year: "2016"
+  pages: 550
+  date_read: "2025-07-15"
+- title: "The Future of Geography: How Power and Politics in Space Will Change Our World"
+  author: "Tim  Marshall"
+  recommend: false
+  rating: 3.0
+  original_year: "2023"
+  pages: 256
+  date_read: "2025-07-06"
+- title: "Amusing Ourselves to Death: Public Discourse in the Age of Show Business"
+  author: "Neil Postman"
+  recommend: false
+  rating: 3.0
+  original_year: "1985"
+  pages: 183
+  date_read: "2025-06-24"
+- title: "Murakami T: The T-Shirts I Love"
+  author: "Haruki Murakami"
+  recommend: false
+  rating: 3.0
+  original_year: "2020"
+  pages: 192
+  date_read: "2025-06-24"
+- title: "The Old Man and the Sea"
+  author: "Ernest Hemingway"
+  recommend: false
+  rating: 3.0
+  original_year: "1952"
+  pages: 96
+  date_read: "2026-01-27"
+- title: "A Gentleman in Moscow"
+  author: "Amor Towles"
+  recommend: false
+  rating: 4.0
+  original_year: "2016"
+  pages: 495
+  date_read: "2026-02-26"
+- title: "In Dubious Battle"
+  author: "John Steinbeck"
+  recommend: false
+  rating: 3.0
+  original_year: "1936"
+  pages: 304
+  date_read: "2026-03-10"
+- title: "Of Mice and Men"
+  author: "John Steinbeck"
+  recommend: false
+  rating: 3.0
+  original_year: "1937"
+  pages: 107
+  date_read: "2026-03-30"
+- title: "Death in Midsummer and Other Stories"
+  author: "Yukio Mishima"
+  recommend: false
+  rating: 3.0
+  original_year: "1966"
+  pages: 192
+  date_read: "2026-04-28"
+- title: "No Longer Human"
+  author: "Osamu Dazai"
+  recommend: false
+  rating: 4.0
+  original_year: "1948"
+  pages: 177
+  date_read: "2026-05-16"
+- title: "The Gate"
+  author: "Natsume Sōseki"
+  recommend: false
+  rating: 5.0
+  original_year: "1910"
+  pages: 256
+  date_read: "2026-05-27"
+- title: "The Flowers of Buffoonery"
+  author: "Osamu Dazai"
+  recommend: false
+  rating: 2.0
+  original_year: "1935"
+  pages: 96
+  date_read: "2026-05-19"
+- title: "Essays in Idleness and Hōjōki"
+  author: "Yoshida Kenkō"
+  recommend: true
+  rating: 4.0
+  original_year: "1212"
+  pages: 188
+  date_read: "2026-05-27"
+- title: "The Dhammapada"
+  author: "Anonymous"
+  recommend: true
+  rating: 5.0
+  original_year: "c. 400 BCE"
+  pages: 114
+  date_read: "2026-05-15"
+- title: "The Red Pony"
+  author: "John Steinbeck"
+  recommend: false
+  rating: 3.0
+  original_year: "1933"
+  pages: 95
+  date_read: "2026-05-06"
+- title: "The Beggar Student"
+  author: "Osamu Dazai"
+  recommend: false
+  rating: 4.0
+  original_year: "1940"
+  pages: 73
+  date_read: "2026-05-05"
+- title: "No One Knows: Stories"
+  author: "Osamu Dazai"
+  recommend: false
+  rating: 3.0
+  original_year: null
+  pages: 256
+  date_read: "2026-05-03"
+- title: "A Man Without a Country"
+  author: "Kurt Vonnegut Jr."
+  recommend: false
+  rating: 3.0
+  original_year: "2005"
+  pages: 145
+  date_read: "2026-04-28"
+- title: "Player Piano"
+  author: "Kurt Vonnegut Jr."
+  recommend: false
+  rating: 3.0
+  original_year: "1952"
+  pages: 341
+  date_read: "2026-04-27"
+- title: "Factotum"
+  author: "Charles Bukowski"
+  recommend: false
+  rating: 3.0
+  original_year: "1975"
+  pages: 205
+  date_read: "2026-03-31"
+- title: "Ham on Rye"
+  author: "Charles Bukowski"
+  recommend: true
+  rating: 4.0
+  original_year: "1982"
+  pages: 288
+  date_read: "2026-03-24"
+- title: "The Pearl"
+  author: "John Steinbeck"
+  recommend: false
+  rating: 4.0
+  original_year: "1947"
+  pages: 96
+  date_read: "2026-03-15"
+- title: "Post Office"
+  author: "Charles Bukowski"
+  recommend: false
+  rating: 4.0
+  original_year: "1971"
+  pages: 162
+  date_read: "2025-12-21"
+- title: "The Rum Diary"
+  author: "Hunter S. Thompson"
+  recommend: true
+  rating: 4.0
+  original_year: "1998"
+  pages: 224
+  date_read: "2025-12-21"
+- title: "Death of a Salesman"
+  author: "Arthur Miller"
+  recommend: false
+  rating: 3.0
+  original_year: "1949"
+  pages: 144
+  date_read: "2026-02-17"
+- title: "The Importance of Being Earnest"
+  author: "Oscar Wilde"
+  recommend: false
+  rating: 3.0
+  original_year: "1895"
+  pages: 89
+  date_read: "2026-02-06"
+- title: "Fear and Loathing in Las Vegas: A Savage Journey to the Heart of the American Dream"
+  author: "Hunter S. Thompson"
+  recommend: true
+  rating: 4.0
+  original_year: "1971"
+  pages: 204
+  date_read: "2026-02-01"
+- title: "Notes from Underground"
+  author: "Fyodor Dostoevsky"
+  recommend: false
+  rating: 4.0
+  original_year: "1864"
+  pages: 136
+  date_read: "2026-02-17"
+- title: "Slaughterhouse-Five"
+  author: "Kurt Vonnegut Jr."
+  recommend: true
+  rating: 5.0
+  original_year: "1969"
+  pages: 275
+  date_read: "2026-03-09"
+- title: "The Winter of Our Discontent"
+  author: "John Steinbeck"
+  recommend: false
+  rating: 4.0
+  original_year: "1961"
+  pages: 291
+  date_read: "2026-03-20"
+- title: "The Catcher in the Rye"
+  author: "J.D. Salinger"
+  recommend: true
+  rating: 4.0
+  original_year: "1951"
+  pages: 277
+  date_read: "2026-05-22"
+- title: "War and Peace"
+  author: "Leo Tolstoy"
+  recommend: true
+  rating: 5.0
+  original_year: "1868"
+  pages: 1296
+  date_read: "2026-05-16"
+- title: "Japanese Death Poems"
+  author: "Yoel Hoffmann"
+  recommend: false
+  rating: null
+  original_year: "1985"
+  pages: 368
+  date_read: null
+- title: "Confessions of a Mask"
+  author: "Yukio Mishima"
+  recommend: false
+  rating: null
+  original_year: "1949"
+  pages: 224
+  date_read: null
+- title: "Real Things Real People Are Really Doing"
+  author: "Wayne Spear"
+  recommend: false
+  rating: null
+  original_year: "2011"
+  pages: 65
+  date_read: "2026-03-19"
+- title: "Runaway Horses (The Sea of Fertility, #2)"
+  author: "Yukio Mishima"
+  recommend: true
+  rating: 3.0
+  original_year: "1969"
+  pages: 432
+  date_read: "2024-01-06"
+- title: "The Temple of Dawn (The Sea of Fertility, #3)"
+  author: "Yukio Mishima"
+  recommend: false
+  rating: 1.0
+  original_year: "1970"
+  pages: 336
+  date_read: "2025-05-02"
+- title: "The Frolic of the Beasts"
+  author: "Yukio Mishima"
+  recommend: false
+  rating: 3.0
+  original_year: "1961"
+  pages: 166
+  date_read: "2024-11-21"
+- title: "Norwegian Wood"
+  author: "Haruki Murakami"
+  recommend: false
+  rating: 3.0
+  original_year: "1987"
+  pages: 296
+  date_read: "2024-03-23"
+- title: "The Setting Sun"
+  author: "Osamu Dazai"
+  recommend: false
+  rating: 3.0
+  original_year: "1947"
+  pages: 175
+  date_read: "2024-04-02"
+- title: "Novelist as a Vocation"
+  author: "Haruki Murakami"
+  recommend: false
+  rating: 4.0
+  original_year: "2015"
+  pages: 224
+  date_read: "2024-04-11"
+- title: "The Sailor Who Fell from Grace with the Sea"
+  author: "Yukio Mishima"
+  recommend: false
+  rating: 3.0
+  original_year: "1963"
+  pages: 181
+  date_read: "2024-04-18"
+- title: "Naoki Urasawa's Monster, Volume 1 (Naoki Urasawa's Monster: Kanzenban, #1)"
+  author: "Naoki Urasawa"
+  recommend: false
+  rating: null
+  original_year: "1995"
+  pages: 424
+  date_read: "2024-06-16"
+- title: "Naoki Urasawa's Monster, Volume 2 (Naoki Urasawa's Monster: Kanzenban, #2)"
+  author: "Naoki Urasawa"
+  recommend: false
+  rating: null
+  original_year: "1996"
+  pages: 400
+  date_read: "2024-07-18"
+- title: "Life for Sale"
+  author: "Yukio Mishima"
+  recommend: false
+  rating: 3.0
+  original_year: "1968"
+  pages: 192
+  date_read: "2024-10-27"
+- title: "The Travelling Cat Chronicles"
+  author: "Hiro Arikawa"
+  recommend: false
+  rating: null
+  original_year: "2012"
+  pages: 281
+  date_read: "2025-04-03"
+- title: "In Praise of Shadows"
+  author: "Jun'ichirō Tanizaki"
+  recommend: false
+  rating: null
+  original_year: "1933"
+  pages: 56
+  date_read: "2025-05-29"
+- title: "Brain Droppings"
+  author: "George Carlin"
+  recommend: false
+  rating: null
+  original_year: "1997"
+  pages: 272
+  date_read: null
+- title: "Steve Jobs"
+  author: "Walter Isaacson"
+  recommend: true
+  rating: null
+  original_year: "2011"
+  pages: 630
+  date_read: "2025-06-19"
+- title: "Plunder: Private Equity's Plan to Pillage America"
+  author: "Brendan Ballou"
+  recommend: true
+  rating: null
+  original_year: "2023"
+  pages: 368
+  date_read: "2025-06-05"
+- title: "Elon Musk"
+  author: "Walter Isaacson"
+  recommend: false
+  rating: null
+  original_year: "2023"
+  pages: 688
+  date_read: "2025-05-29"
+- title: "The Razor’s Edge"
+  author: "W. Somerset Maugham"
+  recommend: false
+  rating: 1.0
+  original_year: "1944"
+  pages: 314
+  date_read: "2025-04-15"
+- title: "Oblivion"
+  author: "David Foster Wallace"
+  recommend: false
+  rating: null
+  original_year: "2004"
+  pages: 329
+  date_read: "2025-04-01"
+- title: "The Big Short: Inside the Doomsday Machine"
+  author: "Michael   Lewis"
+  recommend: false
+  rating: 4.0
+  original_year: "2010"
+  pages: 291
+  date_read: null
+- title: "The Metamorphosis"
+  author: "Franz Kafka"
+  recommend: false
+  rating: 2.0
+  original_year: "1915"
+  pages: 201
+  date_read: null
+- title: "1984"
+  author: "George Orwell"
+  recommend: false
+  rating: 2.0
+  original_year: "1949"
+  pages: 368
+  date_read: null
+- title: "American Cartel: Inside the Battle to Bring Down the Opioid Industry"
+  author: "Scott Higham"
+  recommend: false
+  rating: 4.0
+  original_year: "2022"
+  pages: 401
+  date_read: "2023-07-23"
+- title: "Zero to One: Notes on Startups, or How to Build the Future"
+  author: "Peter Thiel"
+  recommend: false
+  rating: 3.0
+  original_year: "2014"
+  pages: 195
+  date_read: "2023-07-23"
+- title: "Siddhartha"
+  author: "Hermann Hesse"
+  recommend: false
+  rating: 3.0
+  original_year: "1922"
+  pages: 152
+  date_read: "2024-02-24"
+- title: "The Road to Serfdom"
+  author: "Friedrich A. Hayek"
+  recommend: false
+  rating: 3.0
+  original_year: "1944"
+  pages: 274
+  date_read: "2023-09-21"
+- title: "Candide"
+  author: "Voltaire"
+  recommend: false
+  rating: 4.0
+  original_year: "1759"
+  pages: 129
+  date_read: "2023-08-13"
+- title: "Freakonomics: A Rogue Economist Explores the Hidden Side of Everything"
+  author: "Steven D. Levitt"
+  recommend: false
+  rating: 4.0
+  original_year: "2005"
+  pages: 268
+  date_read: "2023-08-20"
+- title: "The Early Chinese Empires: Qin and Han (History of Imperial China, #1)"
+  author: "Mark Edward Lewis"
+  recommend: false
+  rating: 3.0
+  original_year: "2007"
+  pages: 336
+  date_read: "2024-02-25"
+- title: "Pachinko"
+  author: "Min Jin Lee"
+  recommend: true
+  rating: 4.0
+  original_year: "2017"
+  pages: 496
+  date_read: "2024-03-09"
+- title: "Meditations"
+  author: "Marcus Aurelius"
+  recommend: false
+  rating: 3.0
+  original_year: "180"
+  pages: 254
+  date_read: "2024-02-05"
+- title: "The Burnout Society"
+  author: "Byung-Chul Han"
+  recommend: false
+  rating: 3.0
+  original_year: "2010"
+  pages: 60
+  date_read: "2024-03-10"
+- title: "The War on Normal People: The Truth About America's Disappearing Jobs and Why Universal Basic Income Is Our Future"
+  author: "Andrew   Yang"
+  recommend: false
+  rating: 3.0
+  original_year: "2018"
+  pages: 304
+  date_read: "2024-03-26"
+- title: "Flowers for Algernon"
+  author: "Daniel Keyes"
+  recommend: false
+  rating: 4.0
+  original_year: "1966"
+  pages: 228
+  date_read: "2024-04-13"
+- title: "The Art of War"
+  author: "Sun Tzu"
+  recommend: false
+  rating: 3.0
+  original_year: "c. 500 BCE"
+  pages: 170
+  date_read: "2024-07-15"
+- title: "Nothing to Envy: Ordinary Lives in North Korea"
+  author: "Barbara Demick"
+  recommend: true
+  rating: 4.0
+  original_year: "2009"
+  pages: 338
+  date_read: null
+- title: "Killers of the Flower Moon: The Osage Murders and the Birth of the FBI"
+  author: "David Grann"
+  recommend: false
+  rating: 3.0
+  original_year: "2017"
+  pages: 338
+  date_read: "2024-05-13"
+- title: "Bruce Lee: A Life"
+  author: "Matthew Polly"
+  recommend: false
+  rating: 4.0
+  original_year: "2018"
+  pages: 642
+  date_read: "2024-06-09"
+- title: "SuperFreakonomics: Global Cooling, Patriotic Prostitutes And Why Suicide Bombers Should Buy Life Insurance"
+  author: "Steven D. Levitt"
+  recommend: false
+  rating: 3.0
+  original_year: "2009"
+  pages: 270
+  date_read: "2024-07-10"
+- title: "The Picture of Dorian Gray"
+  author: "Oscar Wilde"
+  recommend: true
+  rating: 4.0
+  original_year: "1890"
+  pages: 272
+  date_read: "2024-08-08"
+- title: "Surveillance State: China's Quest to Launch a New Era of Social Control"
+  author: "Josh Chin"
+  recommend: false
+  rating: 4.0
+  original_year: null
+  pages: 310
+  date_read: "2024-10-06"
+- title: "When Breath Becomes Air"
+  author: "Paul Kalanithi"
+  recommend: false
+  rating: 4.0
+  original_year: "2016"
+  pages: 208
+  date_read: "2024-10-19"
+- title: "Letter to a Christian Nation"
+  author: "Sam Harris"
+  recommend: false
+  rating: null
+  original_year: "2006"
+  pages: 96
+  date_read: "2022-07-10"
+- title: "You Can Be a Stock Market Genius: Uncover the Secret Hiding Places of Stock Market Profits"
+  author: "Joel Greenblatt"
+  recommend: false
+  rating: null
+  original_year: "1997"
+  pages: 285
+  date_read: null
+- title: "Brave New World"
+  author: "Aldous Huxley"
+  recommend: false
+  rating: 3.0
+  original_year: "1932"
+  pages: 239
+  date_read: "2023-08-27"

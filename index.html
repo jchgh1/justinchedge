@@ -1,9 +1,9 @@
 ---
 layout: default
 ---
-<main>
+<main class="home-page">
   <section class="about-section">
-    <p class="about-copy">My personal website where I provide life updates and writings when I have the itch. I have quit my finance job at the bank and I now travel around, losing my retirement funding. Hope you enjoy reading.</p>
+    <p class="about-copy">{{ site.data.site.bio | escape }}</p>
   </section>
 
   <section class="archive-feed">
@@ -17,13 +17,15 @@ layout: default
       <p id="search-empty" hidden>No matching posts.</p>
     </div>
     <div id="articles">
-      <article class="archive-entry pinned-reading" id="reading-recommendations" data-date="2026-12-09" data-search="Reading recommendations December 9, 2026 Dec 9, 2026 2026-12-09 12/9/2026 Books I’ve read, with recommendations and the full reading list.">
-        <a class="article-card-link" href="{{ '/reading.html' | relative_url }}">
-          <div class="feed-section-label">Start here</div>
-          <h2 class="article-title">Reading recommendations</h2>
-          <div class="article-date">December 9, 2026</div>
-        </a>
-      </article>
+      {% for pinned in site.data.site.pinned_posts %}
+        <article class="archive-entry pinned-reading" id="pinned-{{ pinned.title | slugify }}" data-date="{{ pinned.date | date: '%Y-%m-%d' }}" data-search="{{ pinned.title | escape }} {{ pinned.date | date: '%B %-d, %Y' }} {{ pinned.date | date: '%b %-d, %Y' }} {{ pinned.date | date: '%Y-%m-%d' }} {{ pinned.date | date: '%-m/%-d/%Y' }}">
+          <a class="article-card-link" href="{{ pinned.url | relative_url }}">
+            <div class="feed-section-label">Start here</div>
+            <h2 class="article-title">{{ pinned.title | escape }}</h2>
+            <div class="article-date">{{ pinned.date | date: "%B %-d, %Y" }}</div>
+          </a>
+        </article>
+      {% endfor %}
       {% assign sorted_posts = site.posts | sort: "date" | reverse %}
       {% if site.posts.size > 0 %}<div id="all-posts-label" class="feed-section-label">All posts</div>{% endif %}
       {% for post in sorted_posts %}

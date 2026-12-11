@@ -1,24 +1,63 @@
-# Justin Hedge website
+# Updating Justin's website from your phone
 
-This is a GitHub Pages site built with Jekyll. GitHub Pages converts the Markdown files in `_posts/` into individual post pages and fills the home page archive automatically.
+The site is built with Jekyll. A commit to the production branch on GitHub starts a Cloudflare Pages deployment.
 
-## Add a post
+## Quick guide
 
-Create a file in `_posts/` named `YYYY-MM-DD-your-post-title.md` and add front matter at the top:
+| To change | Edit this file |
+| --- | --- |
+| Add or revise an essay | `_posts/YYYY-MM-DD-your-title.md` |
+| Change the homepage bio or pinned links | `_data/site.yml` |
+| Add a book, change its read date, or recommend it | `_data/books.yml` |
 
-```yaml
+You usually only need these files. Leave the HTML, CSS, JavaScript, and `_config.yml` alone unless you want to change how the site works or looks.
+
+## Add an essay
+
+On your phone, open the repository on GitHub in a browser. Choose **Add file → Create new file** and enter a path like:
+
+`_posts/2026-12-11-a-short-title.md`
+
+Paste this at the top, then write the essay below the second `---` using Markdown:
+
+```markdown
 ---
 layout: post
-title: Your post title
-date: YYYY-MM-DD
+title: "A Short Title"
+date: 2026-12-11
 ---
+
+Write your essay here.
 ```
 
-Write the post below the closing `---` using standard Markdown. The home page sorts posts by date, displays the newest post's excerpt, and links every title to its full page.
+Use the same date in the filename and `date` field. To edit an essay, open its file in `_posts/` and tap the pencil/edit control. Commit the change to the production branch (usually `main`) to publish it. GitHub's browser editor supports creating files in folders by typing the folder path in the filename field. [GitHub instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files)
 
-## Pages
+## Change the homepage bio or pinned links
 
-- `country.html` is the destination for the country button.
-- `reading.html` is the destination for the reading recommendations button.
-- `CNAME` configures the custom domain `justinchedge.com`.
+Edit `_data/site.yml`.
 
+- Replace the text under `bio: >-` to update the homepage paragraph.
+- Under `pinned_posts:`, edit a pinned item's `title`, `url`, or `date`.
+- To pin another item, copy the three indented fields under the existing list item. Use a site path for `url`, such as `/reading.html` or `/your-post-title/`.
+
+Keep text values indented under their labels. Put quotes around dates in `YYYY-MM-DD` format.
+
+## Update the books list
+
+Edit `_data/books.yml`. Each book is one small block. On your phone, use the browser's **Find in Page** command to locate an existing title, then edit only the field you need. Add this block at the end for a new book; the site sorts the list by title automatically:
+
+```yaml
+- title: "Book title"
+  author: "Author name"
+  recommend: false
+  rating: null
+  original_year: null
+  pages: null
+  date_read: "2026-12-11"
+```
+
+Change `recommend` to `true` to show the book in the recommendations list. Use `date_read: null` if you do not know the date; otherwise use `YYYY-MM-DD`. When editing an existing book, change only the field you need.
+
+## After you commit
+
+Cloudflare Pages builds the site from the commit. Check the commit or deployment status in GitHub/Cloudflare if the change does not appear after the build finishes.
