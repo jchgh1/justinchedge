@@ -14,7 +14,6 @@ permalink: /reading.html
         <article class="book-entry">
           <div class="book-line"><span><span class="book-title">{{ book.title }}</span> <span class="book-author">by {{ book.author }}</span></span></div>
         </article>
-        {% unless forloop.last %}<hr class="book-separator">{% endunless %}
       {% endfor %}
     </div>
   </section>
@@ -30,7 +29,6 @@ permalink: /reading.html
             <span><span class="book-title">{{ book.title }}</span> <span class="book-author">by {{ book.author }}</span></span>
           </div>
         </article>
-        {% unless forloop.last %}<hr class="book-separator">{% endunless %}
       {% endfor %}
     </div>
   </section>
