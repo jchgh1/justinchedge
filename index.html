@@ -1,23 +1,37 @@
 ---
 layout: default
 ---
-<nav class="top-navigation" aria-label="Archive navigation"><div id="year-navigation"></div><button class="search-toggle" type="button" onclick="toggleSearch()">[Search]</button></nav>
-<div id="search-box"><input id="search-input" type="search" placeholder="Search articles..." oninput="searchArticles()" aria-label="Search articles"></div>
-<main id="articles">
-  {% assign sorted_posts = site.posts | sort: "date" | reverse %}
-  {% for post in sorted_posts %}
-    {% assign post_id = post.date | date: "article-%Y-%m-%d" %}
-    {% if forloop.first %}<article class="article" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}"><a class="article-card-link" href="{{ post.url | relative_url }}">{% else %}{% if forloop.index == 2 %}<div class="archive-list">{% endif %}<article class="archive-entry" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}"><a class="article-card-link" href="{{ post.url | relative_url }}">{% endif %}
-      <div class="article-date">{{ post.date | date: "%B %-d, %Y" }}</div>
-      <h2 class="article-title">{{ post.title }}</h2>
-    </a></article>
-    {% if forloop.last and forloop.index > 1 %}</div>{% endif %}
-  {% else %}<p>No posts yet.</p>{% endfor %}
-  <article class="archive-entry archive-page-entry" id="reading-recommendations" data-date="2026-12-09">
+<main>
+  <section class="about-section">
+    <h1 class="page-title">About</h1>
+    <div class="about-location">
+      <span>What country is Justin in right now?</span>
+      <strong>The United States</strong>
+    </div>
+  </section>
+
+  <article class="archive-entry archive-page-entry pinned-reading" id="reading-recommendations" data-date="2026-12-09">
     <a class="article-card-link" href="{{ '/reading.html' | relative_url }}">
       <div class="article-date">December 9, 2026</div>
       <h2 class="article-title">Reading recommendations</h2>
       <p class="article-excerpt">Books I’ve read, with recommendations and the full reading list.</p>
     </a>
   </article>
+
+  <section class="writings-section" aria-label="Writings">
+    <h2 class="page-title">Writings</h2>
+    <nav class="top-navigation" aria-label="Archive navigation"><div id="year-navigation"></div><button class="search-toggle" type="button" onclick="toggleSearch()">[Search]</button></nav>
+    <div id="search-box"><input id="search-input" type="search" placeholder="Search articles..." oninput="searchArticles()" aria-label="Search articles"></div>
+    <div id="articles">
+      {% assign sorted_posts = site.posts | sort: "date" | reverse %}
+      {% for post in sorted_posts %}
+        {% assign post_id = post.date | date: "article-%Y-%m-%d" %}
+        {% if forloop.first %}<article class="article" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}"><a class="article-card-link" href="{{ post.url | relative_url }}">{% else %}{% if forloop.index == 2 %}<div class="archive-list">{% endif %}<article class="archive-entry" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}"><a class="article-card-link" href="{{ post.url | relative_url }}">{% endif %}
+          <div class="article-date">{{ post.date | date: "%B %-d, %Y" }}</div>
+          <h3 class="article-title">{{ post.title }}</h3>
+        </a></article>
+        {% if forloop.last and forloop.index > 1 %}</div>{% endif %}
+      {% else %}<p>No posts yet.</p>{% endfor %}
+    </div>
+  </section>
 </main>

@@ -65,41 +65,6 @@ function generateNavigation() {
   });
 }
 
-function setupMobileMenu() {
-  const menu = document.querySelector(".site-menu");
-  const toggle = document.getElementById("menu-toggle");
-  const navigation = document.getElementById("site-navigation");
-  if (!menu || !toggle || !navigation) return;
-
-  const setOpen = open => {
-    toggle.setAttribute("aria-expanded", String(open));
-    navigation.classList.toggle("open", open);
-  };
-  document.addEventListener("pointerdown", event => {
-    if (!menu.contains(event.target)) setOpen(false);
-  });
-
-  document.addEventListener("touchend", event => {
-    if (toggle.getAttribute("aria-expanded") !== "true") return;
-    const touch = event.changedTouches[0];
-    const target = document.elementFromPoint(touch.clientX, touch.clientY);
-    if (target && !menu.contains(target)) setOpen(false);
-  }, { passive: true });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") setOpen(false);
-  });
-}
-
-function toggleMobileMenu() {
-  const toggle = document.getElementById("menu-toggle");
-  const navigation = document.getElementById("site-navigation");
-  if (!toggle || !navigation) return;
-  const open = toggle.getAttribute("aria-expanded") !== "true";
-  toggle.setAttribute("aria-expanded", String(open));
-  navigation.classList.toggle("open", open);
-}
-
 function generateArticleToc() {
   const body = document.getElementById("post-body");
   const toc = document.getElementById("article-toc");
@@ -129,6 +94,5 @@ function generateArticleToc() {
 
 document.addEventListener("DOMContentLoaded", () => {
   generateNavigation();
-  setupMobileMenu();
   generateArticleToc();
 });
