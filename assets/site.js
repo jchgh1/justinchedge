@@ -1,14 +1,47 @@
-function toggleSearch() {
+function toggleSearch(forceOpen) {
   const box = document.getElementById("search-box");
-  box.classList.toggle("open");
-  if (box.classList.contains("open")) document.getElementById("search-input").focus();
+  const input = document.getElementById("search-input");
+  const button = document.getElementById("search-toggle");
+  if (!box || !input || !button) return;
+  const open = typeof forceOpen === "boolean" ? forceOpen : !box.classList.contains("open");
+  box.classList.toggle("open", open);
+  button.setAttribute("aria-expanded", String(open));
+  if (open) input.focus();
+  else {
+    input.value = "";
+    searchArticles();
+  }
 }
 
 function searchArticles() {
-  const query = document.getElementById("search-input").value.toLowerCase().trim();
-  document.querySelectorAll("[data-date]").forEach(article => {
-    article.style.display = article.innerText.toLowerCase().includes(query) ? "" : "none";
+  const input = document.getElementById("search-input");
+  if (!input) return;
+  const query = input.value.toLowerCase().trim();
+  const terms = query.split(/\s+/).filter(Boolean);
+  const entries = [...document.querySelectorAll("#articles article[data-search]")];
+  let matches = 0;
+
+  entries.forEach(entry => {
+    const haystack = [entry.dataset.search, entry.dataset.date, entry.innerText].join(" ").toLowerCase();
+    const match = terms.every(term => haystack.includes(term));
+    entry.hidden = !match;
+    if (match) matches += 1;
   });
+
+  const status = document.getElementById("search-status");
+  const empty = document.getElementById("search-empty");
+  const clear = document.querySelector(".search-clear");
+  if (status) status.textContent = query ? `${matches} ${matches === 1 ? "result" : "results"}` : "";
+  if (empty) empty.hidden = !query || matches > 0;
+  if (clear) clear.hidden = !query;
+}
+
+function clearArticleSearch() {
+  const input = document.getElementById("search-input");
+  if (!input) return;
+  input.value = "";
+  searchArticles();
+  input.focus();
 }
 
 
@@ -95,4 +128,10 @@ function generateArticleToc() {
 document.addEventListener("DOMContentLoaded", () => {
   generateNavigation();
   generateArticleToc();
+  const searchInput = document.getElementById("search-input");
+  if (searchInput) {
+    searchInput.addEventListener("keydown", event => {
+      if (event.key === "Escape") toggleSearch(false);
+    });
+  }
 });

@@ -8,24 +8,32 @@ layout: default
   </section>
 
   <section class="archive-feed">
-    <nav class="top-navigation" aria-label="Archive navigation"><div id="year-navigation"></div><button class="search-toggle" type="button" onclick="toggleSearch()">[Search]</button></nav>
-    <div id="search-box"><input id="search-input" type="search" placeholder="Search articles..." oninput="searchArticles()" aria-label="Search articles"></div>
+    <nav class="top-navigation" aria-label="Archive navigation">
+      <div id="year-navigation"></div>
+      <button class="search-toggle" id="search-toggle" type="button" onclick="toggleSearch()" aria-expanded="false" aria-controls="search-box">Search</button>
+    </nav>
+    <div id="search-box" class="search-box">
+      <input id="search-input" type="search" placeholder="Search dates, titles, or text" oninput="searchArticles()" aria-label="Search posts" autocomplete="off">
+      <button class="search-clear" type="button" onclick="clearArticleSearch()" aria-label="Clear search" hidden>Clear</button>
+      <span id="search-status" aria-live="polite"></span>
+    </div>
+    <p id="search-empty" hidden>No matching posts.</p>
     <div id="articles">
-      <article class="archive-entry archive-page-entry pinned-reading" id="reading-recommendations" data-date="2026-12-09">
+      <article class="archive-entry" id="reading-recommendations" data-date="2026-12-09" data-search="Reading recommendations December 9, 2026 Dec 9, 2026 2026-12-09 12/9/2026 Books I’ve read, with recommendations and the full reading list.">
         <a class="article-card-link" href="{{ '/reading.html' | relative_url }}">
           <div class="article-date">December 9, 2026</div>
           <h2 class="article-title">Reading recommendations</h2>
-          <p class="article-excerpt">Books I’ve read, with recommendations and the full reading list.</p>
         </a>
       </article>
       {% assign sorted_posts = site.posts | sort: "date" | reverse %}
       {% for post in sorted_posts %}
         {% assign post_id = post.date | date: "article-%Y-%m-%d" %}
-        {% if forloop.first %}<article class="article" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}"><a class="article-card-link" href="{{ post.url | relative_url }}">{% else %}{% if forloop.index == 2 %}<div class="archive-list">{% endif %}<article class="archive-entry" data-date="{{ post.date | date: '%Y-%m-%d' }}" id="{{ post_id }}"><a class="article-card-link" href="{{ post.url | relative_url }}">{% endif %}
-          <div class="article-date">{{ post.date | date: "%B %-d, %Y" }}</div>
-          <h3 class="article-title">{{ post.title }}</h3>
-        </a></article>
-        {% if forloop.last and forloop.index > 1 %}</div>{% endif %}
+        <article class="archive-entry" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.date | date: '%B %-d, %Y' }} {{ post.date | date: '%b %-d, %Y' }} {{ post.date | date: '%Y-%m-%d' }} {{ post.date | date: '%-m/%-d/%Y' }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}" id="{{ post_id }}">
+          <a class="article-card-link" href="{{ post.url | relative_url }}">
+            <div class="article-date">{{ post.date | date: "%B %-d, %Y" }}</div>
+            <h2 class="article-title">{{ post.title }}</h2>
+          </a>
+        </article>
       {% else %}<p>No posts yet.</p>{% endfor %}
     </div>
   </section>
