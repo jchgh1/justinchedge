@@ -1,10 +1,10 @@
 ---
 layout: post
 title: Lorem Ipsum Layout Preview
-permalink: /example-post-preview.html
+date: 2026-12-11
 ---
 
-This page is a layout preview, not a real post.
+This is a layout preview with placeholder text.
 
 **Lorem Ipsum**
 

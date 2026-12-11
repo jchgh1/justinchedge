@@ -13,8 +13,9 @@ layout: default
     </a></article>
     {% if forloop.last and forloop.index > 1 %}</div>{% endif %}
   {% else %}<p>No posts yet.</p>{% endfor %}
-  <article class="archive-entry archive-page-entry">
+  <article class="archive-entry archive-page-entry" id="reading-recommendations" data-date="2026-12-09">
     <a class="article-card-link" href="{{ '/reading.html' | relative_url }}">
+      <div class="article-date">December 9, 2026</div>
       <h2 class="article-title">Reading recommendations</h2>
       <p class="article-excerpt">Books I’ve read, with recommendations and the full reading list.</p>
     </a>
