@@ -8,20 +8,19 @@ layout: default
   </section>
 
   <section class="archive-feed">
-    <nav class="top-navigation" aria-label="Archive navigation">
-      <div id="year-navigation"></div>
-      <button class="search-toggle" id="search-toggle" type="button" onclick="toggleSearch()" aria-expanded="false" aria-controls="search-box">Search</button>
-    </nav>
     <div id="search-box" class="search-box">
-      <input id="search-input" type="search" placeholder="Search dates, titles, or text" oninput="searchArticles()" aria-label="Search posts" autocomplete="off">
-      <button class="search-clear" type="button" onclick="clearArticleSearch()" aria-label="Clear search" hidden>Clear</button>
-      <span id="search-status" aria-live="polite"></span>
+      <div class="search-row">
+        <input id="search-input" type="search" placeholder="Search dates, titles, or text" oninput="searchArticles()" aria-label="Search posts" autocomplete="off">
+        <button class="search-clear" type="button" onclick="clearArticleSearch()" aria-label="Clear search" hidden>Clear</button>
+        <span id="search-status" aria-live="polite"></span>
+      </div>
+      <div id="date-suggestions" class="date-suggestions" role="listbox" aria-label="Matching dates" hidden></div>
+      <p id="search-empty" hidden>No matching posts.</p>
     </div>
-    <p id="search-empty" hidden>No matching posts.</p>
     <div id="articles">
-      <article class="archive-entry" id="reading-recommendations" data-date="2026-12-09" data-search="Reading recommendations December 9, 2026 Dec 9, 2026 2026-12-09 12/9/2026 Books I’ve read, with recommendations and the full reading list.">
+      <article class="archive-entry pinned-reading" id="reading-recommendations" data-date="2026-12-09" data-search="Reading recommendations December 9, 2026 Dec 9, 2026 2026-12-09 12/9/2026 Books I’ve read, with recommendations and the full reading list.">
         <a class="article-card-link" href="{{ '/reading.html' | relative_url }}">
-          <div class="article-date">December 9, 2026</div>
+          <div class="article-date"><span class="pinned-indicator">Pinned</span>December 9, 2026</div>
           <h2 class="article-title">Reading recommendations</h2>
         </a>
       </article>
