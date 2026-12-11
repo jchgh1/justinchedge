@@ -117,7 +117,7 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 .date-suggestion span:first-child{font-size:13.6px}
 #articles.searching>.pinned-reading{margin:0 0 24px!important;padding:0!important;border:0!important}
 #articles.searching>.pinned-reading .feed-section-label{display:none!important}
-@media(max-width:480px){.container{padding-left:8px!important;padding-right:8px!important}.site-header{padding-left:8px!important;padding-right:8px!important}}
+@media(max-width:480px){.container{padding-left:18px!important;padding-right:18px!important}.site-header{padding-left:18px!important;padding-right:18px!important}}
 #search-box .search-row{width:100%;border-bottom:1px solid rgba(182,191,193,.55)}
 #search-box .search-row:focus-within{border-color:var(--red)}
 #search-box .search-row #search-input{border-bottom:0!important}
