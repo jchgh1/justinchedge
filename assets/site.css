@@ -138,3 +138,12 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 /* Article titles use the burgundy accent. */
 .article-card-link .article-title,
 .article > .article-title { color: var(--red); }
+
+/* Current accent adjustments */
+.pinned-reading { border-left-color: #7895A7 !important; }
+#search-box .search-row:focus-within { border-color: #7895A7 !important; }
+#search-box #search-input:focus { border-color: #7895A7 !important; }
+.article-card-link .article-title,
+.archive-entry .article-title,
+.prose .article-title,
+.book-title { color: #984653 !important; }
