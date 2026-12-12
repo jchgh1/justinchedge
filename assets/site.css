@@ -54,9 +54,9 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 .date-suggestion-empty{padding:10px 12px;color:var(--muted);font-size:15px}
 .search-result-focus{transition:background-color .2s ease;background:rgba(0,180,155,.14)!important}
 .about-copy{margin-bottom:20px}
-.pinned-reading{position:relative;margin:0 0 48px!important;padding:0 0 0 14px!important;border-left:2px solid rgba(241,90,48,.72)!important}
+.pinned-reading{position:relative;margin:0 0 48px!important;padding:0 0 0 14px!important;border-left:2px solid rgba(152,70,83,.72)!important}
 .pinned-reading .article-date{display:flex;align-items:center;gap:10px;margin-bottom:7px!important}
-.pinned-indicator{display:inline-block;padding:2px 7px;border:1px solid rgba(241,90,48,.6);color:var(--red);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.pinned-indicator{display:inline-block;padding:2px 7px;border:1px solid rgba(152,70,83,.6);color:var(--red);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .pinned-reading .article-title{font-size:20px!important}
 .brand-mark{position:relative;overflow:hidden;background:conic-gradient(var(--red) 0 25%,var(--red-hover) 25% 50%,var(--muted) 50% 75%,var(--background) 75% 100%)}
 .brand-mark::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--background)}
@@ -92,11 +92,11 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 @media(max-width:480px){.country-page .country-title{font-size:28px}.current-location{margin-bottom:42px}.country-year h2{font-size:27px}.country-year li{grid-template-columns:90px 1fr;gap:12px}}
 
 .about-location a{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border:1px solid rgba(182,191,193,.52);background:rgba(182,191,193,.07);color:var(--text);text-decoration:none;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
-.about-location a:hover,.about-location a:focus-visible{border-color:var(--red);background:rgba(241,90,48,.12);color:var(--text);text-decoration:none;outline:0}
+.about-location a:hover,.about-location a:focus-visible{border-color:var(--red);background:rgba(152,70,83,.12);color:var(--text);text-decoration:none;outline:0}
 .country-year ul{position:relative;padding:0 0 0 25px}
 .country-year ul::before{position:absolute;top:11px;bottom:11px;left:6px;width:1px;background:rgba(182,191,193,.42);content:""}
 .country-year li{position:relative;grid-template-columns:minmax(90px,120px) 1fr;gap:16px;padding:11px 0}
-.country-year li::before{position:absolute;top:19px;left:-23px;width:7px;height:7px;border:1px solid var(--background);border-radius:50%;background:var(--red);box-shadow:0 0 0 1px rgba(241,90,48,.7);content:""}
+.country-year li::before{position:absolute;top:19px;left:-23px;width:7px;height:7px;border:1px solid var(--background);border-radius:50%;background:var(--red);box-shadow:0 0 0 1px rgba(152,70,83,.7);content:""}
 .country-year li time{font-size:14px}
 .country-year li span{font-size:18px}
 @media(max-width:480px){.country-year ul{padding-left:23px}.country-year li{grid-template-columns:82px 1fr;gap:12px}.country-year li::before{left:-21px}}
@@ -134,3 +134,7 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 .home-page #articles>.pinned-reading{margin-bottom:26px!important}
 .home-page #articles.searching>.pinned-reading{margin-bottom:36px!important}
 .home-page .feed-section-label{margin-bottom:12px}
+
+/* Article titles use the burgundy accent. */
+.article-card-link .article-title,
+.article > .article-title { color: var(--red); }
