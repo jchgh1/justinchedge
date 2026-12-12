@@ -149,3 +149,6 @@ a{color:var(--text)}
 .side-button:hover,.side-buttons .side-button:hover,.side-buttons .side-button:focus-visible,.view-button:hover,.menu-toggle:hover,.menu-toggle:focus-visible{background:var(--primary)!important;border-color:var(--primary)!important;color:var(--text)!important}
 .post-page .article-title{color:var(--secondary)}
 .book-author{color:#D0D3D4}
+.post-page .article-title{color:var(--primary)}
+.reading-page .page-title{color:var(--primary)}
+.book-author{color:#D5D9DA;font-size:15px;font-style:italic}
