@@ -159,3 +159,7 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .back-link, .back-link:visited { display:inline-block; padding:7px 11px; border:1px solid var(--red); background:var(--red); color:#F2F4F4 !important; text-decoration:none; }
 .back-link:hover, .back-link:focus-visible { border-color:var(--red); background:var(--red); color:#F2F4F4 !important; }
 .post-page .article-title { color: var(--red) !important; }
+
+.back-link, .back-link:visited { padding:0; border:0; background:transparent; color:var(--red) !important; text-decoration:underline; }
+.back-link:hover, .back-link:focus-visible { background:transparent; color:var(--red-hover) !important; }
+.reading-page .page-title { color:var(--red); }
