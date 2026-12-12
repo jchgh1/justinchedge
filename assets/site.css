@@ -144,3 +144,8 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 .date-suggestion:hover,.date-suggestion:focus-visible{background:rgba(120,149,167,.14)}
 .search-result-focus{background:rgba(120,149,167,.14)!important}
 a{color:var(--text)}
+:root{--button:var(--primary)}
+.side-button,.side-buttons .side-button,.view-button,.menu-toggle{background:var(--primary)!important;border-color:var(--primary)!important;color:var(--text)!important}
+.side-button:hover,.side-buttons .side-button:hover,.side-buttons .side-button:focus-visible,.view-button:hover,.menu-toggle:hover,.menu-toggle:focus-visible{background:var(--primary)!important;border-color:var(--primary)!important;color:var(--text)!important}
+.post-page .article-title{color:var(--secondary)}
+.book-author{color:#D0D3D4}
