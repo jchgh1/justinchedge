@@ -148,3 +148,11 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .article-card-link:hover .article-title,
 .article-card-link:focus-visible .article-title { color: var(--text) !important; }
 .article-card-link:focus-visible { outline-color: var(--red-hover); }
+
+/* Keep homepage article links visibly blue on hover and keyboard focus. */
+.home-page .article-card-link:hover .article-title,
+.home-page .article-card-link:focus-visible .article-title { color: var(--red-hover) !important; }
+/* Navigation and reading buttons stay red across screen sizes and pages. */
+.side-buttons .side-button,
+.side-buttons .side-button:visited,
+.view-button { background: var(--red) !important; border-color: var(--red) !important; color: #F2F4F4 !important; }
