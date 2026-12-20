@@ -164,6 +164,29 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .back-link:hover, .back-link:focus-visible { background:transparent; color:var(--red-hover) !important; }
 .reading-page .page-title { color:var(--red); }
 
-.writing-toggle { display:inline-block; margin:0 0 20px; padding:4px 11px; border:1px solid var(--red); background:transparent; color:var(--text); font:inherit; cursor:pointer; }
+.writing-toggle {
+  display:inline-block;
+  margin:0 0 20px;
+  padding:3px 13px;
+  min-height:30px;
+  border:1px solid var(--red);
+  border-radius:999px;
+  background:rgba(152,70,83,.08);
+  color:var(--text);
+  font:inherit;
+  font-size:14px;
+  line-height:1.35;
+  cursor:pointer;
+  transition:background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+}
 .writing-toggle[hidden] { display:none; }
-.writing-toggle:hover, .writing-toggle:focus-visible { border-color:var(--red-hover); color:var(--red-hover); }
+.writing-toggle:hover, .writing-toggle:focus-visible {
+  border-color:var(--red-hover);
+  background:rgba(120,149,167,.14);
+  color:var(--text);
+}
+.writing-toggle:active { transform:scale(.96); }
+@media(prefers-reduced-motion:reduce) {
+  .writing-toggle { transition:none; }
+  .writing-toggle:active { transform:none; }
+}
