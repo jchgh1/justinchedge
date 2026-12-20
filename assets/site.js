@@ -25,20 +25,25 @@ function formatEntryDate(iso) {
   return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 }
 
-let selectedWritingType = "essay";
+let selectedWritingType = null;
 
 function setupWritingToggle() {
   const toggle = document.querySelector(".writing-toggle");
   if (!toggle) return;
+  const modes = [
+    { type: null, label: "All" },
+    { type: "essay", label: "Essays & Updates" },
+    { type: "fiction", label: "Fiction" }
+  ];
+  let index = 0;
   toggle.hidden = false;
-  toggle.querySelectorAll("button[data-type]").forEach(button => {
-    button.addEventListener("click", () => {
-      selectedWritingType = button.dataset.type;
-      toggle.querySelectorAll("button[data-type]").forEach(item => {
-        item.setAttribute("aria-pressed", String(item === button));
-      });
-      searchArticles();
-    });
+  toggle.addEventListener("click", () => {
+    index = (index + 1) % modes.length;
+    selectedWritingType = modes[index].type;
+    toggle.textContent = modes[index].label;
+    const next = modes[(index + 1) % modes.length].label;
+    toggle.setAttribute("aria-label", `Showing ${modes[index].label}. Switch to ${next}`);
+    searchArticles();
   });
 }
 
@@ -55,7 +60,7 @@ function searchArticles() {
     const [year, month, day] = entry.dataset.date.split("-").map(Number);
     const dateMatch = dateQuery && month === dateQuery.month && day === dateQuery.day && (!dateQuery.year || year === dateQuery.year);
     const haystack = [entry.dataset.search, entry.dataset.date, entry.innerText].join(" ").toLowerCase();
-    const typeMatch = entry.dataset.type === selectedWritingType;
+    const typeMatch = !selectedWritingType || entry.dataset.type === selectedWritingType;
     const match = typeMatch && (dateQuery ? dateMatch : terms.every(term => haystack.includes(term)));
     entry.hidden = !match;
     if (match) matching.push(entry);
@@ -73,9 +78,9 @@ function searchArticles() {
   if (allPostsLabel) allPostsLabel.hidden = !entries.some(entry => !entry.classList.contains("pinned-reading") && !entry.hidden);
   const typeEmpty = document.getElementById("type-empty");
   if (typeEmpty) {
-    const hasTypePosts = entries.some(entry => entry.dataset.type === selectedWritingType && !entry.classList.contains("pinned-reading"));
+    const hasTypePosts = entries.some(entry => (!selectedWritingType || entry.dataset.type === selectedWritingType) && !entry.classList.contains("pinned-reading"));
     typeEmpty.hidden = Boolean(query) || hasTypePosts;
-    typeEmpty.textContent = selectedWritingType === "fiction" ? "No fiction yet." : "No essays yet.";
+    typeEmpty.textContent = selectedWritingType === "fiction" ? "No fiction yet." : selectedWritingType === "essay" ? "No essays yet." : "No posts yet.";
   }
   if (status) status.textContent = query ? `${matching.length} ${matching.length === 1 ? "result" : "results"}` : "";
   if (empty) empty.hidden = !query || matching.length > 0;

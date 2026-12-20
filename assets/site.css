@@ -164,8 +164,6 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .back-link:hover, .back-link:focus-visible { background:transparent; color:var(--red-hover) !important; }
 .reading-page .page-title { color:var(--red); }
 
-.writing-toggle { display:flex; gap:16px; margin:0 0 20px; }
+.writing-toggle { display:inline-block; margin:0 0 20px; padding:4px 11px; border:1px solid var(--red); background:transparent; color:var(--text); font:inherit; cursor:pointer; }
 .writing-toggle[hidden] { display:none; }
-.writing-toggle button { padding:0 0 4px; border:0; border-bottom:1px solid transparent; background:transparent; color:var(--muted); font:inherit; cursor:pointer; }
-.writing-toggle button[aria-pressed="true"] { color:var(--text); border-bottom-color:var(--red); }
-.writing-toggle button:hover, .writing-toggle button:focus-visible { color:var(--red-hover); }
+.writing-toggle:hover, .writing-toggle:focus-visible { border-color:var(--red-hover); color:var(--red-hover); }
