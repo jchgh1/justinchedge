@@ -25,10 +25,13 @@ Paste this at the top, then write the essay below the second `---` using Markdow
 layout: post
 title: "A Short Title"
 date: 2026-12-11
+type: essay
 ---
 
 Write your essay here.
 ```
+
+Set `type: essay` or `type: fiction` to choose the homepage tab. Posts without a type appear under Essays.
 
 Use the same date in the filename and `date` field. To edit an essay, open its file in `_posts/` and tap the pencil/edit control. Commit the change to the production branch (usually `main`) to publish it. GitHub's browser editor supports creating files in folders by typing the folder path in the filename field. [GitHub instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files)
 

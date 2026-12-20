@@ -2,6 +2,7 @@
 layout: post
 title: The Documentarian Who Doesn't Record.
 date: 2026-12-15
+type: essay
 ---
 
 As I prepare to leave for my trip around the world, I find myself ideating ways to make the most of it. I've been hearing the same type of questions as I've told my friends and family about my plans. Things like, "Are you going to record it" or "will you post about it on Youtube". It's a natural thing to ask. Part of it is to be able to share with loved ones and a potential audience the experiences you are having. Another consideration is maybe you could monetize the trip. Turn it into a career. It may even be as simple as just having something to look back on. Either way I've been asking myself if I want to document my journey and through what medium. And for what purpose?

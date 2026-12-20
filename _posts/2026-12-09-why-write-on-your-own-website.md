@@ -2,6 +2,7 @@
 layout: post
 title: Why Write On Your Own Website?
 date: 2026-12-09
+type: essay
 ---
 
 The reason why I'm posting my future writings on my website is because of the association with and impact of the platform that one chooses.

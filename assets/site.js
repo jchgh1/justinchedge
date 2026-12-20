@@ -25,6 +25,23 @@ function formatEntryDate(iso) {
   return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 }
 
+let selectedWritingType = "essay";
+
+function setupWritingToggle() {
+  const toggle = document.querySelector(".writing-toggle");
+  if (!toggle) return;
+  toggle.hidden = false;
+  toggle.querySelectorAll("button[data-type]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedWritingType = button.dataset.type;
+      toggle.querySelectorAll("button[data-type]").forEach(item => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      searchArticles();
+    });
+  });
+}
+
 function searchArticles() {
   const input = document.getElementById("search-input");
   if (!input) return;
@@ -38,7 +55,8 @@ function searchArticles() {
     const [year, month, day] = entry.dataset.date.split("-").map(Number);
     const dateMatch = dateQuery && month === dateQuery.month && day === dateQuery.day && (!dateQuery.year || year === dateQuery.year);
     const haystack = [entry.dataset.search, entry.dataset.date, entry.innerText].join(" ").toLowerCase();
-    const match = dateQuery ? dateMatch : terms.every(term => haystack.includes(term));
+    const typeMatch = entry.dataset.type === selectedWritingType;
+    const match = typeMatch && (dateQuery ? dateMatch : terms.every(term => haystack.includes(term)));
     entry.hidden = !match;
     if (match) matching.push(entry);
   });
@@ -53,6 +71,12 @@ function searchArticles() {
   if (pinnedLabel) pinnedLabel.hidden = Boolean(query);
   const allPostsLabel = document.getElementById("all-posts-label");
   if (allPostsLabel) allPostsLabel.hidden = !entries.some(entry => !entry.classList.contains("pinned-reading") && !entry.hidden);
+  const typeEmpty = document.getElementById("type-empty");
+  if (typeEmpty) {
+    const hasTypePosts = entries.some(entry => entry.dataset.type === selectedWritingType && !entry.classList.contains("pinned-reading"));
+    typeEmpty.hidden = Boolean(query) || hasTypePosts;
+    typeEmpty.textContent = selectedWritingType === "fiction" ? "No fiction yet." : "No essays yet.";
+  }
   if (status) status.textContent = query ? `${matching.length} ${matching.length === 1 ? "result" : "results"}` : "";
   if (empty) empty.hidden = !query || matching.length > 0;
   if (clear) clear.hidden = !query;
@@ -110,5 +134,6 @@ function estimateReadingTime() {
 
 document.addEventListener("DOMContentLoaded", () => {
   estimateReadingTime();
+  setupWritingToggle();
   searchArticles();
 });
