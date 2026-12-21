@@ -28,23 +28,63 @@ function formatEntryDate(iso) {
 let selectedWritingType = null;
 
 function setupWritingToggle() {
-  const toggle = document.querySelector(".writing-toggle");
-  if (!toggle) return;
+  const group = document.querySelector("[data-writing-filter]");
+  const current = group?.querySelector(".expanding-filter-current");
+  const options = group?.querySelector(".expanding-filter-options");
+  if (!group || !current || !options) return;
   const modes = [
-    { type: null, label: "All" },
-    { type: "essay", label: "Essays & Updates" },
-    { type: "fiction", label: "Fiction" }
+    { type: null, label: "All", key: "all" },
+    { type: "essay", label: "Essays & Updates", key: "essay" },
+    { type: "fiction", label: "Fiction", key: "fiction" }
   ];
   let index = 0;
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    index = (index + 1) % modes.length;
+  let timer;
+  function selectMode(next) {
+    index = next;
     selectedWritingType = modes[index].type;
-    toggle.textContent = modes[index].label;
-    const next = modes[(index + 1) % modes.length].label;
-    toggle.setAttribute("aria-label", `Showing ${modes[index].label}. Switch to ${next}`);
+    current.textContent = modes[index].label;
+    current.setAttribute("aria-label", `Showing ${modes[index].label}. Click to cycle filters`);
+    options.querySelectorAll("[data-writing-option]").forEach(button => {
+      const active = button.dataset.writingOption === modes[index].key;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
     searchArticles();
+  }
+  function expand(value) {
+    group.classList.toggle("is-expanded", value);
+    current.setAttribute("aria-expanded", String(value));
+    options.setAttribute("aria-hidden", String(!value));
+    options.querySelectorAll("button").forEach(button => button.tabIndex = value && !button.hidden ? 0 : -1);
+    options.style.flexBasis = value ? options.scrollWidth + "px" : "0px";
+  }
+  function restartTimer() {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => expand(false), 5000);
+  }
+  current.addEventListener("click", () => {
+    if (group.classList.contains("is-expanded")) {
+      window.clearTimeout(timer);
+      expand(false);
+      return;
+    }
+    expand(true);
+    restartTimer();
   });
+  options.querySelectorAll("[data-writing-option]").forEach(button => button.addEventListener("click", () => {
+    const next = modes.findIndex(mode => mode.key === button.dataset.writingOption);
+    if (next >= 0) selectMode(next);
+    restartTimer();
+  }));
+  group.addEventListener("keydown", event => {
+    if (event.key === "Escape" && group.classList.contains("is-expanded")) {
+      window.clearTimeout(timer);
+      expand(false);
+      current.focus();
+    }
+  });
+  selectMode(0);
+  expand(false);
 }
 
 function searchArticles() {
@@ -172,16 +212,90 @@ function setupPrivateTracker() {
   const content = document.getElementById("tracker-content");
   const form = document.getElementById("tracker-password-form");
   const passwordInput = document.getElementById("tracker-password");
-  const message = document.getElementById("tracker-message");
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    message.textContent = "";
+  if (!lock || !content || !form || !passwordInput) return;
+
+  // Bind the category tabs during page initialization, before the panel is unlocked.
+  setupTrackerTabs(content);
+
+  function unlockIfCorrect() {
     if (passwordInput.value === "jazz") {
       lock.hidden = true;
       content.hidden = false;
       passwordInput.value = "";
-    } else {
-      message.textContent = "That password did not unlock the tracker.";
     }
+  }
+
+  passwordInput.addEventListener("input", unlockIfCorrect);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    unlockIfCorrect();
   });
 }
+
+
+function setupTrackerTabs(content) {
+  const group = content.querySelector("[data-tracker-filter]");
+  const current = group?.querySelector("[data-tracker-current]");
+  const options = group?.querySelector(".expanding-filter-options");
+  if (!group || !current || !options) return;
+  const keys = ["read", "listen", "watch", "misc", "todo"];
+  const tabs = [...group.querySelectorAll("[data-tracker-option]")];
+  const panels = [...content.querySelectorAll('[role="tabpanel"]')];
+  let index = 0;
+  let timer;
+  function activate(key) {
+    index = keys.indexOf(key);
+    if (index < 0) return;
+    const active = tabs.find(tab => tab.dataset.trackerOption === key);
+    current.textContent = active.textContent.trim();
+    current.dataset.trackerCurrent = key;
+    current.setAttribute("aria-controls", active.getAttribute("aria-controls"));
+    current.setAttribute("aria-selected", "true");
+    panels.forEach(panel => {
+      const selected = panel.id === active.getAttribute("aria-controls");
+      panel.hidden = !selected;
+      if (selected) panel.setAttribute("aria-labelledby", current.id);
+    });
+    tabs.forEach(tab => {
+      const selected = tab === active;
+      tab.classList.toggle("is-active", selected);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? -1 : (group.classList.contains("is-expanded") ? 0 : -1);
+    });
+  }
+  function expand(value) {
+    group.classList.toggle("is-expanded", value);
+    current.setAttribute("aria-expanded", String(value));
+    options.setAttribute("aria-hidden", String(!value));
+    options.querySelectorAll("button").forEach(button => button.tabIndex = value && !button.hidden ? 0 : -1);
+    options.style.flexBasis = value ? options.scrollWidth + "px" : "0px";
+  }
+  function restartTimer() {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => expand(false), 5000);
+  }
+  current.addEventListener("click", () => {
+    if (group.classList.contains("is-expanded")) {
+      window.clearTimeout(timer);
+      expand(false);
+      return;
+    }
+    expand(true);
+    restartTimer();
+  });
+  options.querySelectorAll("[data-tracker-option]").forEach(button => button.addEventListener("click", () => {
+    activate(button.dataset.trackerOption);
+    restartTimer();
+  }));
+  group.addEventListener("keydown", event => {
+    if (event.key === "Escape" && group.classList.contains("is-expanded")) {
+      window.clearTimeout(timer);
+      expand(false);
+      current.focus();
+    }
+  });
+  activate("read");
+  expand(false);
+}
+
+
