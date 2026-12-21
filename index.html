@@ -7,7 +7,14 @@ layout: default
   </section>
 
   <section class="archive-feed">
-    <button class="writing-toggle" type="button" aria-label="Showing all writing. Switch to Essays &amp; Updates" hidden>All</button>
+    <div class="writing-filter" data-writing-filter>
+      <button class="writing-toggle" type="button" aria-label="Showing All. Click to cycle filters" aria-haspopup="true" aria-expanded="false" hidden>All <span class="writing-toggle-chevron" aria-hidden="true">▸</span></button>
+      <div class="writing-options" aria-label="Writing filters" aria-hidden="true">
+        <button type="button" data-writing-option="essay" tabindex="-1">Essays &amp; Updates</button>
+        <button type="button" data-writing-option="fiction" tabindex="-1">Fiction</button>
+        <button type="button" data-writing-option="all" tabindex="-1">All</button>
+      </div>
+    </div>
     <div id="search-box" class="search-box">
       <div class="search-row">
         <input id="search-input" type="search" placeholder="Search dates, titles, or text" oninput="searchArticles()" aria-label="Search posts" autocomplete="off">
