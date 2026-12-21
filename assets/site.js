@@ -28,23 +28,70 @@ function formatEntryDate(iso) {
 let selectedWritingType = null;
 
 function setupWritingToggle() {
-  const toggle = document.querySelector(".writing-toggle");
-  if (!toggle) return;
+  const group = document.querySelector("[data-writing-filter]");
+  const toggle = group?.querySelector(".writing-toggle");
+  const options = group?.querySelector(".writing-options");
+  if (!group || !toggle || !options) return;
+
   const modes = [
     { type: null, label: "All" },
     { type: "essay", label: "Essays & Updates" },
     { type: "fiction", label: "Fiction" }
   ];
   let index = 0;
+  let collapseTimer;
+
+  function selectMode(nextIndex) {
+    index = nextIndex;
+    selectedWritingType = modes[index].type;
+    toggle.childNodes[0].textContent = modes[index].label + " ";
+    toggle.setAttribute("aria-label", `Showing ${modes[index].label}. Click to cycle filters`);
+    options.querySelectorAll("[data-writing-option]").forEach(option => {
+      const active = option.dataset.writingOption === (modes[index].type || "all");
+      option.classList.toggle("is-active", active);
+      option.setAttribute("aria-pressed", String(active));
+    });
+    searchArticles();
+  }
+
+  function setExpanded(expanded) {
+    group.classList.toggle("is-expanded", expanded);
+    toggle.setAttribute("aria-expanded", String(expanded));
+    options.setAttribute("aria-hidden", String(!expanded));
+    options.querySelectorAll("button").forEach(option => {
+      option.tabIndex = expanded ? 0 : -1;
+    });
+  }
+
+  function keepOpenForFiveSeconds() {
+    window.clearTimeout(collapseTimer);
+    collapseTimer = window.setTimeout(() => setExpanded(false), 5000);
+  }
+
   toggle.hidden = false;
   toggle.addEventListener("click", () => {
-    index = (index + 1) % modes.length;
-    selectedWritingType = modes[index].type;
-    toggle.textContent = modes[index].label;
-    const next = modes[(index + 1) % modes.length].label;
-    toggle.setAttribute("aria-label", `Showing ${modes[index].label}. Switch to ${next}`);
-    searchArticles();
+    setExpanded(true);
+    selectMode((index + 1) % modes.length);
+    keepOpenForFiveSeconds();
   });
+
+  options.querySelectorAll("[data-writing-option]").forEach(option => {
+    option.addEventListener("click", () => {
+      const nextIndex = modes.findIndex(mode => (mode.type || "all") === option.dataset.writingOption);
+      if (nextIndex !== -1) selectMode(nextIndex);
+      window.clearTimeout(collapseTimer);
+      setExpanded(false);
+    });
+  });
+
+  group.addEventListener("keydown", event => {
+    if (event.key === "Escape" && group.classList.contains("is-expanded")) {
+      window.clearTimeout(collapseTimer);
+      setExpanded(false);
+      toggle.focus();
+    }
+  });
+  selectMode(0);
 }
 
 function searchArticles() {
