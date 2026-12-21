@@ -14,7 +14,22 @@ You usually only need these files. Leave the HTML, CSS, JavaScript, and `_config
 
 ## Private tracker
 
-Triple-click **Justin Hedge** in the top-left corner to open the private tracker. Enter the password `jazz`. The tracker stores its reading, listening, watching, miscellaneous, and to-do lists in that browser only, so they do not sync to other devices.
+Triple-click **Justin Hedge** in the top-left corner to open the tracker. Enter the password `jazz`. Update these files to change the lists:
+
+- `_data/tracker_read.yml`
+- `_data/tracker_listen.yml`
+- `_data/tracker_watch.yml`
+- `_data/tracker_misc.yml`
+- `_data/tracker_todo.yml`
+
+Add items under `items` with a title. `url` and `done` are optional. Commit the changes to publish them, then open the site from any device. The password screen is a casual visual lock. The published page and YAML data are public in this static site.
+
+```yaml
+items:
+  - title: "A book, movie, podcast, or task"
+    url: "https://example.com"
+    done: false
+```
 
 ## Add an essay
 
