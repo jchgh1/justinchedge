@@ -245,3 +245,20 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .home-page #articles.searching .pinned-group {
   margin-bottom:36px;
 }
+
+
+/* Quotes use a flush-left layout with a quiet grey guide bar. */
+.post-page .quote-entry {
+  margin:0 0 26px;
+  padding:0 0 0 14px;
+  border-left:2px solid rgba(182,191,193,.32);
+}
+.post-page .quote-entry .quote-text {
+  margin:0 0 7px;
+  padding:0;
+}
+.post-page .quote-entry .quote-author {
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+}
