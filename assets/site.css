@@ -262,3 +262,55 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   color:var(--muted);
   font-size:15px;
 }
+
+
+/* Group quotes by author, keeping only additional quotes collapsed. */
+.post-page .quote-author-group {
+  margin:0 0 28px;
+}
+.post-page .quote-author-group .quote-entry {
+  margin:0 0 10px;
+}
+.post-page .quote-author-toggle {
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  width:max-content;
+  max-width:100%;
+  margin:0 0 0 14px;
+  color:var(--muted);
+  font-size:14px;
+  cursor:pointer;
+  list-style:none;
+}
+.post-page .quote-author-toggle::-webkit-details-marker {
+  display:none;
+}
+.post-page .quote-author-toggle::marker {
+  content:"";
+}
+.post-page .quote-author-name {
+  color:var(--text);
+  text-decoration:underline;
+  text-decoration-color:rgba(182,191,193,.35);
+  text-underline-offset:3px;
+}
+.post-page .quote-more {
+  color:rgba(182,191,193,.48);
+  font-size:12px;
+  transition:color .18s ease;
+}
+.post-page .quote-author-toggle:hover .quote-more,
+.post-page .quote-author-toggle:focus-visible .quote-more {
+  color:var(--muted);
+}
+.post-page .quote-author-toggle:focus-visible {
+  outline:1px solid var(--red-hover);
+  outline-offset:4px;
+}
+.post-page .quote-author-group[open] .quote-author-toggle {
+  margin-top:2px;
+}
+.post-page .quote-extra {
+  margin-top:18px!important;
+}
