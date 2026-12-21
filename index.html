@@ -6,6 +6,15 @@ layout: default
     <p class="about-copy">{{ site.data.site.bio | escape }}</p>
   </section>
   <section class="archive-feed" aria-label="Writing">
+    <div class="expanding-filter writing-filter" data-writing-filter hidden>
+      <button class="expanding-filter-current" type="button" aria-expanded="false" aria-controls="writing-options">All</button>
+      <div id="writing-options" class="expanding-filter-options" role="group" aria-label="Writing filters" aria-hidden="true" inert>
+        <button type="button" data-choice="all">All</button>
+        <button type="button" data-choice="travel">Travel</button>
+        <button type="button" data-choice="essay">Essays</button>
+        <button type="button" data-choice="fiction">Fiction</button>
+      </div>
+    </div>
     <div id="search-box" class="search-box">
       <div class="search-row">
         <input id="search-input" type="search" placeholder="Search dates, titles or text" aria-label="Search dates, titles or text" autocomplete="off">
@@ -15,15 +24,6 @@ layout: default
       </div>
       <nav id="archive-dates" aria-label="Browse posts by publication date" hidden></nav>
       <div id="date-suggestions" class="date-suggestions" aria-label="Matching dates" hidden></div>
-    </div>
-    <div class="expanding-filter writing-filter" data-writing-filter hidden>
-      <button class="expanding-filter-current" type="button" aria-expanded="false" aria-controls="writing-options">All</button>
-      <div id="writing-options" class="expanding-filter-options" role="group" aria-label="Writing filters" aria-hidden="true" inert>
-        <button type="button" data-choice="all">All</button>
-        <button type="button" data-choice="travel">Travel</button>
-        <button type="button" data-choice="essay">Essays</button>
-        <button type="button" data-choice="fiction">Fiction</button>
-      </div>
     </div>
     <div id="articles">
       {% if site.data.site.pinned_posts.size > 0 %}

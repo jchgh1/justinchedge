@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  function setupFilter(bar, onChange) {
+  function setupFilter(bar, onChange, closeDelay = 2000) {
     const current = bar.querySelector(".expanding-filter-current");
     const options = bar.querySelector(".expanding-filter-options");
     const choices = Array.from(options.querySelectorAll("[data-choice]"));
@@ -12,7 +12,7 @@
     function resetTimer() {
       clearTimeout(timer);
       if (!hovered && bar.classList.contains("is-expanded")) {
-        timer = setTimeout(() => expand(false), 2000);
+        timer = setTimeout(() => expand(false), closeDelay);
       }
     }
 
@@ -321,7 +321,7 @@
       category = key;
       heading.textContent = key === "all" ? "All posts" : label;
       update();
-    });
+    }, 1700);
     setupShortcut();
   }
 
