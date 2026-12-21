@@ -505,18 +505,36 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .expanding-filter-current,
 .expanding-filter-options button { min-height:25px; padding-top:3px; padding-bottom:3px; }
 
-/* Quotes use the same spare serif layout with one continuous grey guide. */
+/* Quote typography follows the site's shared serif text styles. */
+.quotes-page,.quotes-page * { font-family:inherit!important; }
 .quotes-page .page-title { color:var(--red); }
-.quote-collection { margin-top:24px; padding-left:15px; border-left:2px solid rgba(182,191,193,.38); }
+.quote-collection { margin-top:24px; padding:0; border:0; }
 .quote-author-group { margin:0 0 26px; }
-.quote-author-summary { display:block; list-style:none; cursor:pointer; }
+.quote-author-summary { display:block; list-style:none; cursor:pointer; appearance:none; }
 .quote-author-summary::-webkit-details-marker { display:none; }
 .quote-author-summary::marker { content:""; }
 .quote-author-summary:focus-visible { outline:1px solid var(--red-hover); outline-offset:4px; }
 .quote-preview { display:block; margin:0; color:var(--text); }
 .quote-author-name { display:block; margin:0; color:var(--muted); text-decoration:underline; text-decoration-color:rgba(182,191,193,.35); text-underline-offset:3px; }
-.quote-expanded { margin:15px 0 0 10px; padding-left:13px; border-left:1px solid rgba(182,191,193,.28); }
+.quote-expanded { margin:12px 0 0; padding:0; border:0; }
 .quote-expanded-entry { margin:0 0 16px; }
 .quote-expanded-entry:last-child { margin-bottom:0; }
 .quote-expanded-entry .quote-text { display:block; margin:0; }
 .quote-expanded-entry .quote-author-name { display:block; margin:0; text-decoration:none; }
+.quote-single-note { margin:12px 0 0; color:var(--muted); font-size:13px; }
+
+/* The collapsed filter is only its burgundy button. The neutral rail appears as it opens. */
+.expanding-filter { border:1px solid transparent!important; background:transparent!important; }
+.expanding-filter.is-expanded { border-color:rgba(182,191,193,.35)!important; background:rgba(182,191,193,.055)!important; }
+.expanding-filter:not(.is-expanded) .expanding-filter-current {
+  border:1px solid var(--red)!important;
+  border-radius:7px!important;
+  background:var(--red)!important;
+}
+.expanding-filter.is-expanded .expanding-filter-current {
+  border:0!important;
+  border-right:1px solid rgba(182,191,193,.35)!important;
+  border-radius:6px 0 0 6px!important;
+  background:var(--red)!important;
+}
+.expanding-filter-options button { background:transparent; }

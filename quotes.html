@@ -15,14 +15,18 @@ permalink: /quotes.html
             <span class="quote-preview">“{{ quote_group.items.first.text | escape }}”</span>
             <span class="quote-author-name">{{ quote_group.name | escape }}</span>
           </summary>
-          <div class="quote-expanded" aria-label="All quotes by {{ quote_group.name | escape }}">
-            {% for quote in quote_group.items %}
-              <blockquote class="quote-expanded-entry">
-                <p class="quote-text">“{{ quote.text | escape }}”</p>
-                <p class="quote-author-name">{{ quote.author | escape }}</p>
-              </blockquote>
-            {% endfor %}
-          </div>
+          {% if quote_group.items.size > 1 %}
+            <div class="quote-expanded" aria-label="More quotes by {{ quote_group.name | escape }}">
+              {% for quote in quote_group.items offset: 1 %}
+                <blockquote class="quote-expanded-entry">
+                  <p class="quote-text">“{{ quote.text | escape }}”</p>
+                  <p class="quote-author-name">{{ quote.author | escape }}</p>
+                </blockquote>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="quote-single-note">This is the only quote by this author in the collection.</p>
+          {% endif %}
         </details>
       {% endfor %}
     </div>
