@@ -516,6 +516,10 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .quote-author-summary:focus-visible { outline:1px solid var(--red-hover); outline-offset:4px; }
 .quote-preview { display:block; margin:0; color:var(--text); }
 .quote-author-name { display:block; margin:0; color:var(--muted); text-decoration:underline; text-decoration-color:rgba(182,191,193,.35); text-underline-offset:3px; }
+.quote-author-summary:hover .quote-author-name,
+.quote-author-summary:focus-visible .quote-author-name,
+.quote-author-summary:active .quote-author-name,
+.quote-author-group[open] .quote-author-summary .quote-author-name { color:var(--red-hover); text-decoration-color:var(--red-hover); }
 .quote-expanded { margin:12px 0 0; padding:0; border:0; }
 .quote-expanded-entry { margin:0 0 16px; }
 .quote-expanded-entry:last-child { margin-bottom:0; }
@@ -528,7 +532,7 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .expanding-filter { flex-wrap:nowrap!important; transition:width .42s cubic-bezier(.2,.75,.25,1),border-color .2s ease,background-color .2s ease; }
 .expanding-filter.is-expanded { border-color:rgba(182,191,193,.35)!important; background:rgba(182,191,193,.055)!important; }
 .expanding-filter:not(.is-expanded) .expanding-filter-current {
-  border:1px solid var(--red)!important;
+  border:0!important;
   border-radius:7px!important;
   background:rgba(152,70,83,.45)!important;
 }
