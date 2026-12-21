@@ -390,3 +390,80 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .post-page .quote-author-toggle .quote-author-name{display:block;margin:0}
 @media(max-width:480px){.expanding-filter-current,.expanding-filter-options button{padding-left:11px;padding-right:11px;font-size:13px}.tracker-tabs.expanding-filter{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.expanding-filter-options{transition:none}}
+
+
+/* Robust joined filter animation: measure the option strip and animate its flex basis. */
+.expanding-filter{
+  display:inline-flex!important;
+  align-items:stretch;
+  gap:0!important;
+  max-width:100%;
+  overflow:hidden;
+  border:1px solid rgba(182,191,193,.3);
+  border-radius:7px;
+  background:rgba(182,191,193,.035);
+}
+.expanding-filter-current,
+.expanding-filter-options button{
+  flex:0 0 auto;
+  min-height:36px;
+  padding:6px 14px;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent;
+  color:var(--muted);
+  font:inherit;
+  font-size:14px;
+  line-height:1.35;
+  white-space:nowrap;
+}
+.expanding-filter-current{
+  min-width:76px;
+  border-right:1px solid rgba(182,191,193,.28)!important;
+  background:rgba(152,70,83,.25);
+  color:var(--text);
+  font-weight:500;
+}
+.expanding-filter-options{
+  display:flex!important;
+  flex:0 0 0px;
+  width:auto;
+  min-width:0;
+  max-width:none!important;
+  overflow:hidden;
+  opacity:0;
+  pointer-events:none;
+  transition:flex-basis .42s cubic-bezier(.2,.75,.25,1),opacity .2s ease;
+}
+.expanding-filter.is-expanded .expanding-filter-options{
+  opacity:1;
+  pointer-events:auto;
+}
+.expanding-filter-options button{
+  border-right:1px solid rgba(182,191,193,.22)!important;
+  cursor:pointer;
+}
+.expanding-filter-options button:last-child{border-right:0!important}
+.expanding-filter-options button:hover,
+.expanding-filter-options button:focus-visible{
+  background:rgba(120,149,167,.16);
+  color:var(--text);
+  outline:0;
+}
+.expanding-filter-options button[hidden]{display:none!important}
+.expanding-filter-current:hover,
+.expanding-filter-current:focus-visible{
+  background:rgba(152,70,83,.38);
+  color:var(--text);
+  outline:0;
+}
+.tracker-tabs.expanding-filter{margin:26px 0 22px;padding:0;border:1px solid rgba(182,191,193,.3)}
+.tracker-tabs .expanding-filter-current,
+.tracker-tabs .expanding-filter-options button{padding:6px 14px;font-size:14px}
+.tracker-tabs .expanding-filter-current{border-right:1px solid rgba(182,191,193,.28)!important}
+.tracker-tabs .expanding-filter-options button{border-right:1px solid rgba(182,191,193,.22)!important}
+.tracker-tabs .expanding-filter-options button:last-child{border-right:0!important}
+@media(max-width:480px){
+  .expanding-filter-current,.expanding-filter-options button{padding-left:10px;padding-right:10px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.expanding-filter-options{transition:none}}
