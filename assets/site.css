@@ -467,3 +467,32 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   .expanding-filter-current,.expanding-filter-options button{padding-left:10px;padding-right:10px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.expanding-filter-options{transition:none}}
+
+
+/* Ensure every filter choice remains visible and selectable when expanded. */
+.expanding-filter-options button[hidden] { display:flex!important; }
+.expanding-filter-options { flex-shrink:0; }
+.expanding-filter.is-expanded .expanding-filter-options {
+  flex-basis:auto;
+}
+.expanding-filter-options button {
+  flex:0 0 auto;
+}
+.tracker-password-form { max-width:360px; }
+.tracker-password-form input {
+  display:block;
+  width:100%;
+  min-height:43px;
+  padding:10px 13px;
+  border:1px solid #303536;
+  border-radius:8px;
+  background:#080a0b;
+  color:var(--text);
+  font:inherit;
+  outline:0;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.tracker-password-form input:focus {
+  border-color:#4a5052;
+  box-shadow:0 0 0 2px rgba(182,191,193,.06);
+}
