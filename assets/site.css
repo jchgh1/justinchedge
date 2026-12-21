@@ -34,6 +34,7 @@ p { margin: 0 0 18px; }
 .container { margin-block: 34px 100px; }
 .back-link { display: inline-block; margin-bottom: 22px; font-size: 14px; }
 .page-title { margin-bottom: 24px; font-size: 24px; }
+.quotes-page .page-title, .reading-page .page-title { color: var(--burgundy); }
 
 /* Search and writing */
 .about-copy { margin-bottom: 26px; }
@@ -67,8 +68,11 @@ p { margin: 0 0 18px; }
 .article-card-link { display: block; color: var(--text); text-decoration: none; line-height: 1.4; }
 #articles > .archive-entry { margin-bottom: 32px; }
 .pinned-reading .article-card-link, .article-title { font-size: 18px; }
+.pinned-reading .article-card-link { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pinned-reading .article-date { flex: none; white-space: nowrap; }
+.pinned-reading .short-date { display: none; }
 .article-date { font-size: 13px; color: var(--muted); }
-.article-card-link .article-date, .book-entry time:not([hidden]) { display: block; margin-top: 3px; }
+#articles > .archive-entry .article-date, .book-entry time:not([hidden]) { display: block; margin-top: 3px; }
 #search-empty, #books-empty, .tracker-empty { color: var(--muted); }
 
 /* Only the neutral section is revealed. Selecting a label never changes the grid. */
@@ -100,7 +104,6 @@ p { margin: 0 0 18px; }
   grid-template-columns: var(--columns);
   border-radius: 0 7px 7px 0;
   background: rgb(182 191 193 / 6%);
-  box-shadow: inset 0 0 0 1px var(--line);
   visibility: hidden;
   /* A mask reveals the bar without clipping the buttons' hit areas. */
   mask: linear-gradient(black, black) left / 0% 100% no-repeat;
@@ -115,7 +118,6 @@ p { margin: 0 0 18px; }
 .expanding-filter-options button { color: var(--muted); }
 .expanding-filter-options button[aria-pressed=true] { background: rgb(152 70 83 / 22%); color: var(--text); }
 .expanding-filter-options button:last-child { border-radius: 0 7px 7px 0; }
-.expanding-filter-options button + button { border-left: 1px solid var(--line); }
 .expanding-filter-options button:is(:hover, :focus-visible, :active) { color: var(--blue); }
 
 /* Books and quotes */
@@ -163,6 +165,8 @@ p { margin: 0 0 18px; }
 .tracker-static-item.is-done { color: var(--muted); text-decoration: line-through; }
 
 @media (max-width: 480px) {
+  .pinned-reading .full-date { display: none; }
+  .pinned-reading .short-date { display: inline; }
   .site-header, .container { padding-inline: 18px; }
   .site-header { font-size: 13px; }
   .corner-email { font-size: 11px; }

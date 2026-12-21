@@ -15,7 +15,7 @@
       current.setAttribute("aria-expanded", String(open));
       options.setAttribute("aria-hidden", String(!open));
       options.toggleAttribute("inert", !open);
-      if (open) timer = setTimeout(() => expand(false), 3000);
+      if (open) timer = setTimeout(() => expand(false), 2000);
     }
 
     function select(index) {

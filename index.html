@@ -30,7 +30,15 @@ layout: default
           <h2 class="feed-section-label">Start here</h2>
           {% for pinned in site.data.site.pinned_posts %}
             <article class="archive-entry pinned-reading" data-type="{{ pinned.type | default: 'essay' | escape }}">
-              <a class="article-card-link" href="{{ pinned.url | relative_url | escape }}">{{ pinned.title | escape }}</a>
+              <a class="article-card-link" href="{{ pinned.url | relative_url | escape }}">
+                <span>{{ pinned.title | escape }}</span>
+                {% if pinned.date %}
+                  <time class="article-date" datetime="{{ pinned.date | date: '%Y-%m-%d' }}">
+                    <span class="full-date">{{ pinned.date | date: "%B %-d, %Y" }}</span>
+                    <span class="short-date">{{ pinned.date | date: "%b %-d, %Y" }}</span>
+                  </time>
+                {% endif %}
+              </a>
             </article>
           {% endfor %}
         </section>
