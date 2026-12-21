@@ -314,3 +314,42 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .post-page .quote-extra {
   margin-top:18px!important;
 }
+
+
+/* Private tracker category tabs. */
+.tracker-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:26px 0 22px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(182,191,193,.2);
+}
+.tracker-tab {
+  padding:5px 12px;
+  border:1px solid rgba(182,191,193,.3);
+  border-radius:999px;
+  background:transparent;
+  color:var(--muted);
+  font:inherit;
+  font-size:14px;
+  line-height:1.4;
+  cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.tracker-tab:hover,.tracker-tab:focus-visible {
+  border-color:var(--red-hover);
+  color:var(--text);
+  outline:0;
+}
+.tracker-tab.is-active,.tracker-tab.is-active:hover {
+  border-color:var(--red);
+  background:var(--red);
+  color:var(--text);
+}
+.tracker-list[hidden] { display:none!important; }
+.tracker-list { margin:18px 0 30px; }
+@media(max-width:480px) {
+  .tracker-tabs { gap:6px; margin-top:22px; }
+  .tracker-tab { padding:5px 10px; font-size:13px; }
+}
