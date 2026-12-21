@@ -13,10 +13,9 @@ permalink: /quotes-i-like/
 <details class="quote-author-group">
   <summary class="quote-author-toggle">
     <div class="quote-entry">
-      <p class="quote-text">{{ first_quote.text | escape }}</p>
+      <p class="quote-text">{{ first_quote.text | escape }}</p><span class="quote-author-name">{{ author_group.name | escape }}</span>
+      {% if quote_count > 1 %}<span class="quote-more">more</span>{% endif %}
     </div>
-    <span class="quote-author-name">{{ author_group.name | escape }}</span>
-    {% if quote_count > 1 %}<span class="quote-more">more</span>{% endif %}
   </summary>
   {% if quote_count > 1 %}
     {% for quote in author_group.items offset:1 %}
