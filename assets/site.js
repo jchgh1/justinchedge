@@ -42,7 +42,9 @@
     bar.addEventListener("pointerleave", trackHover);
     bar.addEventListener("pointercancel", trackHover);
     current.addEventListener("click", () => {
-      if (bar.classList.contains("is-expanded")) select((selected + 1) % choices.length);
+      if (bar.hasAttribute("data-writing-filter") || bar.classList.contains("is-expanded")) {
+        select((selected + 1) % choices.length);
+      }
       expand(true);
     });
     choices.forEach((choice, index) => choice.addEventListener("click", () => {
