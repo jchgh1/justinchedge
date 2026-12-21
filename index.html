@@ -8,10 +8,12 @@ layout: default
   <section class="archive-feed" aria-label="Writing">
     <div id="search-box" class="search-box">
       <div class="search-row">
-        <input id="search-input" type="search" placeholder="Search dates, writing, books or quotes" aria-label="Search dates, writing, books or quotes" autocomplete="off">
+        <input id="search-input" type="search" placeholder="Search dates, titles or text" aria-label="Search dates, titles or text" autocomplete="off">
         <button class="search-clear" type="button" hidden>Clear</button>
         <span id="search-status" role="status"></span>
+        <button id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-dates" hidden>Archive</button>
       </div>
+      <nav id="archive-dates" aria-label="Browse posts by publication date" hidden></nav>
       <div id="date-suggestions" class="date-suggestions" aria-label="Matching dates" hidden></div>
     </div>
     <div class="expanding-filter writing-filter" data-writing-filter hidden>
@@ -27,7 +29,7 @@ layout: default
         <section class="pinned-group">
           <h2 class="feed-section-label">Start here</h2>
           {% for pinned in site.data.site.pinned_posts %}
-            <article class="archive-entry pinned-reading" data-type="{{ pinned.type | default: 'essay' | escape }}" data-date="{{ pinned.date | date: '%Y-%m-%d' }}" data-search="{{ pinned.title | escape }}">
+            <article class="archive-entry pinned-reading" data-type="{{ pinned.type | default: 'essay' | escape }}">
               <a class="article-card-link" href="{{ pinned.url | relative_url | escape }}">{{ pinned.title | escape }}</a>
             </article>
           {% endfor %}
@@ -36,31 +38,14 @@ layout: default
       {% assign pinned_urls = site.data.site.pinned_posts | map: "url" %}
       <h2 id="all-posts-label" class="feed-section-label">All posts</h2>
       {% for post in site.posts %}
-        {% unless pinned_urls contains post.url %}
-          <article class="archive-entry" data-type="{% if post.type == 'fiction' %}fiction{% else %}essay{% endif %}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}">
-            <a class="article-card-link" href="{{ post.url | relative_url }}">
-              <h3 class="article-title">{{ post.title | escape }}</h3>
-              <time class="article-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-            </a>
-          </article>
-        {% endunless %}
+        <article class="archive-entry" data-post{% if pinned_urls contains post.url %} data-pinned hidden{% endif %} data-type="{% if post.type == 'fiction' %}fiction{% else %}essay{% endif %}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}">
+          <a class="article-card-link" href="{{ post.url | relative_url }}">
+            <h3 class="article-title">{{ post.title | escape }}</h3>
+            <time class="article-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+          </a>
+        </article>
       {% endfor %}
     </div>
     <p id="search-empty" role="status" hidden></p>
-    <section id="library-results" hidden>
-      <h2 class="feed-section-label">Books &amp; quotes</h2>
-      {% assign books = site.data.books | sort: "title" %}
-      {% for book in books %}
-        <a href="{{ '/reading.html' | relative_url }}#book-{{ forloop.index }}" data-library-entry>{{ book.title | escape }} <span>by {{ book.author | escape }}</span></a>
-      {% endfor %}
-      {% assign authors = site.data.quotes | group_by: "author" | sort: "name" %}
-      {% for group in authors %}
-        {% assign author_index = forloop.index %}
-        {% assign texts = group.items | map: 'text' | uniq %}
-        {% for line in texts %}
-          <a href="{{ '/quotes.html' | relative_url }}#quote-{{ author_index }}-{{ forloop.index }}" data-library-entry>“{{ line | escape }}” <span>{{ group.name | escape }}</span></a>
-        {% endfor %}
-      {% endfor %}
-    </section>
   </section>
 </main>

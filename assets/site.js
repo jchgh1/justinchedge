@@ -15,7 +15,7 @@
       current.setAttribute("aria-expanded", String(open));
       options.setAttribute("aria-hidden", String(!open));
       options.toggleAttribute("inert", !open);
-      if (open) timer = setTimeout(() => expand(false), 5000);
+      if (open) timer = setTimeout(() => expand(false), 3000);
     }
 
     function select(index) {
@@ -46,10 +46,14 @@
     const input = document.querySelector("#tracker-password");
     const content = document.querySelector("#tracker-content");
     const bar = content.querySelector("[data-tracker-filter]");
+    const panels = content.querySelectorAll("[data-panel]");
+    const empty = content.querySelector("#tracker-all-empty");
     setupFilter(bar, key => {
-      content.querySelectorAll("[data-panel]").forEach(panel => {
-        panel.hidden = panel.dataset.panel !== key;
+      const all = key === "all";
+      panels.forEach(panel => {
+        panel.hidden = all ? !panel.querySelector(".tracker-static-item") : panel.dataset.panel !== key;
       });
+      empty.hidden = !all || Boolean(content.querySelector(".tracker-static-item"));
     });
     function unlock() {
       if (input.value !== "jazz") return;
@@ -122,7 +126,13 @@
         rest = before.slice(0, leading ? leading.index : before.length) + " " + suffix.slice(fullYear ? fullYear[0].length : 0);
       }
     }
-    return { month, day, year, terms: termsOf(rest) };
+    if (!year) {
+      rest = rest.replace(/\b(\d{4})\b/, (_, value) => {
+        year = Number(value);
+        return " ";
+      });
+    }
+    return { month, day, year, keywords: rest.trim(), terms: termsOf(rest) };
   }
 
   function bindSearch(input, update) {
@@ -136,16 +146,105 @@
     return clear;
   }
 
+  function setupArchive(input, entries, update) {
+    const toggle = document.querySelector("#archive-toggle");
+    const dates = document.querySelector("#archive-dates");
+    const years = new Map();
+    let browsingByChoice = false;
+    const monthName = month => new Date(2000, month - 1, 1).toLocaleString("en-US", { month: "long" });
+
+    function setOpen(open) {
+      dates.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    function makePeriod(parent, year, month) {
+      const button = document.createElement("button");
+      const count = document.createElement("span");
+      const label = month ? monthName(month) + " " + year : String(year);
+      button.type = "button";
+      button.append(month ? monthName(month) : String(year), " ", count);
+      parent.appendChild(button);
+      button.addEventListener("click", () => {
+        const { keywords } = parseQuery(input.value);
+        const selected = button.getAttribute("aria-pressed") === "true";
+        const date = selected ? (month ? String(year) : "") : label;
+        browsingByChoice = !date;
+        input.value = [date, keywords].filter(Boolean).join(" ");
+        update();
+      });
+      return { button, count, label, total: 0 };
+    }
+
+    // Jekyll supplies the posts newest first. Keep the same order in the calendar.
+    for (const item of entries) {
+      const { year, month } = item;
+      if (!years.has(year)) {
+        const row = document.createElement("div");
+        row.className = "archive-year";
+        const period = makePeriod(row, year);
+        const list = document.createElement("div");
+        list.className = "archive-months";
+        row.appendChild(list);
+        dates.appendChild(row);
+        years.set(year, { row, period, list, months: new Map() });
+      }
+      const group = years.get(year);
+      if (!group.months.has(month)) group.months.set(month, makePeriod(group.list, year, month));
+      item.periods = [group.period, group.months.get(month)];
+    }
+
+    function showPeriod(period, selected) {
+      const { button, count, label, total } = period;
+      button.hidden = !total;
+      count.textContent = "(" + total + ")";
+      button.setAttribute("aria-label", label + ", " + total + (total === 1 ? " post" : " posts"));
+      button.setAttribute("aria-pressed", String(selected));
+      period.total = 0;
+    }
+
+    toggle.hidden = !years.size;
+    toggle.addEventListener("click", () => {
+      browsingByChoice = dates.hidden;
+      setOpen(browsingByChoice);
+      update();
+    });
+    input.closest(".search-box").addEventListener("keydown", event => {
+      if (event.key === "Escape" && !dates.hidden) {
+        event.preventDefault();
+        if (dates.contains(document.activeElement)) toggle.focus();
+        browsingByChoice = false;
+        setOpen(false);
+        update();
+      }
+    });
+
+    return {
+      onSearch(search) {
+        if (!input.value.trim() || search.year) browsingByChoice = false;
+        setOpen(browsingByChoice || (!search.day && years.has(search.year)));
+      },
+      get open() { return !dates.hidden; },
+      render(search) {
+        for (const [year, group] of years) {
+          group.row.hidden = !group.period.total;
+          showPeriod(group.period, search.year === year && !search.month);
+          for (const [month, period] of group.months) {
+            showPeriod(period, search.year === year && search.month === month && !search.day);
+          }
+        }
+      }
+    };
+  }
+
   function setupHome() {
     const input = document.querySelector("#search-input");
     const suggestions = document.querySelector("#date-suggestions");
     const pinned = document.querySelector(".pinned-group");
     const heading = document.querySelector("#all-posts-label");
     const empty = document.querySelector("#search-empty");
-    const library = document.querySelector("#library-results");
-    const links = Array.from(library.querySelectorAll("[data-library-entry]"), link =>
-      ({ link, text: normalize(link.textContent) }));
-    const entries = Array.from(document.querySelectorAll(".archive-entry"), entry => {
+    const pins = document.querySelectorAll(".pinned-reading");
+    const entries = Array.from(document.querySelectorAll("[data-post]"), entry => {
       const [year, month, day] = entry.dataset.date.split("-").map(Number);
       const date = year ? new Date(year, month - 1, day).toLocaleDateString("en-US",
         { month: "long", day: "numeric", year: "numeric" }) : "";
@@ -153,20 +252,31 @@
       return { entry, year, month, day, date, text };
     });
     let category;
-    const clear = bindSearch(input, update);
+    const archive = setupArchive(input, entries, update);
+    const clear = bindSearch(input, () => {
+      const search = parseQuery(input.value.trim());
+      archive.onSearch(search);
+      update(search);
+    });
 
-    function update() {
+    function update(search = parseQuery(input.value.trim())) {
       const query = input.value.trim();
-      const search = parseQuery(query);
-      let posts = 0, pins = 0, extras = 0;
+      const browsing = archive.open || Boolean(query);
+      const inCategory = entry => category === "all" || entry.dataset.type === category;
+      pins.forEach(pin => { pin.hidden = !inCategory(pin); });
+      if (pinned) pinned.hidden = browsing || !Array.from(pins).some(inCategory);
+      let posts = 0;
       suggestions.replaceChildren();
-      for (const { entry, year, month, day, date, text } of entries) {
+      for (const { entry, year, month, day, date, text, periods } of entries) {
+        const relevant = inCategory(entry) && matches(text, search.terms);
+        // Counts ignore the selected date so other months stay available.
+        if (relevant) periods.forEach(period => period.total++);
         const correctDate = (!search.month || search.month === month) && (!search.day || search.day === day)
           && (!search.year || search.year === year);
-        entry.hidden = (category !== "all" && entry.dataset.type !== category) || !correctDate || !matches(text, search.terms);
+        const excluded = !browsing && entry.hasAttribute("data-pinned");
+        entry.hidden = excluded || !relevant || !correctDate;
         if (entry.hidden) continue;
-        if (entry.classList.contains("pinned-reading")) pins++;
-        else posts++;
+        posts++;
         if (search.day) {
           const option = document.createElement("button");
           option.type = "button";
@@ -182,17 +292,11 @@
         }
       }
       suggestions.hidden = !suggestions.childElementCount;
-      for (const { link, text } of links) {
-        link.hidden = !query || category !== "all" || !!search.month || !matches(text, search.terms);
-        if (!link.hidden) extras++;
-      }
-      library.hidden = !extras;
-      if (pinned) pinned.hidden = !pins;
+      archive.render(search);
       heading.hidden = !posts;
-      const total = posts + pins + extras;
       clear.hidden = !query;
-      document.querySelector("#search-status").textContent = query ? total + (total === 1 ? " result" : " results") : "";
-      empty.hidden = total > 0;
+      document.querySelector("#search-status").textContent = query ? posts + (posts === 1 ? " result" : " results") : "";
+      empty.hidden = posts > 0;
       empty.textContent = query ? "No matches." : category === "fiction" ? "No fiction yet." : "No posts yet.";
     }
 
