@@ -7,15 +7,22 @@
     const choices = Array.from(options.querySelectorAll("[data-choice]"));
     let selected = 0;
     let timer;
+    let hovered = false;
+
+    function resetTimer() {
+      clearTimeout(timer);
+      if (!hovered && bar.classList.contains("is-expanded")) {
+        timer = setTimeout(() => expand(false), 2000);
+      }
+    }
 
     function expand(open) {
-      clearTimeout(timer);
       if (!open && options.contains(document.activeElement)) current.focus({ preventScroll: true });
       bar.classList.toggle("is-expanded", open);
       current.setAttribute("aria-expanded", String(open));
       options.setAttribute("aria-hidden", String(!open));
       options.toggleAttribute("inert", !open);
-      if (open) timer = setTimeout(() => expand(false), 2000);
+      resetTimer();
     }
 
     function select(index) {
@@ -25,6 +32,15 @@
       onChange(choices[index].dataset.choice, current.textContent);
     }
 
+    // Watch the whole bar so crossing between choices never starts the timer.
+    function trackHover(event) {
+      if (event.pointerType === "touch") return;
+      hovered = event.type === "pointerenter";
+      resetTimer();
+    }
+    bar.addEventListener("pointerenter", trackHover);
+    bar.addEventListener("pointerleave", trackHover);
+    bar.addEventListener("pointercancel", trackHover);
     current.addEventListener("click", () => {
       if (bar.classList.contains("is-expanded")) select((selected + 1) % choices.length);
       expand(true);
@@ -35,7 +51,7 @@
     }));
     bar.addEventListener("keydown", event => {
       if (event.key === "Escape") expand(false);
-      else if (bar.classList.contains("is-expanded")) expand(true);
+      else resetTimer();
     });
     select(0);
     bar.hidden = false;
