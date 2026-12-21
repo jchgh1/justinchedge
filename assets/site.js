@@ -29,66 +29,54 @@ let selectedWritingType = null;
 
 function setupWritingToggle() {
   const group = document.querySelector("[data-writing-filter]");
-  const toggle = group?.querySelector(".writing-toggle");
-  const options = group?.querySelector(".writing-options");
-  if (!group || !toggle || !options) return;
-
+  const current = group?.querySelector(".expanding-filter-current");
+  const options = group?.querySelector(".expanding-filter-options");
+  if (!group || !current || !options) return;
   const modes = [
-    { type: null, label: "All" },
-    { type: "essay", label: "Essays & Updates" },
-    { type: "fiction", label: "Fiction" }
+    { type: null, label: "All", key: "all" },
+    { type: "essay", label: "Essays & Updates", key: "essay" },
+    { type: "fiction", label: "Fiction", key: "fiction" }
   ];
   let index = 0;
-  let collapseTimer;
-
-  function selectMode(nextIndex) {
-    index = nextIndex;
+  let timer;
+  function selectMode(next) {
+    index = next;
     selectedWritingType = modes[index].type;
-    toggle.childNodes[0].textContent = modes[index].label + " ";
-    toggle.setAttribute("aria-label", `Showing ${modes[index].label}. Click to cycle filters`);
-    options.querySelectorAll("[data-writing-option]").forEach(option => {
-      const active = option.dataset.writingOption === (modes[index].type || "all");
-      option.classList.toggle("is-active", active);
-      option.setAttribute("aria-pressed", String(active));
+    current.textContent = modes[index].label;
+    current.setAttribute("aria-label", `Showing ${modes[index].label}. Click to cycle filters`);
+    options.querySelectorAll("[data-writing-option]").forEach(button => {
+      const active = button.dataset.writingOption === modes[index].key;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
     searchArticles();
   }
-
-  function setExpanded(expanded) {
-    group.classList.toggle("is-expanded", expanded);
-    toggle.setAttribute("aria-expanded", String(expanded));
-    options.setAttribute("aria-hidden", String(!expanded));
-    options.querySelectorAll("button").forEach(option => {
-      option.tabIndex = expanded ? 0 : -1;
-    });
+  function expand(value) {
+    group.classList.toggle("is-expanded", value);
+    current.setAttribute("aria-expanded", String(value));
+    options.setAttribute("aria-hidden", String(!value));
+    options.querySelectorAll("button").forEach(button => button.tabIndex = value ? 0 : -1);
   }
-
-  function keepOpenForFiveSeconds() {
-    window.clearTimeout(collapseTimer);
-    collapseTimer = window.setTimeout(() => setExpanded(false), 5000);
+  function restartTimer() {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => expand(false), 5000);
   }
-
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    setExpanded(true);
+  current.addEventListener("click", () => {
     selectMode((index + 1) % modes.length);
-    keepOpenForFiveSeconds();
+    expand(true);
+    restartTimer();
   });
-
-  options.querySelectorAll("[data-writing-option]").forEach(option => {
-    option.addEventListener("click", () => {
-      const nextIndex = modes.findIndex(mode => (mode.type || "all") === option.dataset.writingOption);
-      if (nextIndex !== -1) selectMode(nextIndex);
-      window.clearTimeout(collapseTimer);
-      setExpanded(false);
-    });
-  });
-
+  options.querySelectorAll("[data-writing-option]").forEach(button => button.addEventListener("click", () => {
+    const next = modes.findIndex(mode => mode.key === button.dataset.writingOption);
+    if (next >= 0) selectMode(next);
+    window.clearTimeout(timer);
+    expand(false);
+  }));
   group.addEventListener("keydown", event => {
     if (event.key === "Escape" && group.classList.contains("is-expanded")) {
-      window.clearTimeout(collapseTimer);
-      setExpanded(false);
-      toggle.focus();
+      window.clearTimeout(timer);
+      expand(false);
+      current.focus();
     }
   });
   selectMode(0);
@@ -240,37 +228,57 @@ function setupPrivateTracker() {
 
 
 function setupTrackerTabs(content) {
-  const tabs = [...content.querySelectorAll("[data-tracker-tab]")];
+  const group = content.querySelector("[data-tracker-filter]");
+  const current = group?.querySelector("[data-tracker-current]");
+  const options = group?.querySelector(".expanding-filter-options");
+  if (!group || !current || !options) return;
+  const keys = ["read", "listen", "watch", "misc", "todo"];
+  const tabs = [...group.querySelectorAll("[data-tracker-current], [data-tracker-option]")];
   const panels = [...content.querySelectorAll('[role="tabpanel"]')];
-  if (!tabs.length || !panels.length) return;
-
-  function activate(tab, moveFocus = false) {
-    tabs.forEach(button => {
-      const active = button === tab;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-selected", String(active));
-      button.tabIndex = active ? 0 : -1;
+  let index = 0;
+  let timer;
+  function activate(key) {
+    index = keys.indexOf(key);
+    if (index < 0) return;
+    const active = tabs.find(tab => (tab.dataset.trackerCurrent || tab.dataset.trackerOption) === key);
+    current.textContent = active.textContent.trim();
+    current.id = active.id;
+    current.setAttribute("aria-controls", active.getAttribute("aria-controls"));
+    tabs.forEach(tab => {
+      const selected = tab === active;
+      tab.classList.toggle("is-active", selected);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
     });
-    panels.forEach(panel => {
-      panel.hidden = panel.id !== tab.getAttribute("aria-controls");
-    });
-    if (moveFocus) tab.focus();
+    panels.forEach(panel => panel.hidden = panel.id !== active.getAttribute("aria-controls"));
   }
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => activate(tab));
-    tab.addEventListener("keydown", event => {
-      let nextIndex = index;
-      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === "Home") nextIndex = 0;
-      else if (event.key === "End") nextIndex = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      activate(tabs[nextIndex], true);
-    });
+  function expand(value) {
+    group.classList.toggle("is-expanded", value);
+    current.setAttribute("aria-expanded", String(value));
+    options.setAttribute("aria-hidden", String(!value));
+    options.querySelectorAll("button").forEach(button => button.tabIndex = value ? 0 : -1);
+  }
+  function restartTimer() {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => expand(false), 5000);
+  }
+  current.addEventListener("click", () => {
+    activate(keys[(index + 1) % keys.length]);
+    expand(true);
+    restartTimer();
   });
-
-  const initialTab = tabs.find(tab => tab.classList.contains("is-active")) || tabs[0];
-  activate(initialTab);
+  options.querySelectorAll("[data-tracker-option]").forEach(button => button.addEventListener("click", () => {
+    activate(button.dataset.trackerOption);
+    window.clearTimeout(timer);
+    expand(false);
+  }));
+  group.addEventListener("keydown", event => {
+    if (event.key === "Escape" && group.classList.contains("is-expanded")) {
+      window.clearTimeout(timer);
+      expand(false);
+      current.focus();
+    }
+  });
+  activate("read");
 }
+
