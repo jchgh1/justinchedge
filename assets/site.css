@@ -85,6 +85,7 @@ p { margin: 0 0 18px; }
   white-space: nowrap;
   line-height: 1.2;
 }
+.writing-filter { margin-bottom: 16px; }
 .expanding-filter:not([hidden]) {
   display: grid;
   grid-template-columns: var(--current) minmax(0, 1fr);
