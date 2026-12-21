@@ -173,14 +173,18 @@ function setupPrivateTracker() {
   const form = document.getElementById("tracker-password-form");
   const passwordInput = document.getElementById("tracker-password");
   const message = document.getElementById("tracker-message");
-  form.addEventListener("submit", async event => {
+  if (!lock || !content || !form || !passwordInput || !message) return;
+
+  // Bind the category tabs during page initialization, before the panel is unlocked.
+  setupTrackerTabs(content);
+
+  form.addEventListener("submit", event => {
     event.preventDefault();
     message.textContent = "";
     if (passwordInput.value === "jazz") {
       lock.hidden = true;
       content.hidden = false;
       passwordInput.value = "";
-      setupTrackerTabs(content);
     } else {
       message.textContent = "That password did not unlock the tracker.";
     }
@@ -194,7 +198,6 @@ function setupTrackerTabs(content) {
   if (!tabs.length || !panels.length) return;
 
   function activate(tab, moveFocus = false) {
-    const selected = tab.dataset.trackerTab;
     tabs.forEach(button => {
       const active = button === tab;
       button.classList.toggle("is-active", active);
@@ -220,4 +223,7 @@ function setupTrackerTabs(content) {
       activate(tabs[nextIndex], true);
     });
   });
+
+  const initialTab = tabs.find(tab => tab.classList.contains("is-active")) || tabs[0];
+  activate(initialTab);
 }
