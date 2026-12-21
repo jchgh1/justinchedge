@@ -30,9 +30,13 @@ layout: default
       {% endfor %}
       </div>
       {% assign sorted_posts = site.posts | sort: "date" | reverse %}
+      {% assign pinned_urls = site.data.site.pinned_posts | map: "url" %}
       {% if site.posts.size > 0 %}<div id="all-posts-label" class="feed-section-label">All posts</div>{% endif %}
       <p id="type-empty" hidden>No fiction yet.</p>
+      {% assign visible_post_count = 0 %}
       {% for post in sorted_posts %}
+        {% unless pinned_urls contains post.url %}
+        {% assign visible_post_count = visible_post_count | plus: 1 %}
         {% assign post_id = post.date | date: "article-%Y-%m-%d" %}
         <article class="archive-entry" data-type="{% if post.type == 'fiction' %}fiction{% else %}essay{% endif %}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.date | date: '%B %-d, %Y' }} {{ post.date | date: '%b %-d, %Y' }} {{ post.date | date: '%Y-%m-%d' }} {{ post.date | date: '%-m/%-d/%Y' }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}" id="{{ post_id }}">
           <a class="article-card-link" href="{{ post.url | relative_url }}">
@@ -40,7 +44,9 @@ layout: default
             <div class="article-date">{{ post.date | date: "%B %-d, %Y" }}</div>
           </a>
         </article>
-      {% else %}<p>No posts yet.</p>{% endfor %}
+        {% endunless %}
+      {% endfor %}
+      {% if visible_post_count == 0 %}<p>No posts yet.</p>{% endif %}
     </div>
   </section>
 </main>
