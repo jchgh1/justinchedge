@@ -77,8 +77,8 @@ p { margin: 0 0 18px; }
 
 /* Only the neutral section is revealed. Selecting a label never changes the grid. */
 .expanding-filter {
-  --current: 136px;
-  --columns: 1fr 2.6fr 1.35fr;
+  --current: 76px;
+  --columns: .7fr 1fr 1fr 1fr;
   width: min(100%, 396px);
   margin-bottom: 22px;
   font-size: 14px;
@@ -172,12 +172,12 @@ p { margin: 0 0 18px; }
   .corner-email { font-size: 11px; }
   .container { margin-top: 22px; }
   .expanding-filter { font-size: 13px; }
-  .writing-filter { --current: 110px; --columns: 1fr 3.2fr 1.55fr; }
+  .writing-filter { --current: 64px; }
   .tracker-tabs { --current: 55px; }
   .book-controls, .book-controls > div { gap: 10px; }
 }
 @media (max-width: 340px) {
-  .writing-filter { --current: 104px; }
+  .writing-filter { --current: 64px; }
   .expanding-filter-options { grid-template-columns: max-content max-content max-content; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: space-evenly; overflow-x: auto; }
   .expanding-filter-options button { padding-inline: 3px; }
 }

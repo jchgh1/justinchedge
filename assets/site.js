@@ -259,7 +259,6 @@
     const pinned = document.querySelector(".pinned-group");
     const heading = document.querySelector("#all-posts-label");
     const empty = document.querySelector("#search-empty");
-    const pins = document.querySelectorAll(".pinned-reading");
     const entries = Array.from(document.querySelectorAll("[data-post]"), entry => {
       const [year, month, day] = entry.dataset.date.split("-").map(Number);
       const date = year ? new Date(year, month - 1, day).toLocaleDateString("en-US",
@@ -279,8 +278,7 @@
       const query = input.value.trim();
       const browsing = archive.open || Boolean(query);
       const inCategory = entry => category === "all" || entry.dataset.type === category;
-      pins.forEach(pin => { pin.hidden = !inCategory(pin); });
-      if (pinned) pinned.hidden = browsing || !Array.from(pins).some(inCategory);
+      if (pinned) pinned.hidden = browsing || category !== "all";
       let posts = 0;
       suggestions.replaceChildren();
       for (const { entry, year, month, day, date, text, periods } of entries) {
@@ -313,7 +311,7 @@
       clear.hidden = !query;
       document.querySelector("#search-status").textContent = query ? posts + (posts === 1 ? " result" : " results") : "";
       empty.hidden = posts > 0;
-      empty.textContent = query ? "No matches." : category === "fiction" ? "No fiction yet." : "No posts yet.";
+      empty.textContent = query ? "No matches." : category === "fiction" ? "No fiction yet." : category === "travel" ? "No travel posts yet." : category === "essay" ? "No essays yet." : "No posts yet.";
     }
 
     input.addEventListener("keydown", event => {

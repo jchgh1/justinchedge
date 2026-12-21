@@ -12,12 +12,12 @@ layout: default
     </div>
     <div class="post-body" id="post-body">{{ content }}</div>
   </article>
-  {% assign kind = page.type | default: 'essay' %}
+  {% assign kind = page.type | default: 'misc' | downcase | strip %}
   {% assign newer = nil %}
   {% assign older = nil %}
   {% assign found = false %}
   {% for post in site.posts %}
-    {% assign post_kind = post.type | default: 'essay' %}
+    {% assign post_kind = post.type | default: 'misc' | downcase | strip %}
     {% if post.url == page.url %}
       {% assign found = true %}
     {% elsif post_kind == kind %}
@@ -29,7 +29,8 @@ layout: default
     {% endif %}
   {% endfor %}
   {% if older or newer %}
-    {% assign label = 'essay' %}
+    {% assign label = 'post' %}
+    {% if kind == 'essay' %}{% assign label = 'essay' %}{% endif %}
     {% if kind == 'fiction' %}{% assign label = 'story' %}{% endif %}
     <nav class="post-nav" aria-label="More writing">
       {% if older %}<a rel="prev" href="{{ older.url | relative_url }}"><span>Previous {{ label }}</span>{{ older.title | escape }}</a>{% endif %}
