@@ -209,8 +209,9 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .tracker-list { margin:30px 0; }
 .tracker-list h2 { margin:0 0 12px; color:var(--red); font-size:21px; font-weight:400; }
 .tracker-list ul { margin:0; padding:0; list-style:none; }
-.tracker-static-item { padding:9px 0; border-bottom:1px solid rgba(182,191,193,.18); }
-.tracker-static-item>span { display:inline-block; width:1.5em; color:var(--muted); }
+.tracker-static-item { display:flex; align-items:flex-start; gap:0; padding:9px 0; border-bottom:1px solid rgba(182,191,193,.18); }
+.tracker-static-item>span { flex:0 0 1.5em; color:var(--muted); }
+.tracker-static-item>a,.tracker-static-item>span+ a { min-width:0; }
 .tracker-static-item a { color:var(--text); }
 .tracker-static-item.is-done { color:var(--muted); text-decoration:line-through; }
 .tracker-list li { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid rgba(182,191,193,.18); }
