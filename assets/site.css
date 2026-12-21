@@ -380,7 +380,9 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .expanding-filter-options button{margin-left:-1px;border-left:1px solid rgba(182,191,193,.24)}
 .expanding-filter-options button:last-child{border-radius:0 7px 7px 0}
 .expanding-filter-options button:hover,.expanding-filter-options button:focus-visible{position:relative;z-index:1;border-color:var(--red-hover);background:rgba(120,149,167,.14);color:var(--text);outline:0}
-.expanding-filter-options button.is-active{background:rgba(152,70,83,.12);color:var(--text)}
+.expanding-filter-options button.is-active{background:transparent!important;color:var(--muted)!important}
+.expanding-filter-options button.is-active:hover,
+.expanding-filter-options button.is-active:focus-visible{background:rgba(120,149,167,.16)!important;color:var(--text)!important}
 .expanding-filter-current:hover,.expanding-filter-current:focus-visible{background:rgba(152,70,83,.36);color:var(--text);outline:0}
 .tracker-tabs.expanding-filter{gap:0;padding:0;margin:26px 0 22px;border:0}
 .tracker-tabs .expanding-filter-current,.tracker-tabs .expanding-filter-options button{min-height:36px;padding:6px 14px;border-radius:0;font-size:14px}
@@ -418,9 +420,9 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   white-space:nowrap;
 }
 .expanding-filter-current{
-  width:auto;
-  flex:0 0 auto;
-  min-width:76px;
+  width:136px;
+  flex:0 0 136px;
+  min-width:136px;
   border-right:1px solid rgba(182,191,193,.28)!important;
   background:rgba(152,70,83,.25);
   color:var(--text);
@@ -466,7 +468,7 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .tracker-tabs .expanding-filter-options button{border-right:1px solid rgba(182,191,193,.22)!important}
 .tracker-tabs .expanding-filter-options button:last-child{border-right:0!important}
 @media(max-width:480px){
-  .expanding-filter-current{width:auto;flex-basis:auto;min-width:64px;min-height:25px;padding:3px 5px;font-size:11px}
+  .expanding-filter-current{width:104px;flex-basis:104px;min-width:104px;min-height:25px;padding:3px 5px;font-size:11px}
   .expanding-filter-options button{min-height:25px;padding:3px;font-size:11px}
   .tracker-tabs .expanding-filter-current,.tracker-tabs .expanding-filter-options button{min-height:25px;padding:3px;font-size:11px}
 }

@@ -92,12 +92,8 @@ function setupWritingToggle() {
     timer = window.setTimeout(() => expand(false), 5000);
   }
   current.addEventListener("click", () => {
-    if (group.classList.contains("is-expanded")) {
-      window.clearTimeout(timer);
-      expand(false);
-      return;
-    }
-    expand(true);
+    selectMode((index + 1) % modes.length);
+    if (!group.classList.contains("is-expanded")) expand(true);
     restartTimer();
   });
   options.querySelectorAll("[data-writing-option]").forEach(button => button.addEventListener("click", () => {
@@ -334,12 +330,8 @@ function setupTrackerTabs(content) {
     timer = window.setTimeout(() => expand(false), 5000);
   }
   current.addEventListener("click", () => {
-    if (group.classList.contains("is-expanded")) {
-      window.clearTimeout(timer);
-      expand(false);
-      return;
-    }
-    expand(true);
+    activate(keys[(index + 1) % keys.length]);
+    if (!group.classList.contains("is-expanded")) expand(true);
     restartTimer();
   });
   options.querySelectorAll("[data-tracker-option]").forEach(button => button.addEventListener("click", () => {
