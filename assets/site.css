@@ -223,3 +223,25 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .tracker-lock-button { margin-top:15px; background:transparent; color:var(--text); }
 .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 @media(max-width:480px) { .tracker-add-form { flex-wrap:wrap; } .tracker-add-form input { flex-basis:100%; } .tracker-add-form select { flex:1; } }
+
+
+/* One continuous guide line for the pinned section. */
+.home-page #articles .pinned-group {
+  display:flex;
+  flex-direction:column;
+  gap:26px;
+  margin:0 0 26px;
+  padding:0 0 0 14px;
+  border-left:2px solid var(--red);
+}
+.home-page #articles .pinned-group>.pinned-reading {
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+}
+.home-page #articles .pinned-group .feed-section-label {
+  margin:0 0 12px;
+}
+.home-page #articles.searching .pinned-group {
+  margin-bottom:36px;
+}
