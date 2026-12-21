@@ -180,8 +180,44 @@ function setupPrivateTracker() {
       lock.hidden = true;
       content.hidden = false;
       passwordInput.value = "";
+      setupTrackerTabs(content);
     } else {
       message.textContent = "That password did not unlock the tracker.";
     }
+  });
+}
+
+
+function setupTrackerTabs(content) {
+  const tabs = [...content.querySelectorAll("[data-tracker-tab]")];
+  const panels = [...content.querySelectorAll('[role="tabpanel"]')];
+  if (!tabs.length || !panels.length) return;
+
+  function activate(tab, moveFocus = false) {
+    const selected = tab.dataset.trackerTab;
+    tabs.forEach(button => {
+      const active = button === tab;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach(panel => {
+      panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+    });
+    if (moveFocus) tab.focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", event => {
+      let nextIndex = index;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activate(tabs[nextIndex], true);
+    });
   });
 }
