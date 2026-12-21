@@ -46,7 +46,6 @@ function setupWritingToggle() {
     current.setAttribute("aria-label", `Showing ${modes[index].label}. Click to cycle filters`);
     options.querySelectorAll("[data-writing-option]").forEach(button => {
       const active = button.dataset.writingOption === modes[index].key;
-      button.hidden = active;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
@@ -210,22 +209,23 @@ function setupPrivateTracker() {
   const content = document.getElementById("tracker-content");
   const form = document.getElementById("tracker-password-form");
   const passwordInput = document.getElementById("tracker-password");
-  const message = document.getElementById("tracker-message");
-  if (!lock || !content || !form || !passwordInput || !message) return;
+  if (!lock || !content || !form || !passwordInput) return;
 
   // Bind the category tabs during page initialization, before the panel is unlocked.
   setupTrackerTabs(content);
 
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    message.textContent = "";
+  function unlockIfCorrect() {
     if (passwordInput.value === "jazz") {
       lock.hidden = true;
       content.hidden = false;
       passwordInput.value = "";
-    } else {
-      message.textContent = "That password did not unlock the tracker.";
     }
+  }
+
+  passwordInput.addEventListener("input", unlockIfCorrect);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    unlockIfCorrect();
   });
 }
 
@@ -255,7 +255,6 @@ function setupTrackerTabs(content) {
     });
     tabs.forEach(tab => {
       const selected = tab === active;
-      tab.hidden = selected;
       tab.classList.toggle("is-active", selected);
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? -1 : (group.classList.contains("is-expanded") ? 0 : -1);
