@@ -118,8 +118,7 @@ html,body,body *{font-family:Baskerville,"Baskerville Old Face","Hoefler Text","
 #articles.searching>.pinned-reading{margin:0 0 24px!important;padding:0!important;border:0!important}
 #articles.searching>.pinned-reading .feed-section-label{display:none!important}
 @media(max-width:480px){.container{padding-left:18px!important;padding-right:18px!important}.site-header{padding-left:18px!important;padding-right:18px!important}}
-#search-box .search-row{width:100%;border-bottom:1px solid rgba(182,191,193,.55)}
-#search-box .search-row:focus-within{border-color:var(--red)}
+#search-box .search-row{width:100%;border-bottom:0}
 #search-box .search-row #search-input{border-bottom:0!important}
 .about-section,.archive-feed,#search-box,.search-row{width:100%}
 #search-box .search-row #search-input{text-align:left}
@@ -141,8 +140,8 @@ a { color: var(--text); }
 a:hover, a:focus-visible { color: var(--red-hover); }
 .pinned-reading { border-left-color: var(--red) !important; }
 .pinned-indicator { color: var(--muted); }
-#search-box .search-row:focus-within { border-color: var(--red) !important; }
-#search-box #search-input:focus { border-color: var(--red) !important; }
+#search-box .search-row:focus-within { border-bottom:0 !important; }
+#search-box #search-input:focus { border-bottom:0 !important; }
 .feed-section-label { color: var(--red); }
 .article-title, .book-title { color: var(--text); }
 .article-card-link:hover .article-title,
@@ -267,9 +266,13 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 /* Group quotes by author, keeping only additional quotes collapsed. */
 .post-page .quote-author-group {
   margin:0 0 28px;
+  padding-left:14px;
+  border-left:2px solid rgba(182,191,193,.32);
 }
 .post-page .quote-author-group .quote-entry {
-  margin:0 0 10px;
+  margin:0;
+  padding:0;
+  border:0;
 }
 .post-page .quote-author-toggle {
   display:block;
@@ -280,12 +283,17 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   list-style:none;
 }
 .post-page .quote-author-toggle .quote-entry {
-  margin:0 0 8px;
+  margin:0;
   cursor:pointer;
 }
+.post-page .quote-author-toggle .quote-text {
+  display:inline;
+  margin:0;
+  padding:0;
+}
 .post-page .quote-author-toggle .quote-author-name {
-  display:block;
-  margin-left:0;
+  display:inline;
+  margin-left:9px;
 }
 .post-page .quote-author-toggle .quote-more {
   display:inline-block;
@@ -320,7 +328,7 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   margin-top:2px;
 }
 .post-page .quote-extra {
-  margin-top:18px!important;
+  margin-top:10px!important;
 }
 
 
@@ -331,7 +339,7 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   gap:8px;
   margin:26px 0 22px;
   padding-bottom:12px;
-  border-bottom:1px solid rgba(182,191,193,.2);
+  border-bottom:0;
 }
 .tracker-tab {
   padding:5px 12px;
