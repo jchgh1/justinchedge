@@ -369,3 +369,23 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   .tracker-tabs { gap:6px; margin-top:22px; }
   .tracker-tab { padding:5px 10px; font-size:13px; }
 }
+
+
+/* Shared animated expanding filter controls. */
+.expanding-filter{display:inline-flex;align-items:stretch;max-width:100%;margin:0 0 20px;vertical-align:top}
+.expanding-filter-current,.expanding-filter-options button{display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 15px;border:1px solid rgba(182,191,193,.28);border-radius:0;background:rgba(182,191,193,.045);color:var(--muted);font:inherit;font-size:14px;line-height:1.35;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.expanding-filter-current{position:relative;z-index:1;min-width:76px;border-color:var(--red);border-radius:7px 0 0 7px;background:rgba(152,70,83,.24);color:var(--text);font-weight:500}
+.expanding-filter-options{display:flex;min-width:0;max-width:0;overflow:hidden;opacity:0;pointer-events:none;transition:max-width .42s cubic-bezier(.2,.75,.25,1),opacity .2s ease}
+.expanding-filter.is-expanded .expanding-filter-options{max-width:620px;opacity:1;pointer-events:auto}
+.expanding-filter-options button{margin-left:-1px;border-left:1px solid rgba(182,191,193,.24)}
+.expanding-filter-options button:last-child{border-radius:0 7px 7px 0}
+.expanding-filter-options button:hover,.expanding-filter-options button:focus-visible{position:relative;z-index:1;border-color:var(--red-hover);background:rgba(120,149,167,.14);color:var(--text);outline:0}
+.expanding-filter-options button.is-active{background:rgba(152,70,83,.12);color:var(--text)}
+.expanding-filter-current:hover,.expanding-filter-current:focus-visible{background:rgba(152,70,83,.36);color:var(--text);outline:0}
+.tracker-tabs.expanding-filter{gap:0;padding:0;margin:26px 0 22px;border:0}
+.tracker-tabs .expanding-filter-current,.tracker-tabs .expanding-filter-options button{min-height:36px;padding:6px 14px;border-radius:0;font-size:14px}
+.tracker-tabs .expanding-filter-current{border-radius:7px 0 0 7px}
+.tracker-tabs .expanding-filter-options button:last-child{border-radius:0 7px 7px 0}
+.post-page .quote-author-toggle .quote-author-name{margin-left:4px}
+@media(max-width:480px){.expanding-filter-current,.expanding-filter-options button{padding-left:11px;padding-right:11px;font-size:13px}.tracker-tabs.expanding-filter{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.expanding-filter-options{transition:none}}
