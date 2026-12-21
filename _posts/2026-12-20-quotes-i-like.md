@@ -7,8 +7,8 @@ permalink: /quotes-i-like/
 ---
 
 {% for quote in site.data.quotes %}
-> {{ quote.text }}
->
-> **{{ quote.author }}**
-
+<div class="quote-entry">
+  <p class="quote-text">{{ quote.text }}</p>
+  <p class="quote-author">{{ quote.author }}</p>
+</div>
 {% endfor %}
