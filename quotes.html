@@ -2,35 +2,32 @@
 layout: default
 title: Quotes I Like
 permalink: /quotes.html
+description: Passages I’ve kept, collected by author.
 ---
 <main class="quotes-page">
   <a class="back-link" href="{{ '/' | relative_url }}">[Home]</a>
   <h1 class="page-title">Quotes I Like</h1>
-  {% assign quote_groups = site.data.quotes | group_by: "author" | sort: "name" %}
-  {% if quote_groups.size > 0 %}
-    <div class="quote-collection">
-      {% for quote_group in quote_groups %}
-        <details class="quote-author-group">
-          <summary class="quote-author-summary">
-            <span class="quote-preview">“{{ quote_group.items.first.text | escape }}”</span>
-            <span class="quote-author-name">{{ quote_group.name | escape }}</span>
-          </summary>
-          {% if quote_group.items.size > 1 %}
-            <div class="quote-expanded" aria-label="More quotes by {{ quote_group.name | escape }}">
-              {% for quote in quote_group.items offset: 1 %}
-                <blockquote class="quote-expanded-entry">
-                  <p class="quote-text">“{{ quote.text | escape }}”</p>
-                  <p class="quote-author-name">{{ quote.author | escape }}</p>
-                </blockquote>
-              {% endfor %}
-            </div>
-          {% else %}
-            <p class="quote-single-note">This is the only quote by this author in the collection.</p>
-          {% endif %}
+  {% assign authors = site.data.quotes | group_by: "author" | sort: "name" %}
+  {% for group in authors %}
+    {% assign author_index = forloop.index %}
+    {% assign texts = group.items | map: 'text' | uniq %}
+    {% assign first_quote = group.items | first %}
+    <section class="quote-author-group" id="quote-{{ author_index }}-1">
+      <blockquote>“{{ texts.first | escape }}”</blockquote>
+      {% if texts.size > 1 %}
+        <details>
+          <summary>{{ group.name | escape }}{% if first_quote.book %}<cite>{{ first_quote.book | escape }}</cite>{% endif %}</summary>
+          {% for line in texts offset: 1 %}
+            {% assign quote = group.items | where: 'text', line | first %}
+            <blockquote id="quote-{{ author_index }}-{{ forloop.index | plus: 1 }}">“{{ line | escape }}”{% if quote.book %}<cite>{{ quote.book | escape }}</cite>{% endif %}</blockquote>
+          {% endfor %}
         </details>
-      {% endfor %}
-    </div>
+      {% else %}
+        <span class="quote-author-name">{{ group.name | escape }}</span>
+        {% if first_quote.book %}<cite>{{ first_quote.book | escape }}</cite>{% endif %}
+      {% endif %}
+    </section>
   {% else %}
-    <p class="tracker-empty">Add quotes to <code>_data/quotes.yml</code> to see them here.</p>
-  {% endif %}
+    <p>No quotes yet.</p>
+  {% endfor %}
 </main>

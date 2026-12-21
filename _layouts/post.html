@@ -2,13 +2,38 @@
 layout: default
 ---
 <main class="post-page">
+  <div class="reading-progress" aria-hidden="true" hidden></div>
   <a class="back-link" href="{{ '/' | relative_url }}">[Home]</a>
   <article class="prose">
-    <h1 class="article-title">{{ page.title }}</h1>
+    <h1 class="article-title">{{ page.title | escape }}</h1>
     <div class="post-meta">
-      {% if page.date %}<span class="article-date">{{ page.date | date: "%B %-d, %Y" }}</span>{% endif %}
-      <span class="reading-time" id="reading-time" aria-live="polite"></span>
+      <time class="article-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span id="reading-time"></span>
     </div>
     <div class="post-body" id="post-body">{{ content }}</div>
   </article>
+  {% assign kind = page.type | default: 'essay' %}
+  {% assign newer = nil %}
+  {% assign older = nil %}
+  {% assign found = false %}
+  {% for post in site.posts %}
+    {% assign post_kind = post.type | default: 'essay' %}
+    {% if post.url == page.url %}
+      {% assign found = true %}
+    {% elsif post_kind == kind %}
+      {% if found %}
+        {% assign older = post %}
+        {% break %}
+      {% endif %}
+      {% assign newer = post %}
+    {% endif %}
+  {% endfor %}
+  {% if older or newer %}
+    {% assign label = 'essay' %}
+    {% if kind == 'fiction' %}{% assign label = 'story' %}{% endif %}
+    <nav class="post-nav" aria-label="More writing">
+      {% if older %}<a rel="prev" href="{{ older.url | relative_url }}"><span>Previous {{ label }}</span>{{ older.title | escape }}</a>{% endif %}
+      {% if newer %}<a rel="next" href="{{ newer.url | relative_url }}"><span>Next {{ label }}</span>{{ newer.title | escape }}</a>{% endif %}
+    </nav>
+  {% endif %}
 </main>

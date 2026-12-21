@@ -14,7 +14,7 @@ You usually only need these files. Leave the HTML, CSS, JavaScript, and `_config
 
 ## Private tracker and quotes
 
-Triple-click **Justin Hedge** in the top-left corner to open the tracker. Enter the password `jazz`. Update these files to change the lists:
+Triple-click **Justin Hedge** in the top-left corner of the homepage to open the tracker. Enter the password `jazz`. Update these files to change the lists:
 
 - `_data/tracker_read.yml`
 - `_data/tracker_listen.yml`
@@ -31,7 +31,7 @@ items:
     done: false
 ```
 
-Add favorite quotes to `_data/quotes.yml`. Each quote needs `text` and `author` fields. The Quotes I Like page groups them by author. Selecting an author's name opens that author's complete quote list.
+Add favorite quotes to `_data/quotes.yml`. Each quote needs `text` and `author` fields. The Quotes I Like page groups them by author. An author with multiple quotes can be expanded. Add an optional `book` field to show the source below the author.
 
 ```yaml
 - text: >-
@@ -61,6 +61,18 @@ Write your essay here.
 Set `type: essay` or `type: fiction` to choose the homepage tab. Posts without a type appear under Essays.
 
 Use the same date in the filename and `date` field. To edit an essay, open its file in `_posts/` and tap the pencil/edit control. Commit the change to the production branch (usually `main`) to publish it. GitHub's browser editor supports creating files in folders by typing the folder path in the filename field. [GitHub instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files)
+
+### Optional footnotes
+
+Use the same marker twice, once in the sentence and once below the text. Leave a blank line before the note.
+
+```markdown
+I kept the original ticket.[^1]
+
+[^1]: The ink is almost gone.
+```
+
+Readers can tap the number to open or close the note. Progress and links to the previous and next piece of the same type are automatic.
 
 ## Change the homepage bio or pinned links
 

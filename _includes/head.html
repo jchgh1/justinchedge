@@ -1,10 +1,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+{% capture title %}{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}{% endcapture %}
+{% assign description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
+<title>{{ title | escape_once }}</title>
+<meta name="description" content="{{ description | escape_once }}">
+<link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+{% if page.private_tracker or page.url == '/404.html' %}
+<meta name="robots" content="noindex">
+{% else %}
+<meta property="og:title" content="{{ title | escape_once }}">
+<meta property="og:description" content="{{ description | escape_once }}">
+<meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta name="twitter:card" content="summary">
+{% endif %}
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg?v=red-37' | relative_url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png?v=red-37' | relative_url }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png?v=red-37' | relative_url }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png?v=red-37' | relative_url }}">
 <link rel="shortcut icon" href="{{ '/favicon.ico?v=red-37' | relative_url }}">
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/site.css?v=quotes-filter-32' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">

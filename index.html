@@ -5,55 +5,62 @@ layout: default
   <section class="about-section">
     <p class="about-copy">{{ site.data.site.bio | escape }}</p>
   </section>
-
-  <section class="archive-feed">
+  <section class="archive-feed" aria-label="Writing">
     <div id="search-box" class="search-box">
       <div class="search-row">
-        <input id="search-input" type="search" placeholder="Search dates, titles, or text" oninput="searchArticles()" aria-label="Search posts" autocomplete="off">
-        <button class="search-clear" type="button" onclick="clearArticleSearch()" aria-label="Clear search" hidden>Clear</button>
-        <span id="search-status" aria-live="polite"></span>
+        <input id="search-input" type="search" placeholder="Search dates, writing, books or quotes" aria-label="Search dates, writing, books or quotes" autocomplete="off">
+        <button class="search-clear" type="button" hidden>Clear</button>
+        <span id="search-status" role="status"></span>
       </div>
-      <div id="date-suggestions" class="date-suggestions" role="listbox" aria-label="Matching dates" hidden></div>
-      <p id="search-empty" hidden>No matching posts.</p>
+      <div id="date-suggestions" class="date-suggestions" aria-label="Matching dates" hidden></div>
     </div>
-    <div class="expanding-filter writing-filter" data-writing-filter>
-      <button class="expanding-filter-current" type="button" aria-label="Showing All. Click to cycle filters" aria-expanded="false">All</button>
-      <div class="expanding-filter-options" aria-label="Writing filters" aria-hidden="true">
-        <button type="button" data-writing-option="all" tabindex="-1">All</button>
-        <button type="button" data-writing-option="essay" tabindex="-1">Essays &amp; Updates</button>
-        <button type="button" data-writing-option="fiction" tabindex="-1">Fiction</button>
+    <div class="expanding-filter writing-filter" data-writing-filter hidden>
+      <button class="expanding-filter-current" type="button" aria-expanded="false" aria-controls="writing-options">All</button>
+      <div id="writing-options" class="expanding-filter-options" role="group" aria-label="Writing filters" aria-hidden="true" inert>
+        <button type="button" data-choice="all">All</button>
+        <button type="button" data-choice="essay">Essays &amp; Updates</button>
+        <button type="button" data-choice="fiction">Fiction</button>
       </div>
     </div>
     <div id="articles">
-      <div class="pinned-group">
-      {% for pinned in site.data.site.pinned_posts %}
-        <article class="archive-entry pinned-reading" data-type="essay" id="pinned-{{ pinned.title | slugify }}" data-date="{{ pinned.date | date: '%Y-%m-%d' }}" data-search="{{ pinned.title | escape }} {{ pinned.date | date: '%B %-d, %Y' }} {{ pinned.date | date: '%b %-d, %Y' }} {{ pinned.date | date: '%Y-%m-%d' }} {{ pinned.date | date: '%-m/%-d/%Y' }}">
-          <a class="article-card-link" href="{{ pinned.url | relative_url }}">
-            {% if forloop.first %}<div class="feed-section-label">Start here</div>{% endif %}
-            <h2 class="article-title">{{ pinned.title | escape }}</h2>
-            <div class="article-date">{{ pinned.date | date: "%B %-d, %Y" }}</div>
-          </a>
-        </article>
-      {% endfor %}
-      </div>
-      {% assign sorted_posts = site.posts | sort: "date" | reverse %}
+      {% if site.data.site.pinned_posts.size > 0 %}
+        <section class="pinned-group">
+          <h2 class="feed-section-label">Start here</h2>
+          {% for pinned in site.data.site.pinned_posts %}
+            <article class="archive-entry pinned-reading" data-type="{{ pinned.type | default: 'essay' | escape }}" data-date="{{ pinned.date | date: '%Y-%m-%d' }}" data-search="{{ pinned.title | escape }}">
+              <a class="article-card-link" href="{{ pinned.url | relative_url | escape }}">{{ pinned.title | escape }}</a>
+            </article>
+          {% endfor %}
+        </section>
+      {% endif %}
       {% assign pinned_urls = site.data.site.pinned_posts | map: "url" %}
-      {% if site.posts.size > 0 %}<div id="all-posts-label" class="feed-section-label">All posts</div>{% endif %}
-      <p id="type-empty" hidden>No fiction yet.</p>
-      {% assign visible_post_count = 0 %}
-      {% for post in sorted_posts %}
+      <h2 id="all-posts-label" class="feed-section-label">All posts</h2>
+      {% for post in site.posts %}
         {% unless pinned_urls contains post.url %}
-        {% assign visible_post_count = visible_post_count | plus: 1 %}
-        {% assign post_id = post.date | date: "article-%Y-%m-%d" %}
-        <article class="archive-entry" data-type="{% if post.type == 'fiction' %}fiction{% else %}essay{% endif %}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.date | date: '%B %-d, %Y' }} {{ post.date | date: '%b %-d, %Y' }} {{ post.date | date: '%Y-%m-%d' }} {{ post.date | date: '%-m/%-d/%Y' }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}" id="{{ post_id }}">
-          <a class="article-card-link" href="{{ post.url | relative_url }}">
-            <h2 class="article-title">{{ post.title }}</h2>
-            <div class="article-date">{{ post.date | date: "%B %-d, %Y" }}</div>
-          </a>
-        </article>
+          <article class="archive-entry" data-type="{% if post.type == 'fiction' %}fiction{% else %}essay{% endif %}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}">
+            <a class="article-card-link" href="{{ post.url | relative_url }}">
+              <h3 class="article-title">{{ post.title | escape }}</h3>
+              <time class="article-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+            </a>
+          </article>
         {% endunless %}
       {% endfor %}
-      {% if visible_post_count == 0 %}<p>No posts yet.</p>{% endif %}
     </div>
+    <p id="search-empty" role="status" hidden></p>
+    <section id="library-results" hidden>
+      <h2 class="feed-section-label">Books &amp; quotes</h2>
+      {% assign books = site.data.books | sort: "title" %}
+      {% for book in books %}
+        <a href="{{ '/reading.html' | relative_url }}#book-{{ forloop.index }}" data-library-entry>{{ book.title | escape }} <span>by {{ book.author | escape }}</span></a>
+      {% endfor %}
+      {% assign authors = site.data.quotes | group_by: "author" | sort: "name" %}
+      {% for group in authors %}
+        {% assign author_index = forloop.index %}
+        {% assign texts = group.items | map: 'text' | uniq %}
+        {% for line in texts %}
+          <a href="{{ '/quotes.html' | relative_url }}#quote-{{ author_index }}-{{ forloop.index }}" data-library-entry>“{{ line | escape }}” <span>{{ group.name | escape }}</span></a>
+        {% endfor %}
+      {% endfor %}
+    </section>
   </section>
 </main>

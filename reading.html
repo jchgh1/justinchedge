@@ -2,34 +2,37 @@
 layout: default
 title: Reading recommendations
 permalink: /reading.html
+description: A selection of books I recommend and a record of the books I've read.
 ---
 <main class="reading-page">
   <a class="back-link" href="{{ '/' | relative_url }}">[Home]</a>
   <h1 class="page-title">Reading recommendations</h1>
-
-  <section aria-label="Recommended books">
-    <div class="book-list">
-      {% assign recommended_books = site.data.books | where: "recommend", true | sort: "title" %}
-      {% for book in recommended_books %}
-        <article class="book-entry">
-          <div class="book-line"><span><span class="book-title">{{ book.title }}</span> <span class="book-author">by {{ book.author }}</span></span></div>
-        </article>
-      {% endfor %}
+  <div id="book-tools" hidden>
+    <div class="search-row">
+      <input id="book-search" type="search" aria-label="Search books by title or author" placeholder="Search titles or authors" autocomplete="off">
+      <button class="search-clear" type="button" hidden>Clear</button>
+      <span id="book-status" role="status"></span>
     </div>
-  </section>
-
-  <section id="all-books" class="all-books-section" aria-label="All books read">
-    <h2 class="page-title">Every Book I've Read</h2>
-    <div class="book-list">
-      {% assign all_books = site.data.books | sort: "title" %}
-      {% for book in all_books %}
-        {% assign book_id = forloop.index | prepend: "book-" %}
-        <article class="book-entry" id="{{ book_id }}">
-          <div class="book-line">
-            <span><span class="book-title">{{ book.title }}</span> <span class="book-author">by {{ book.author }}</span></span>
-          </div>
-        </article>
-      {% endfor %}
+    <div class="book-controls">
+      <div role="group" aria-label="Books to show">
+        <button type="button" data-shelf="recommended" aria-pressed="true">Recommendations</button>
+        <button type="button" data-shelf="all" aria-pressed="false">All books</button>
+      </div>
+      <select id="book-sort" aria-label="Sort books">
+        <option value="title">A–Z</option>
+        <option value="recent">Last read</option>
+        <option value="oldest">First read</option>
+      </select>
     </div>
-  </section>
+  </div>
+  <div class="book-list" id="all-books">
+    {% assign books = site.data.books | sort: 'title' %}
+    {% for book in books %}
+      <article class="book-entry" id="book-{{ forloop.index }}" data-recommend="{{ book.recommend }}" data-read="{{ book.date_read | escape }}">
+        <span class="book-title">{{ book.title | escape }}</span> <a class="book-author" data-author="{{ book.author | escape }}" href="?author={{ book.author | url_encode | escape }}">by {{ book.author | escape }}</a>
+        {% if book.date_read %}<time class="article-date" datetime="{{ book.date_read | escape }}" hidden>{{ book.date_read | date: "%B %-d, %Y" }}</time>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+  <p id="books-empty" hidden>No matching books.</p>
 </main>
