@@ -283,7 +283,10 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   margin:0 0 8px;
   cursor:pointer;
 }
-.post-page .quote-author-toggle .quote-author-name,
+.post-page .quote-author-toggle .quote-author-name {
+  display:block;
+  margin-left:0;
+}
 .post-page .quote-author-toggle .quote-more {
   display:inline-block;
   margin-left:14px;
