@@ -1,0 +1,32 @@
+---
+layout: default
+title: Quotes I Like
+permalink: /quotes.html
+---
+<main class="quotes-page">
+  <a class="back-link" href="{{ '/' | relative_url }}">[Home]</a>
+  <h1 class="page-title">Quotes I Like</h1>
+  {% assign quote_groups = site.data.quotes | group_by: "author" | sort: "name" %}
+  {% if quote_groups.size > 0 %}
+    <div class="quote-collection">
+      {% for quote_group in quote_groups %}
+        <details class="quote-author-group">
+          <summary class="quote-author-summary">
+            <span class="quote-preview">“{{ quote_group.items.first.text | escape }}”</span>
+            <span class="quote-author-name">{{ quote_group.name | escape }}</span>
+          </summary>
+          <div class="quote-expanded" aria-label="All quotes by {{ quote_group.name | escape }}">
+            {% for quote in quote_group.items %}
+              <blockquote class="quote-expanded-entry">
+                <p class="quote-text">“{{ quote.text | escape }}”</p>
+                <p class="quote-author-name">{{ quote.author | escape }}</p>
+              </blockquote>
+            {% endfor %}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="tracker-empty">Add quotes to <code>_data/quotes.yml</code> to see them here.</p>
+  {% endif %}
+</main>

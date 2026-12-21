@@ -406,8 +406,8 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .expanding-filter-current,
 .expanding-filter-options button{
   flex:0 0 auto;
-  min-height:36px;
-  padding:6px 14px;
+  min-height:25px;
+  padding:3px 14px;
   border:0!important;
   border-radius:0!important;
   background:transparent;
@@ -461,14 +461,14 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 }
 .tracker-tabs.expanding-filter{margin:26px 0 22px;padding:0;border:1px solid rgba(182,191,193,.3)}
 .tracker-tabs .expanding-filter-current,
-.tracker-tabs .expanding-filter-options button{padding:6px 14px;font-size:14px}
+.tracker-tabs .expanding-filter-options button{min-height:25px;padding:3px 14px;font-size:14px}
 .tracker-tabs .expanding-filter-current{border-right:1px solid rgba(182,191,193,.28)!important}
 .tracker-tabs .expanding-filter-options button{border-right:1px solid rgba(182,191,193,.22)!important}
 .tracker-tabs .expanding-filter-options button:last-child{border-right:0!important}
 @media(max-width:480px){
-  .expanding-filter-current{width:108px;flex-basis:108px;min-width:108px;padding-left:5px;padding-right:5px;font-size:11px}
-  .expanding-filter-options button{padding-left:3px;padding-right:3px;font-size:11px}
-  .tracker-tabs .expanding-filter-current,.tracker-tabs .expanding-filter-options button{padding-left:3px;padding-right:3px;font-size:11px}
+  .expanding-filter-current{width:108px;flex-basis:108px;min-width:108px;min-height:25px;padding:3px 5px;font-size:11px}
+  .expanding-filter-options button{min-height:25px;padding:3px;font-size:11px}
+  .tracker-tabs .expanding-filter-current,.tracker-tabs .expanding-filter-options button{min-height:25px;padding:3px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.expanding-filter-options{transition:none}}
 
@@ -500,3 +500,23 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   border-color:#4a5052;
   box-shadow:0 0 0 2px rgba(182,191,193,.06);
 }
+
+/* A single shared filter height keeps the controls compact on both pages. */
+.expanding-filter-current,
+.expanding-filter-options button { min-height:25px; padding-top:3px; padding-bottom:3px; }
+
+/* Quotes use the same spare serif layout with one continuous grey guide. */
+.quotes-page .page-title { color:var(--red); }
+.quote-collection { margin-top:24px; padding-left:15px; border-left:2px solid rgba(182,191,193,.38); }
+.quote-author-group { margin:0 0 26px; }
+.quote-author-summary { display:block; list-style:none; cursor:pointer; }
+.quote-author-summary::-webkit-details-marker { display:none; }
+.quote-author-summary::marker { content:""; }
+.quote-author-summary:focus-visible { outline:1px solid var(--red-hover); outline-offset:4px; }
+.quote-preview { display:block; margin:0; color:var(--text); }
+.quote-author-name { display:block; margin:0; color:var(--muted); text-decoration:underline; text-decoration-color:rgba(182,191,193,.35); text-underline-offset:3px; }
+.quote-expanded { margin:15px 0 0 10px; padding-left:13px; border-left:1px solid rgba(182,191,193,.28); }
+.quote-expanded-entry { margin:0 0 16px; }
+.quote-expanded-entry:last-child { margin-bottom:0; }
+.quote-expanded-entry .quote-text { display:block; margin:0; }
+.quote-expanded-entry .quote-author-name { display:block; margin:0; text-decoration:none; }

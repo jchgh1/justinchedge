@@ -12,7 +12,7 @@ The site is built with Jekyll. A commit to the production branch on GitHub start
 
 You usually only need these files. Leave the HTML, CSS, JavaScript, and `_config.yml` alone unless you want to change how the site works or looks.
 
-## Private tracker
+## Private tracker and quotes
 
 Triple-click **Justin Hedge** in the top-left corner to open the tracker. Enter the password `jazz`. Update these files to change the lists:
 
@@ -29,6 +29,14 @@ items:
   - title: "A book, movie, podcast, or task"
     url: "https://example.com"
     done: false
+```
+
+Add favorite quotes to `_data/quotes.yml`. Each quote needs `text` and `author` fields. The Quotes I Like page groups them by author. Selecting an author's name opens that author's complete quote list.
+
+```yaml
+- text: >-
+    A quote you want to remember.
+  author: Author Name
 ```
 
 ## Add an essay
