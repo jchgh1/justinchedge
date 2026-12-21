@@ -11,10 +11,10 @@ permalink: /quotes-i-like/
   {% assign first_quote = author_group.items | first %}
   {% assign quote_count = author_group.items | size %}
 <details class="quote-author-group">
-  <div class="quote-entry">
-    <p class="quote-text">{{ first_quote.text | escape }}</p>
-  </div>
   <summary class="quote-author-toggle">
+    <div class="quote-entry">
+      <p class="quote-text">{{ first_quote.text | escape }}</p>
+    </div>
     <span class="quote-author-name">{{ author_group.name | escape }}</span>
     {% if quote_count > 1 %}<span class="quote-more">more</span>{% endif %}
   </summary>
