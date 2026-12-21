@@ -78,7 +78,7 @@ p { margin: 0 0 18px; }
 /* Only the neutral section is revealed. Selecting a label never changes the grid. */
 .expanding-filter {
   --current: 76px;
-  --columns: .7fr 1fr 1fr 1fr;
+  --columns: 1fr 1fr 1fr .7fr;
   width: min(100%, 396px);
   margin-bottom: 22px;
   font-size: 14px;

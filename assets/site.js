@@ -55,7 +55,7 @@
       if (event.key === "Escape") expand(false);
       else resetTimer();
     });
-    select(0);
+    select(choices.findIndex(choice => choice.dataset.choice === "all"));
     bar.hidden = false;
   }
 
