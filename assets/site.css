@@ -386,6 +386,7 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .tracker-tabs .expanding-filter-current,.tracker-tabs .expanding-filter-options button{min-height:36px;padding:6px 14px;border-radius:0;font-size:14px}
 .tracker-tabs .expanding-filter-current{border-radius:7px 0 0 7px}
 .tracker-tabs .expanding-filter-options button:last-child{border-radius:0 7px 7px 0}
-.post-page .quote-author-toggle .quote-author-name{margin-left:4px}
+.post-page .quote-author-toggle .quote-text{display:block;margin:0 0 3px}
+.post-page .quote-author-toggle .quote-author-name{display:block;margin:0}
 @media(max-width:480px){.expanding-filter-current,.expanding-filter-options button{padding-left:11px;padding-right:11px;font-size:13px}.tracker-tabs.expanding-filter{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.expanding-filter-options{transition:none}}
