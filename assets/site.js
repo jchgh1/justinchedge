@@ -46,6 +46,7 @@ function setupWritingToggle() {
     current.setAttribute("aria-label", `Showing ${modes[index].label}. Click to cycle filters`);
     options.querySelectorAll("[data-writing-option]").forEach(button => {
       const active = button.dataset.writingOption === modes[index].key;
+      button.hidden = active;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
@@ -55,7 +56,8 @@ function setupWritingToggle() {
     group.classList.toggle("is-expanded", value);
     current.setAttribute("aria-expanded", String(value));
     options.setAttribute("aria-hidden", String(!value));
-    options.querySelectorAll("button").forEach(button => button.tabIndex = value ? 0 : -1);
+    options.querySelectorAll("button").forEach(button => button.tabIndex = value && !button.hidden ? 0 : -1);
+    options.style.flexBasis = value ? options.scrollWidth + "px" : "0px";
   }
   function restartTimer() {
     window.clearTimeout(timer);
@@ -80,6 +82,7 @@ function setupWritingToggle() {
     }
   });
   selectMode(0);
+  expand(false);
 }
 
 function searchArticles() {
@@ -233,30 +236,37 @@ function setupTrackerTabs(content) {
   const options = group?.querySelector(".expanding-filter-options");
   if (!group || !current || !options) return;
   const keys = ["read", "listen", "watch", "misc", "todo"];
-  const tabs = [...group.querySelectorAll("[data-tracker-current], [data-tracker-option]")];
+  const tabs = [...group.querySelectorAll("[data-tracker-option]")];
   const panels = [...content.querySelectorAll('[role="tabpanel"]')];
   let index = 0;
   let timer;
   function activate(key) {
     index = keys.indexOf(key);
     if (index < 0) return;
-    const active = tabs.find(tab => (tab.dataset.trackerCurrent || tab.dataset.trackerOption) === key);
+    const active = tabs.find(tab => tab.dataset.trackerOption === key);
     current.textContent = active.textContent.trim();
-    current.id = active.id;
+    current.dataset.trackerCurrent = key;
     current.setAttribute("aria-controls", active.getAttribute("aria-controls"));
+    current.setAttribute("aria-selected", "true");
+    panels.forEach(panel => {
+      const selected = panel.id === active.getAttribute("aria-controls");
+      panel.hidden = !selected;
+      if (selected) panel.setAttribute("aria-labelledby", current.id);
+    });
     tabs.forEach(tab => {
       const selected = tab === active;
+      tab.hidden = selected;
       tab.classList.toggle("is-active", selected);
       tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex = selected ? 0 : -1;
+      tab.tabIndex = selected ? -1 : (group.classList.contains("is-expanded") ? 0 : -1);
     });
-    panels.forEach(panel => panel.hidden = panel.id !== active.getAttribute("aria-controls"));
   }
   function expand(value) {
     group.classList.toggle("is-expanded", value);
     current.setAttribute("aria-expanded", String(value));
     options.setAttribute("aria-hidden", String(!value));
-    options.querySelectorAll("button").forEach(button => button.tabIndex = value ? 0 : -1);
+    options.querySelectorAll("button").forEach(button => button.tabIndex = value && !button.hidden ? 0 : -1);
+    options.style.flexBasis = value ? options.scrollWidth + "px" : "0px";
   }
   function restartTimer() {
     window.clearTimeout(timer);
@@ -280,5 +290,7 @@ function setupTrackerTabs(content) {
     }
   });
   activate("read");
+  expand(false);
 }
+
 
