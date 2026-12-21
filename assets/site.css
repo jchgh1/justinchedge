@@ -190,3 +190,31 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   .writing-toggle { transition:none; }
   .writing-toggle:active { transform:none; }
 }
+
+.private-tracker { max-width:560px; margin:0 auto; }
+.private-tracker .page-title { color:var(--red); margin:0 0 8px; }
+.tracker-intro,.tracker-storage-note { color:var(--muted); font-size:14px; }
+.tracker-lock { max-width:360px; margin-top:34px; }
+.tracker-password-form { display:grid; gap:10px; }
+.tracker-password-form h2 { margin:0 0 4px; font-size:19px; font-weight:400; }
+.tracker-password-form label { color:var(--muted); font-size:14px; }
+.tracker-password-form input,.tracker-add-form input,.tracker-add-form select { min-width:0; padding:9px 10px; border:1px solid rgba(182,191,193,.45); border-radius:7px; background:#191c1d; color:var(--text); font:inherit; }
+.tracker-button,.tracker-lock-button { justify-self:start; padding:6px 14px; border:1px solid var(--red); border-radius:999px; background:var(--red); color:var(--text); font:inherit; font-size:14px; cursor:pointer; }
+#tracker-message { min-height:1.5em; margin:0; color:var(--red-hover); font-size:14px; }
+.tracker-content[hidden],.tracker-lock[hidden] { display:none; }
+.tracker-add-form { display:flex; gap:8px; margin-top:26px; }
+.tracker-add-form input { flex:1; }
+.tracker-add-form select { width:auto; }
+.tracker-storage-note { margin:9px 0 26px; font-size:12px; }
+.tracker-list { margin:30px 0; }
+.tracker-list h2 { margin:0 0 12px; color:var(--red); font-size:21px; font-weight:400; }
+.tracker-list ul { margin:0; padding:0; list-style:none; }
+.tracker-list li { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid rgba(182,191,193,.18); }
+.tracker-list li label { flex:1; overflow-wrap:anywhere; }
+.tracker-list li.is-done label { color:var(--muted); text-decoration:line-through; }
+.tracker-remove { padding:2px 7px; border:0; background:transparent; color:var(--muted); font:inherit; cursor:pointer; }
+.tracker-remove:hover { color:var(--red-hover); }
+.tracker-empty { color:var(--muted); font-size:14px; }
+.tracker-lock-button { margin-top:15px; background:transparent; color:var(--text); }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(max-width:480px) { .tracker-add-form { flex-wrap:wrap; } .tracker-add-form input { flex-basis:100%; } .tracker-add-form select { flex:1; } }

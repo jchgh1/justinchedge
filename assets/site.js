@@ -141,4 +141,150 @@ document.addEventListener("DOMContentLoaded", () => {
   estimateReadingTime();
   setupWritingToggle();
   searchArticles();
+  setupTripleClickSecretLink();
+  setupPrivateTracker();
 });
+
+function setupTripleClickSecretLink() {
+  const nameLink = document.querySelector(".corner-name");
+  if (!nameLink) return;
+  let clicks = 0;
+  let clickTimer;
+  nameLink.addEventListener("click", event => {
+    event.preventDefault();
+    clicks += 1;
+    if (clicks >= 3) {
+      window.clearTimeout(clickTimer);
+      window.location.href = "/private-tracker/";
+      return;
+    }
+    window.clearTimeout(clickTimer);
+    clickTimer = window.setTimeout(() => {
+      clicks = 0;
+      window.location.href = nameLink.href;
+    }, 650);
+  });
+}
+
+const trackerCategories = [["read", "Read"], ["listen", "Listen"], ["watch", "Watch"], ["misc", "Misc"], ["todo", "To-do"]];
+let trackerItems = [];
+let trackerKey = null;
+let trackerSalt = null;
+const trackerStorageKey = "justin-hedge-private-tracker-v1";
+const trackerPassword = "jazz";
+
+function trackerToBase64(bytes) {
+  let binary = "";
+  bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+  return btoa(binary);
+}
+
+function trackerFromBase64(value) {
+  return Uint8Array.from(atob(value), char => char.charCodeAt(0));
+}
+
+async function deriveTrackerKey(password, salt) {
+  const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, material, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+
+async function saveTracker() {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, trackerKey, new TextEncoder().encode(JSON.stringify(trackerItems)));
+  localStorage.setItem(trackerStorageKey, JSON.stringify({ salt: trackerToBase64(trackerSalt), iv: trackerToBase64(iv), data: trackerToBase64(new Uint8Array(ciphertext)) }));
+}
+
+function renderTracker() {
+  const root = document.getElementById("tracker-lists");
+  if (!root) return;
+  root.replaceChildren();
+  trackerCategories.forEach(([category, label]) => {
+    const section = document.createElement("section");
+    section.className = "tracker-list";
+    const heading = document.createElement("h2");
+    heading.textContent = label;
+    section.appendChild(heading);
+    const items = trackerItems.filter(item => item.category === category);
+    if (!items.length) {
+      const empty = document.createElement("p");
+      empty.className = "tracker-empty";
+      empty.textContent = "Nothing here yet.";
+      section.appendChild(empty);
+    }
+    const list = document.createElement("ul");
+    items.forEach(item => {
+      const row = document.createElement("li");
+      row.classList.toggle("is-done", Boolean(item.done));
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = Boolean(item.done);
+      checkbox.setAttribute("aria-label", "Mark item done or not done");
+      checkbox.addEventListener("change", async () => { item.done = checkbox.checked; await saveTracker(); renderTracker(); });
+      const title = document.createElement("label");
+      title.textContent = item.title;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "tracker-remove";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", "Remove " + item.title);
+      remove.addEventListener("click", async () => { trackerItems = trackerItems.filter(candidate => candidate.id !== item.id); await saveTracker(); renderTracker(); });
+      row.append(checkbox, title, remove);
+      list.appendChild(row);
+    });
+    section.appendChild(list);
+    root.appendChild(section);
+  });
+}
+
+async function setupPrivateTracker() {
+  if (document.body.dataset.privateTracker !== "true") return;
+  const lock = document.getElementById("tracker-lock");
+  const content = document.getElementById("tracker-content");
+  const form = document.getElementById("tracker-password-form");
+  const passwordInput = document.getElementById("tracker-password");
+  const message = document.getElementById("tracker-message");
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(trackerStorageKey) || "null"); } catch { stored = null; }
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    message.textContent = "";
+    const password = passwordInput.value;
+    try {
+      if (!stored) {
+        if (password !== trackerPassword) { message.textContent = "That password did not unlock the tracker."; return; }
+        trackerSalt = crypto.getRandomValues(new Uint8Array(16));
+        trackerKey = await deriveTrackerKey(password, trackerSalt);
+        trackerItems = [];
+        await saveTracker();
+      } else {
+        trackerSalt = trackerFromBase64(stored.salt);
+        trackerKey = await deriveTrackerKey(password, trackerSalt);
+        const bytes = await crypto.subtle.decrypt({ name: "AES-GCM", iv: trackerFromBase64(stored.iv) }, trackerKey, trackerFromBase64(stored.data));
+        trackerItems = JSON.parse(new TextDecoder().decode(bytes));
+      }
+      lock.hidden = true;
+      content.hidden = false;
+      passwordInput.value = "";
+      renderTracker();
+    } catch {
+      trackerKey = null;
+      message.textContent = "That password did not unlock the tracker.";
+    }
+  });
+  document.getElementById("tracker-add-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const titleInput = document.getElementById("tracker-item");
+    trackerItems.push({ id: crypto.randomUUID(), title: titleInput.value.trim(), category: document.getElementById("tracker-category").value, done: false });
+    await saveTracker();
+    titleInput.value = "";
+    renderTracker();
+    titleInput.focus();
+  });
+  document.getElementById("tracker-lock-button").addEventListener("click", () => {
+    trackerItems = [];
+    trackerKey = null;
+    content.hidden = true;
+    lock.hidden = false;
+    passwordInput.focus();
+  });
+}

@@ -12,6 +12,10 @@ The site is built with Jekyll. A commit to the production branch on GitHub start
 
 You usually only need these files. Leave the HTML, CSS, JavaScript, and `_config.yml` alone unless you want to change how the site works or looks.
 
+## Private tracker
+
+Triple-click **Justin Hedge** in the top-left corner to open the private tracker. Enter the password `jazz`. The tracker stores its reading, listening, watching, miscellaneous, and to-do lists in that browser only, so they do not sync to other devices.
+
 ## Add an essay
 
 On your phone, open the repository on GitHub in a browser. Choose **Add file → Create new file** and enter a path like:
