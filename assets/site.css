@@ -68,8 +68,17 @@ p { margin: 0 0 18px; }
 .article-card-link { display: block; color: var(--text); text-decoration: none; line-height: 1.4; }
 #articles > .archive-entry { margin-bottom: 32px; }
 .pinned-reading .article-card-link, .article-title { font-size: 18px; }
-.pinned-reading .article-card-link { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.pinned-reading .article-date { flex: none; white-space: nowrap; }
+.pinned-reading .article-card-link { display: flex; align-items: baseline; gap: 12px; }
+.pinned-reading .article-date { flex: none; white-space: nowrap; text-align: left; }
+@supports (grid-template-columns: subgrid) {
+  .pinned-group:not([hidden]) { display: grid; grid-template-columns: minmax(0, max-content) max-content; column-gap: 12px; }
+  .pinned-group .feed-section-label { grid-column: 1 / -1; }
+  .pinned-reading:not([hidden]), .pinned-reading .article-card-link {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+}
 .pinned-reading .short-date { display: none; }
 .article-date { font-size: 13px; color: var(--muted); }
 #articles > .archive-entry .article-date, .book-entry time:not([hidden]) { display: block; margin-top: 3px; }
