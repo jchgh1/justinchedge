@@ -50,13 +50,42 @@ function setupWritingToggle() {
       button.setAttribute("aria-pressed", String(active));
     });
     searchArticles();
+    if (group.classList.contains("is-expanded")) fitOpenBar();
+  }
+  function fitOpenBar() {
+    const buttons = [...options.querySelectorAll("button")];
+    const border = parseFloat(getComputedStyle(group).borderLeftWidth) + parseFloat(getComputedStyle(group).borderRightWidth);
+    const probe = current.cloneNode(false);
+    probe.removeAttribute("id");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.position = "absolute";
+    probe.style.left = "-10000px";
+    probe.style.visibility = "hidden";
+    probe.style.width = "auto";
+    probe.style.flex = "0 0 auto";
+    group.appendChild(probe);
+    const maxCurrent = Math.max(...[current.textContent, ...buttons.map(button => button.textContent)].map(label => {
+      probe.textContent = label;
+      return probe.offsetWidth;
+    }));
+    probe.remove();
+    const optionWidth = buttons.reduce((total, button) => total + button.offsetWidth + parseFloat(getComputedStyle(button).marginLeft || "0"), 0);
+    const fullWidth = maxCurrent + optionWidth + border;
+    group.style.width = fullWidth + "px";
+    options.style.flexBasis = Math.max(0, fullWidth - current.offsetWidth - border) + "px";
   }
   function expand(value) {
     group.classList.toggle("is-expanded", value);
     current.setAttribute("aria-expanded", String(value));
     options.setAttribute("aria-hidden", String(!value));
     options.querySelectorAll("button").forEach(button => button.tabIndex = value && !button.hidden ? 0 : -1);
-    options.style.flexBasis = value ? options.scrollWidth + "px" : "0px";
+    if (value) {
+      fitOpenBar();
+    } else {
+      options.style.flexBasis = "0px";
+      const border = parseFloat(getComputedStyle(group).borderLeftWidth) + parseFloat(getComputedStyle(group).borderRightWidth);
+      group.style.width = current.offsetWidth ? current.offsetWidth + border + "px" : "";
+    }
   }
   function restartTimer() {
     window.clearTimeout(timer);
@@ -83,6 +112,7 @@ function setupWritingToggle() {
       current.focus();
     }
   });
+  window.addEventListener("resize", () => { if (group.classList.contains("is-expanded")) fitOpenBar(); });
   selectMode(0);
   expand(false);
 }
@@ -262,13 +292,42 @@ function setupTrackerTabs(content) {
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? -1 : (group.classList.contains("is-expanded") ? 0 : -1);
     });
+    if (group.classList.contains("is-expanded")) fitOpenBar();
+  }
+  function fitOpenBar() {
+    const buttons = [...options.querySelectorAll("button")];
+    const border = parseFloat(getComputedStyle(group).borderLeftWidth) + parseFloat(getComputedStyle(group).borderRightWidth);
+    const probe = current.cloneNode(false);
+    probe.removeAttribute("id");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.position = "absolute";
+    probe.style.left = "-10000px";
+    probe.style.visibility = "hidden";
+    probe.style.width = "auto";
+    probe.style.flex = "0 0 auto";
+    group.appendChild(probe);
+    const maxCurrent = Math.max(...[current.textContent, ...buttons.map(button => button.textContent)].map(label => {
+      probe.textContent = label;
+      return probe.offsetWidth;
+    }));
+    probe.remove();
+    const optionWidth = buttons.reduce((total, button) => total + button.offsetWidth + parseFloat(getComputedStyle(button).marginLeft || "0"), 0);
+    const fullWidth = maxCurrent + optionWidth + border;
+    group.style.width = fullWidth + "px";
+    options.style.flexBasis = Math.max(0, fullWidth - current.offsetWidth - border) + "px";
   }
   function expand(value) {
     group.classList.toggle("is-expanded", value);
     current.setAttribute("aria-expanded", String(value));
     options.setAttribute("aria-hidden", String(!value));
     options.querySelectorAll("button").forEach(button => button.tabIndex = value && !button.hidden ? 0 : -1);
-    options.style.flexBasis = value ? options.scrollWidth + "px" : "0px";
+    if (value) {
+      fitOpenBar();
+    } else {
+      options.style.flexBasis = "0px";
+      const border = parseFloat(getComputedStyle(group).borderLeftWidth) + parseFloat(getComputedStyle(group).borderRightWidth);
+      group.style.width = current.offsetWidth ? current.offsetWidth + border + "px" : "";
+    }
   }
   function restartTimer() {
     window.clearTimeout(timer);
@@ -294,6 +353,7 @@ function setupTrackerTabs(content) {
       current.focus();
     }
   });
+  window.addEventListener("resize", () => { if (group.classList.contains("is-expanded")) fitOpenBar(); });
   activate("read");
   expand(false);
 }

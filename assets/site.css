@@ -418,8 +418,8 @@ a:hover, a:focus-visible { color: var(--red-hover); }
   white-space:nowrap;
 }
 .expanding-filter-current{
-  width:148px;
-  flex:0 0 148px;
+  width:auto;
+  flex:0 0 auto;
   min-width:76px;
   border-right:1px solid rgba(182,191,193,.28)!important;
   background:rgba(152,70,83,.25);
@@ -466,7 +466,7 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 .tracker-tabs .expanding-filter-options button{border-right:1px solid rgba(182,191,193,.22)!important}
 .tracker-tabs .expanding-filter-options button:last-child{border-right:0!important}
 @media(max-width:480px){
-  .expanding-filter-current{width:108px;flex-basis:108px;min-width:108px;min-height:25px;padding:3px 5px;font-size:11px}
+  .expanding-filter-current{width:auto;flex-basis:auto;min-width:64px;min-height:25px;padding:3px 5px;font-size:11px}
   .expanding-filter-options button{min-height:25px;padding:3px;font-size:11px}
   .tracker-tabs .expanding-filter-current,.tracker-tabs .expanding-filter-options button{min-height:25px;padding:3px;font-size:11px}
 }
@@ -525,16 +525,23 @@ a:hover, a:focus-visible { color: var(--red-hover); }
 
 /* The collapsed filter is only its burgundy button. The neutral rail appears as it opens. */
 .expanding-filter { border:1px solid transparent!important; background:transparent!important; }
+.expanding-filter { flex-wrap:nowrap!important; transition:width .42s cubic-bezier(.2,.75,.25,1),border-color .2s ease,background-color .2s ease; }
 .expanding-filter.is-expanded { border-color:rgba(182,191,193,.35)!important; background:rgba(182,191,193,.055)!important; }
 .expanding-filter:not(.is-expanded) .expanding-filter-current {
   border:1px solid var(--red)!important;
   border-radius:7px!important;
-  background:var(--red)!important;
+  background:rgba(152,70,83,.45)!important;
 }
 .expanding-filter.is-expanded .expanding-filter-current {
   border:0!important;
   border-right:1px solid rgba(182,191,193,.35)!important;
   border-radius:6px 0 0 6px!important;
-  background:var(--red)!important;
+  background:rgba(152,70,83,.45)!important;
 }
 .expanding-filter-options button { background:transparent; }
+.tracker-tabs.expanding-filter { flex-wrap:nowrap!important; }
+.expanding-filter-current { width:auto; flex:0 0 auto; }
+@media(max-width:480px) {
+  .expanding-filter-current { width:auto; flex-basis:auto; min-width:64px; }
+}
+.tracker-password-form input { min-height:34px; padding:5px 10px; font-size:14px; line-height:1.3; }
