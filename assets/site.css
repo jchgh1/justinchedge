@@ -134,7 +134,11 @@ p { margin: 0 0 18px; }
 .quote-author-group {
   margin-bottom: 26px;
   padding-left: 14px;
-  border-left: 2px solid var(--blue);
+  border-left: 2px solid transparent;
+  transition: border-left-color .22s ease;
+}
+.quote-author-group:has(.quote-author-name[aria-expanded="true"]) {
+  border-left-color: var(--blue);
 }
 .quote-author-group blockquote { margin: 0; }
 .quote-author-group blockquote + blockquote { margin-top: 16px; }
@@ -186,5 +190,5 @@ button.quote-author-name:is(:hover, :focus-visible, :active) { color: var(--blue
   .expanding-filter-options button { padding-inline: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .expanding-filter-current, .expanding-filter-options { transition: none; }
+  .expanding-filter-current, .expanding-filter-options, .quote-author-group { transition: none; }
 }
