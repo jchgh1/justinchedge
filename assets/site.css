@@ -141,7 +141,18 @@ p { margin: 0 0 18px; }
   border-left-color: var(--blue);
 }
 .quote-author-group blockquote { margin: 0; }
-.quote-author-group blockquote + blockquote { margin-top: 16px; }
+.quote-author-group blockquote + blockquote, .quote-extras blockquote { margin-top: 16px; }
+.quote-extras {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows .22s ease, opacity .22s ease;
+}
+.quote-extras[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.quote-extras > div { min-height: 0; overflow: hidden; }
 .quote-author-name { display: block; text-align: left; }
 button.quote-author-name:is(:hover, :focus-visible, :active) { color: var(--blue); }
 .quote-author-group cite { display: block; font-size: 15px; }
@@ -190,5 +201,5 @@ button.quote-author-name:is(:hover, :focus-visible, :active) { color: var(--blue
   .expanding-filter-options button { padding-inline: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .expanding-filter-current, .expanding-filter-options, .quote-author-group { transition: none; }
+  .expanding-filter-current, .expanding-filter-options, .quote-author-group, .quote-extras { transition: none; }
 }

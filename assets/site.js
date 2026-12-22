@@ -434,22 +434,33 @@
       button.type = "button";
       button.className = author.className;
       button.textContent = author.textContent;
-      button.setAttribute("aria-controls", Array.from(extra, quote => quote.id).join(" "));
+      const panel = document.createElement("div");
+      panel.className = "quote-extras";
+      panel.id = group.id + "-extras";
+      const contents = document.createElement("div");
+      contents.append(...extra);
+      panel.append(contents);
+      button.setAttribute("aria-controls", panel.id);
+
       function setExpanded(open) {
-        extra.forEach(quote => { quote.hidden = !open; });
+        panel.toggleAttribute("inert", !open);
         button.setAttribute("aria-expanded", String(open));
       }
 
-      button.addEventListener("click", () => setExpanded(extra[0].hidden));
-      author.replaceWith(button);
+      button.addEventListener("click", () => setExpanded(panel.hasAttribute("inert")));
       setExpanded(false);
+      author.replaceWith(panel, button);
     }
 
-    function openLinkedQuote() {
+    async function openLinkedQuote() {
       const quote = document.getElementById(location.hash.slice(1));
-      if (!quote?.matches(".quote-author-group blockquote[hidden]")) return;
-      quote.parentElement.querySelector("button.quote-author-name").click();
-      quote.scrollIntoView({ block: "center" });
+      const panel = quote?.closest(".quote-extras[inert]");
+      if (!panel) return;
+      panel.nextElementSibling.click();
+      await Promise.allSettled(panel.getAnimations().map(animation => animation.finished));
+      if (!panel.hasAttribute("inert") && location.hash.slice(1) === quote.id) {
+        quote.scrollIntoView({ block: "center" });
+      }
     }
     openLinkedQuote();
     window.addEventListener("hashchange", openLinkedQuote);
