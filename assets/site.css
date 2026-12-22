@@ -33,7 +33,22 @@ p { margin: 0 0 18px; }
 .site-header a:is(:hover, :focus-visible) { color: var(--blue); text-decoration: underline; }
 .corner-name { white-space: nowrap; }
 .container { margin-block: 34px 100px; }
-.back-link { display: inline-block; margin-bottom: 22px; font-size: 14px; text-decoration: none; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.back-link::before, .back-link::after {
+  content: "";
+  width: 3px;
+  height: .92em;
+  border-block: 1px solid currentColor;
+}
+.back-link::before { border-left: 1px solid currentColor; }
+.back-link::after { border-right: 1px solid currentColor; }
 .page-title { margin-bottom: 24px; font-size: 24px; }
 .quotes-page .page-title, .reading-page .page-title { color: var(--burgundy); }
 
