@@ -424,21 +424,40 @@
     });
   }
 
-  function openQuote() {
-    const quote = document.getElementById(location.hash.slice(1));
-    const group = quote?.closest("details");
-    if (group) {
-      group.open = true;
+  function setupQuotes() {
+    for (const group of document.querySelectorAll(".quote-author-group")) {
+      const extra = group.querySelectorAll("blockquote + blockquote");
+      if (!extra.length) continue;
+
+      const author = group.querySelector(".quote-author-name");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = author.className;
+      button.textContent = author.textContent;
+      button.setAttribute("aria-controls", Array.from(extra, quote => quote.id).join(" "));
+      function setExpanded(open) {
+        extra.forEach(quote => { quote.hidden = !open; });
+        button.setAttribute("aria-expanded", String(open));
+      }
+
+      button.addEventListener("click", () => setExpanded(extra[0].hidden));
+      author.replaceWith(button);
+      setExpanded(false);
+    }
+
+    function openLinkedQuote() {
+      const quote = document.getElementById(location.hash.slice(1));
+      if (!quote?.matches(".quote-author-group blockquote[hidden]")) return;
+      quote.parentElement.querySelector("button.quote-author-name").click();
       quote.scrollIntoView({ block: "center" });
     }
+    openLinkedQuote();
+    window.addEventListener("hashchange", openLinkedQuote);
   }
 
   if (document.querySelector(".home-page")) setupHome();
   if (document.querySelector("#private-tracker")) setupTracker();
   if (document.querySelector(".reading-page")) setupBooks();
-  if (document.querySelector(".quotes-page")) {
-    openQuote();
-    window.addEventListener("hashchange", openQuote);
-  }
+  if (document.querySelector(".quotes-page")) setupQuotes();
   if (document.querySelector("#post-body")) setupPost();
 })();

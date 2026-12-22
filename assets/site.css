@@ -129,14 +129,17 @@ p { margin: 0 0 18px; }
 .book-entry { line-height: 1.45; margin-bottom: 14px; scroll-margin-top: 2em; }
 .book-author, .quote-author-name, summary, cite { color: var(--muted); }
 .book-author { font-size: 15px; text-decoration: none; }
-.book-author:hover, summary { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-.book-entry:target .book-title, .quote-author-group:target > blockquote, details blockquote:target { color: var(--link); }
-.quote-author-group { margin-bottom: 26px; }
+.book-author:hover, button.quote-author-name { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.book-entry:target .book-title, .quote-author-group:target > blockquote, .quote-author-group blockquote:target { color: var(--link); }
+.quote-author-group {
+  margin-bottom: 26px;
+  padding-left: 14px;
+  border-left: 2px solid var(--blue);
+}
 .quote-author-group blockquote { margin: 0; }
-.quote-author-group summary { display: block; width: fit-content; list-style: none; }
-.quote-author-group summary::-webkit-details-marker { display: none; }
-.quote-author-group summary:is(:hover, :focus-visible, :active), details[open] summary { color: var(--blue); }
-.quote-author-group details blockquote { margin-top: 16px; }
+.quote-author-group blockquote + blockquote { margin-top: 16px; }
+.quote-author-name { display: block; text-align: left; }
+button.quote-author-name:is(:hover, :focus-visible, :active) { color: var(--blue); }
 .quote-author-group cite { display: block; font-size: 15px; }
 
 /* Writing */
