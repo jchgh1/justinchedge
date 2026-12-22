@@ -55,8 +55,13 @@
       if (event.key === "Escape") expand(false);
       else resetTimer();
     });
-    select(choices.findIndex(choice => choice.dataset.choice === "all"));
+    const defaultIndex = choices.findIndex(choice => choice.dataset.choice === "all");
+    select(defaultIndex);
     bar.hidden = false;
+    return () => {
+      expand(false);
+      select(defaultIndex);
+    };
   }
 
   function setupTracker() {
@@ -92,7 +97,7 @@
     });
   }
 
-  function setupShortcut() {
+  function setupShortcut(resetHome) {
     const name = document.querySelector(".corner-name");
     let clicks = 0;
     let timer;
@@ -105,10 +110,8 @@
         location.assign(new URL("private-tracker/", name.href));
         return;
       }
-      timer = setTimeout(() => {
-        clicks = 0;
-        location.assign(name.href);
-      }, 650);
+      if (clicks === 1) resetHome();
+      timer = setTimeout(() => { clicks = 0; }, 650);
     });
   }
 
@@ -319,12 +322,18 @@
     input.addEventListener("keydown", event => {
       if (event.key === "Escape") suggestions.hidden = true;
     });
-    setupFilter(document.querySelector("[data-writing-filter]"), (key, label) => {
+    const resetFilter = setupFilter(document.querySelector("[data-writing-filter]"), (key, label) => {
       category = key;
       heading.textContent = key === "all" ? "All posts" : label;
       update();
     }, 1700);
-    setupShortcut();
+    setupShortcut(() => {
+      input.value = "";
+      archive.onSearch(parseQuery(""));
+      resetFilter();
+      if (location.search || location.hash) history.replaceState(null, "", location.pathname);
+      window.scrollTo(0, 0);
+    });
   }
 
   function setupBooks() {
@@ -358,6 +367,30 @@
       document.querySelector("#book-status").textContent = count + (count === 1 ? " book" : " books");
     }
 
+    // Author links can filter the books already on this page.
+    list.addEventListener("click", event => {
+      const link = event.target.closest("a.book-author");
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.href !== location.href) {
+        history.replaceState({ shelf, query: input.value, author }, "", location.href);
+        history.pushState(null, "", link.href);
+      }
+      author = link.dataset.author;
+      shelf = "all";
+      input.value = author;
+      update();
+      window.scrollTo(0, 0);
+    });
+
+    window.addEventListener("popstate", event => {
+      author = event.state?.author ?? new URLSearchParams(location.search).get("author");
+      shelf = event.state?.shelf || (author || location.hash ? "all" : "recommended");
+      input.value = event.state?.query ?? author ?? "";
+      update();
+    });
+
     function reorder() {
       const byDate = sort.value !== "title";
       const ordered = books.slice();
@@ -378,7 +411,7 @@
     }));
     sort.addEventListener("change", reorder);
     document.querySelector("#book-tools").hidden = false;
-    reorder();
+    if (sort.value !== "title") reorder();
     update();
   }
 

@@ -5,8 +5,8 @@ bio: >-
 # Add a list item for each homepage item you want to keep pinned.
 pinned_posts:
   - title: Reading recommendations
-    url: /reading.html
+    url: /reading
     date: "2026-12-09"
   - title: Quotes I Like
-    url: /quotes.html
+    url: /quotes
     date: "2026-12-21"

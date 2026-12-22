@@ -2,10 +2,18 @@
 <html lang="en">
   <head>
     {% include head.html %}
+    <script defer src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script type="speculationrules">
+      {
+        "prefetch": [{
+          "where": {"selector_matches": "a.article-card-link, a.back-link, .post-nav a"},
+          "eagerness": "moderate"
+        }]
+      }
+    </script>
   </head>
   <body>
     {% include header.html %}
     <div class="container">{{ content }}</div>
-    <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   </body>
 </html>
