@@ -1,7 +1,7 @@
 ---
 layout: post
-title: '"{{title}}"'
-date:
+title: "{{title}}"
+date: 2026-12-09
 type: essay
 ---
 
