@@ -1,0 +1,13 @@
+# Both file URLs carry a new version on each build.
+/assets/site.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/site.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep frequent return visits local for one minute.
+/
+  Cache-Control: private, max-age=60
+/reading
+  Cache-Control: private, max-age=60
+/quotes
+  Cache-Control: private, max-age=60

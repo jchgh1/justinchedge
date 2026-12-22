@@ -2,6 +2,8 @@ title: Justin Hedge
 description: Notes and writing by Justin Hedge.
 url: https://justinchedge.com
 baseurl: ""
+include:
+  - _headers
 markdown: kramdown
 permalink: /:categories/:title/
 plugins:
