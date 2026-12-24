@@ -84,14 +84,38 @@ p { margin: 0 0 18px; }
   min-height: var(--search-height);
   gap: var(--filter-gap);
 }
-.writing-tools { display: flex; flex: 1; min-width: 0; align-items: center; gap: 10px; }
-#search-input { margin-inline-start: 6px; }
-#search-status:empty, .is-expanded + .writing-tools { display: none; }
-#open-search {
-  flex: 0 0 var(--search-button);
-  height: var(--search-height);
-  color: var(--muted);
+.writing-tools {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  transition: opacity .16s ease .17s;
 }
+.writing-tools:focus-within { transition-delay: 0s; }
+.writing-search { position: relative; flex: 1; min-width: 0; margin-inline-start: 6px; }
+#search-input { display: block; width: 100%; margin-inline-start: 0; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  #search-input:focus { outline: none; }
+  .writing-search::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    pointer-events: none;
+    border: 1px solid var(--blue);
+    border-radius: 6px;
+    opacity: 0;
+    clip-path: inset(0 50%);
+    transition: clip-path .18s ease-in, opacity .16s ease;
+  }
+  .writing-search:focus-within::after {
+    opacity: 1;
+    clip-path: inset(0);
+    transition: clip-path .28s cubic-bezier(.22, .72, .16, 1), opacity .12s ease;
+  }
+}
+#search-status:empty { display: none; }
+.is-expanded + .writing-tools { opacity: 0; pointer-events: none; transition: opacity .09s ease; }
 #open-search svg { display: block; margin: auto; }
 #open-search:is(:focus-visible, :active) { color: var(--blue); }
 #archive-dates button:is(:focus-visible, :active) { color: var(--blue); }
@@ -116,54 +140,92 @@ p { margin: 0 0 18px; }
 .book-entry time:not([hidden]) { display: block; margin-top: 3px; }
 #search-empty, #books-empty { color: var(--muted); }
 
-/* Keep the selected button fixed as the options expand into the search space. */
+/* One fixed cell anchors the filter. Options overlay the search area. */
 .expanding-filter {
   --cell: min(76px, (100% - var(--search-button) - var(--filter-gap)) / 5);
+  --flow: cubic-bezier(.32, 0, .12, 1);
+  --return-time: .3s;
+  --fill: rgb(152 70 83 / 45%);
+  --offset: 0%;
+  position: relative;
+  isolation: isolate;
   flex: 0 0 var(--cell);
   min-width: 0;
   font-size: 14px;
   white-space: nowrap;
   line-height: 1.2;
+  user-select: none;
+  -webkit-user-select: none;
 }
-
-.expanding-filter:not([hidden]) {
-  display: grid;
-  grid-template-columns: 1fr 0;
-}
-.writing-filter.is-expanded {
-  flex-basis: calc(5 * var(--cell));
-  grid-template-columns: 1fr 4fr;
-}
-.expanding-filter button { min-width: 0; min-height: var(--filter-height); }
+.expanding-filter button { min-width: 0; min-height: var(--filter-height); touch-action: pan-y pinch-zoom; }
 .expanding-filter button:focus-visible { outline-offset: -2px; }
-.expanding-filter-current {
-  background: rgb(152 70 83 / 45%);
-  color: var(--text);
-  border-radius: 7px;
-  transition: border-radius .18s;
-}
-.expanding-filter-current:is(:focus-visible, :active) { color: var(--text); background: rgb(152 70 83 / 58%); }
-.expanding-filter-options {
+.expanding-filter-current { display: block; width: 100%; color: var(--text); border-radius: 7px; }
+.expanding-filter .expanding-filter-current:is(:focus-visible, :active) { color: var(--text); }
+.expanding-filter:has(.expanding-filter-current:is(:focus-visible, :active)) { --fill: rgb(152 70 83 / 58%); }
+
+/* Shrink the inset fill to its perimeter, then move that same shape. */
+.filter-indicator {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-radius: 0 7px 7px 0;
-  background: rgb(182 191 193 / 6%);
-  overflow: hidden;
-  visibility: hidden;
-  /* A mask reveals the bar without clipping the buttons' hit areas. */
-  mask: linear-gradient(black, black) left / 0% 100% no-repeat;
-  transition: mask-size .22s ease;
+  place-items: center;
+  color: var(--text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 14px var(--fill);
+  transform: translateX(0);
+  transition: transform var(--return-time) var(--flow), box-shadow .32s var(--flow);
 }
-.is-expanded .expanding-filter-current { border-radius: 7px 0 0 7px; }
-.is-expanded .expanding-filter-options {
+.is-expanded .filter-indicator {
+  box-shadow: inset 0 0 0 1.5px var(--burgundy);
+  transform: translateX(var(--offset));
+  transition-duration: .22s, .3s;
+}
+.is-dragging .filter-indicator { transition-duration: 0s, .15s; }
+.expanding-filter.is-dragging button { cursor: grabbing; }
+.expanding-filter-options, #open-search {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-12px);
+  transition: opacity .13s ease, transform .22s var(--flow), visibility 0s .22s;
+}
+.expanding-filter-options {
+  inset: 0 auto 0 100%;
+  width: 300%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#open-search {
+  left: calc(400% + var(--filter-gap));
+  top: calc((100% - var(--search-height)) / 2);
+  width: var(--search-button);
+  height: var(--search-height);
+  color: var(--muted);
+}
+.is-expanded .expanding-filter-options, .is-expanded #open-search {
   visibility: visible;
-  mask-size: 100% 100%;
-  transition-delay: 0s;
+  opacity: 1;
+  transform: none;
+  transition: opacity .2s ease .06s, transform .32s var(--flow), visibility 0s;
+}
+.is-dragging .expanding-filter-options, .is-dragging #open-search {
+  transition: opacity .08s ease;
 }
 .expanding-filter-options button { color: var(--muted); }
-.expanding-filter-options button[aria-pressed=true] { background: rgb(152 70 83 / 22%); color: var(--text); }
-.expanding-filter-options button:last-child { border-radius: 0 7px 7px 0; }
 .expanding-filter-options button:is(:focus-visible, :active) { color: var(--blue); }
+.is-expanded:has([data-landing]) .expanding-filter-current,
+.expanding-filter-options:has([data-landing]) button:not([data-landing]) {
+  opacity: 0;
+  transition: opacity .16s ease .04s;
+}
+.expanding-filter-options button[data-landing] {
+  color: var(--text);
+  transition: color .16s ease;
+}
+.is-returning .expanding-filter-options { visibility: hidden; transition: none; }
+.expanding-filter.is-returning button.expanding-filter-current { color: transparent; }
 
 /* Travel log */
 .travel-log { margin: 0; padding-left: 12px; list-style: none; border-left: 2px solid var(--burgundy); }
@@ -305,7 +367,8 @@ button.quote-author-name:is(:focus-visible, :active, [aria-expanded=true]) { col
   #reading-articles a:hover { color: var(--blue); }
   .site-header a:hover { color: var(--blue); text-decoration: underline; }
   a.book-author:hover { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-  .expanding-filter-current:hover { color: var(--text); background: rgb(152 70 83 / 58%); }
+  .expanding-filter-current:hover { color: var(--text); }
+  .expanding-filter:has(.expanding-filter-current:hover) { --fill: rgb(152 70 83 / 58%); }
 }
 
 @media (max-width: 560px) {
@@ -329,5 +392,9 @@ button.quote-author-name:is(:focus-visible, :active, [aria-expanded=true]) { col
 }
 @media (prefers-reduced-motion: reduce) {
   .visit-cities::details-content, .visit-cities summary > :first-child { transition: none; }
-  .expanding-filter-current, .expanding-filter-options, .quote-author-group, .quote-extras { transition: none; }
+  .quote-author-group, .quote-extras { transition: none; }
+  .filter-indicator, .expanding-filter button, .expanding-filter-options, .writing-tools {
+    transition: none !important;
+    animation: none !important;
+  }
 }

@@ -1,83 +1,195 @@
 (() => {
   "use strict";
 
-  function setupFilter(bar, onChange, closeDelay = 2000) {
+  function setupFilter(bar, onChange) {
+    const indicator = bar.querySelector(".filter-indicator");
     const current = bar.querySelector(".expanding-filter-current");
     const options = bar.querySelector(".expanding-filter-options");
     const choices = Array.from(options.querySelectorAll("[data-choice]"));
-    const row = bar.closest(".search-row");
-    const openSearch = row.querySelector("#open-search");
-    const input = row.querySelector("#search-input");
-    let selected = 0;
-    let timer;
+    const all = choices.find(choice => choice.dataset.choice === "all");
+    const search = bar.querySelector("#open-search");
+    const tools = bar.nextElementSibling;
+    const input = tools.querySelector("#search-input");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let selected = all;
+    let slots;
+    let expanded = false;
     let hovered = false;
+    let gesture = null;
+    let dragged = false;
+    let idleTimer, glideTimer;
+
+    function moveTo(slot) {
+      bar.style.setProperty("--offset", slot * 100 + "%");
+    }
 
     function resetTimer() {
-      clearTimeout(timer);
-      if (!hovered && bar.classList.contains("is-expanded") && !row.querySelector(":focus-visible")) {
-        timer = setTimeout(() => expand(false), closeDelay);
+      clearTimeout(idleTimer);
+      if (expanded && !hovered && !gesture && !glideTimer) {
+        idleTimer = setTimeout(close, 2000);
       }
     }
 
-    function expand(open) {
-      if (!open && (options.contains(document.activeElement) || document.activeElement === openSearch)) {
-        current.focus({ preventScroll: true });
+    function restoreLabel() {
+      bar.classList.remove("is-returning");
+      indicator.textContent = "";
+    }
+    indicator.addEventListener("transitionend", event => {
+      if (event.propertyName === "transform" && !expanded) restoreLabel();
+    });
+
+    function expand() {
+      // Keep the selected label at the origin and show each other category once.
+      slots = [selected, ...choices.filter(choice => choice !== selected)];
+      for (const choice of choices) {
+        choice.hidden = choice === selected;
+        choice.removeAttribute("data-landing");
       }
-      openSearch.hidden = !open;
-      bar.classList.toggle("is-expanded", open);
-      current.setAttribute("aria-expanded", String(open));
-      options.setAttribute("aria-hidden", String(!open));
-      options.toggleAttribute("inert", !open);
+      moveTo(0);
+      expanded = true;
+      restoreLabel();
+      bar.classList.add("is-expanded");
+      current.setAttribute("aria-expanded", "true");
+      options.setAttribute("aria-hidden", "false");
+      options.inert = search.inert = false;
+      tools.inert = true;
       resetTimer();
     }
 
-    function select(index) {
-      selected = index;
-      current.textContent = choices[index].textContent;
-      choices.forEach((choice, i) => choice.setAttribute("aria-pressed", String(i === index)));
-      onChange(choices[index].dataset.choice);
+    function close() {
+      clearTimeout(idleTimer);
+      clearTimeout(glideTimer);
+      glideTimer = null;
+      gesture = null;
+      bar.classList.remove("is-dragging");
+      if (!expanded) return;
+      expanded = false;
+      if (options.contains(document.activeElement) || document.activeElement === search) {
+        current.focus({ preventScroll: true });
+      }
+      if (selected !== slots[0]) {
+        // Carry the label inside the indicator until it reaches the first cell.
+        indicator.textContent = current.textContent = selected.textContent;
+        bar.classList.add("is-returning");
+      }
+      bar.classList.remove("is-expanded");
+      current.setAttribute("aria-expanded", "false");
+      options.setAttribute("aria-hidden", "true");
+      options.inert = search.inert = true;
+      tools.inert = false;
+      if (reducedMotion.matches) restoreLabel();
     }
 
-    // Keep the filter open while moving between the categories and search icon.
+    function confirm(slot) {
+      if (!expanded || glideTimer) return;
+      if (slot === 0) return close();
+      selected = slots[slot];
+      clearTimeout(idleTimer);
+      selected.setAttribute("data-landing", "");
+      moveTo(slot);
+      onChange(selected.dataset.choice);
+      if (reducedMotion.matches) close();
+      else glideTimer = setTimeout(close, 220);
+    }
+
+    current.addEventListener("click", event => {
+      if (event.detail && dragged) return;
+      if (expanded) close();
+      else expand();
+    });
+    choices.forEach(choice => choice.addEventListener("click", event => {
+      if (expanded && !(event.detail && dragged)) confirm(slots.indexOf(choice));
+    }));
+    search.addEventListener("click", () => {
+      close();
+      input.focus({ preventScroll: true });
+    });
+
+    // Capture from the original press, so a swipe can start on the closed button.
+    bar.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0 || glideTimer) return;
+      dragged = false;
+      const button = event.target.closest("button");
+      if (!button || button === search) return;
+      const { left, width } = bar.getBoundingClientRect();
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, left, width };
+      button.setPointerCapture(event.pointerId);
+      resetTimer();
+    });
+
+    function drag(event) {
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const dx = event.clientX - gesture.x;
+      if (!dragged) {
+        if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(event.clientY - gesture.y)) return;
+        if (!expanded && dx < 0) return;
+        dragged = true;
+        if (!expanded) expand();
+        bar.classList.add("is-dragging");
+      }
+      const position = (event.clientX - gesture.left) / gesture.width - .5;
+      const slot = Math.max(0, Math.min(slots.length - 1, position));
+      moveTo(slot);
+      return Math.round(slot);
+    }
+
+    bar.addEventListener("pointermove", drag);
+    bar.addEventListener("pointerup", event => {
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const slot = drag(event);
+      gesture = null;
+      bar.classList.remove("is-dragging");
+      if (dragged) confirm(slot);
+      else resetTimer();
+    });
+    function cancelDrag(event) {
+      if (!gesture || event.pointerId !== gesture.id) return;
+      gesture = null;
+      bar.classList.remove("is-dragging");
+      moveTo(0);
+      resetTimer();
+    }
+    bar.addEventListener("pointercancel", cancelDrag);
+    bar.addEventListener("lostpointercapture", cancelDrag);
     function trackHover(event) {
       if (event.pointerType === "touch") return;
       hovered = event.type === "pointerenter";
       resetTimer();
     }
-    row.addEventListener("pointerenter", trackHover);
-    row.addEventListener("pointerleave", trackHover);
-    row.addEventListener("pointercancel", trackHover);
-    current.addEventListener("click", () => {
-      select((selected + 1) % choices.length);
-      expand(true);
-    });
-    choices.forEach((choice, index) => choice.addEventListener("click", () => {
-      select(index);
-      expand(true);
-    }));
-    openSearch.addEventListener("click", () => {
-      expand(false);
-      input.focus({ preventScroll: true });
-    });
-    row.addEventListener("keydown", event => {
-      if (event.key === "Escape" && bar.classList.contains("is-expanded")) {
+    bar.addEventListener("pointerenter", trackHover);
+    bar.addEventListener("pointerleave", trackHover);
+    bar.addEventListener("focusin", resetTimer);
+    bar.addEventListener("keydown", event => {
+      if (!expanded || glideTimer) return;
+      resetTimer();
+      if (event.key === "Escape") {
         event.stopPropagation();
-        expand(false);
+        close();
+      } else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        const buttons = [current, ...slots.slice(1)];
+        const step = event.key === "ArrowRight" ? 1 : -1;
+        const slot = (buttons.indexOf(event.target) + step + buttons.length) % buttons.length;
+        buttons[slot].focus({ preventScroll: true });
+        moveTo(slot);
       }
     });
-    row.addEventListener("focusin", resetTimer);
     function dismiss(event) {
-      if (!row.contains(event.target) && bar.classList.contains("is-expanded")) expand(false);
+      if (expanded && !bar.contains(event.target)) close();
     }
     document.addEventListener("focusin", dismiss);
     document.addEventListener("click", dismiss);
-    const defaultIndex = choices.findIndex(choice => choice.dataset.choice === "all");
-    select(defaultIndex);
+
+    function reset() {
+      close();
+      restoreLabel();
+      selected = all;
+      current.textContent = all.textContent;
+      onChange(all.dataset.choice);
+    }
+    reset();
     bar.hidden = false;
-    return () => {
-      expand(false);
-      select(defaultIndex);
-    };
+    return reset;
   }
 
   function setupShortcut(resetHome) {
@@ -140,7 +252,7 @@
   }
 
   function bindSearch(input, update) {
-    const clear = input.parentElement.querySelector(".search-clear");
+    const clear = input.closest(".search-row").querySelector(".search-clear");
     input.addEventListener("input", update);
     clear.addEventListener("click", () => {
       input.value = "";
@@ -289,7 +401,7 @@
     const resetFilter = setupFilter(document.querySelector("[data-writing-filter]"), key => {
       category = key;
       update();
-    }, 1700);
+    });
     setupShortcut(() => {
       input.value = "";
       archive.onSearch(parseQuery(""));
