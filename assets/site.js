@@ -112,7 +112,7 @@
       const button = event.target.closest("button");
       if (!button || button === search) return;
       const { left, width } = bar.getBoundingClientRect();
-      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, left, width };
+      gesture = { id: event.pointerId, type: event.pointerType, x: event.clientX, y: event.clientY, left, width };
       button.setPointerCapture(event.pointerId);
       resetTimer();
     });
@@ -121,7 +121,10 @@
       if (!gesture || event.pointerId !== gesture.id) return;
       const dx = event.clientX - gesture.x;
       if (!dragged) {
-        if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(event.clientY - gesture.y)) return;
+        const dy = event.clientY - gesture.y;
+        if (gesture.type === "touch") {
+          if (Math.hypot(dx, dy) < 5) return;
+        } else if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(dy)) return;
         if (!expanded && dx < 0) return;
         dragged = true;
         if (!expanded) expand();
@@ -129,7 +132,7 @@
       }
       const position = (event.clientX - gesture.left) / gesture.width - .5;
       const slot = Math.max(0, Math.min(slots.length - 1, position));
-      moveTo(slot);
+      moveTo(gesture.type === "touch" ? Math.round(slot) : slot);
       return Math.round(slot);
     }
 

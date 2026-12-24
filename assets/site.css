@@ -159,7 +159,9 @@ p { margin: 0 0 18px; }
   user-select: none;
   -webkit-user-select: none;
 }
-.expanding-filter button { min-width: 0; min-height: var(--filter-height); touch-action: pan-y pinch-zoom; }
+/* Keep the pointer stream when a finger leaves the filter vertically. */
+.expanding-filter button { min-width: 0; min-height: var(--filter-height); touch-action: none; }
+.expanding-filter #open-search { touch-action: manipulation; }
 .expanding-filter button:focus-visible { outline-offset: -2px; }
 .expanding-filter-current { display: block; width: 100%; color: var(--text); border-radius: 7px; }
 .expanding-filter .expanding-filter-current:is(:focus-visible, :active) { color: var(--text); }
