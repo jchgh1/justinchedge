@@ -198,12 +198,12 @@ a.book-author:hover, button.quote-author-name { text-decoration: underline; text
 .book-entry:target .book-title, .quote-author-group:target > blockquote, .quote-author-group blockquote:target { color: var(--link); }
 .quote-author-group {
   margin-bottom: 26px;
-  padding-left: 14px;
-  border-left: 2px solid transparent;
-  transition: border-left-color .22s ease;
+  box-shadow: inset 2px 0 transparent;
+  transition: padding-left .22s ease, box-shadow .22s ease;
 }
 .quote-author-group:has(.quote-author-name[aria-expanded="true"]) {
-  border-left-color: var(--blue);
+  padding-left: 16px;
+  box-shadow: inset 2px 0 var(--blue);
 }
 .quote-author-group blockquote { margin: 0; }
 .quote-author-group blockquote + blockquote, .quote-extras blockquote { margin-top: 16px; }
