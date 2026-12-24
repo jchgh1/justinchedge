@@ -44,7 +44,9 @@ description: Books and articles I recommend and a record of the books I've read.
       {% for book in books %}
         <article class="book-entry" id="book-{{ forloop.index }}" data-recommend="{{ book.recommend }}" data-read="{{ book.date_read | escape }}">
           <span class="book-title">{{ book.title | escape }}</span> <a class="book-author" data-author="{{ book.author | escape }}" href="?author={{ book.author | url_encode | escape }}">by {{ book.author | escape }}</a>
-          {% if book.date_read %}<time class="article-date" datetime="{{ book.date_read | escape }}" hidden>{{ book.date_read | date: "%B %-d, %Y" }}</time>{% endif %}
+          {% if book.date_read %}
+            <time class="article-date" datetime="{{ book.date_read | escape }}" hidden>{% if book.date_read.size == 4 %}{{ book.date_read | escape }}{% else %}{{ book.date_read | date: "%B %-d, %Y" }}{% endif %}</time>
+          {% endif %}
         </article>
       {% endfor %}
     </div>

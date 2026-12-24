@@ -332,6 +332,23 @@
       return n + " " + noun + (n === 1 ? "" : "s");
     }
 
+    function updateYearHeadings() {
+      list.querySelectorAll(".book-year").forEach(heading => heading.remove());
+      if (shelf !== "all" || orders[order].direction === 0) return;
+
+      // Use the visible books in their current sort order so searches skip empty years.
+      let previousYear;
+      for (const book of list.querySelectorAll(".book-entry:not([hidden])")) {
+        const year = book.dataset.read.slice(0, 4) || "Undated";
+        if (year === previousYear) continue;
+        const heading = document.createElement("h2");
+        heading.className = "book-year feed-section-label";
+        heading.textContent = year;
+        book.before(heading);
+        previousYear = year;
+      }
+    }
+
     function update() {
       const terms = termsOf(input.value);
       const mixed = shelf === "recommended" && articles.length > 0;
@@ -353,8 +370,9 @@
       }
       if (articleSection) articleSection.hidden = !showArticles || !articleCount;
       bookSection.hidden = !showBooks || !count;
-      const heading = bookSection.querySelector("h2");
+      const heading = bookSection.querySelector(":scope > h2");
       if (heading) heading.hidden = !mixed;
+      updateYearHeadings();
       sort.hidden = !showBooks;
       clear.hidden = !input.value;
       if (filters) {
@@ -418,6 +436,10 @@
       if (byDate) ordered.sort((a, b) => {
         const left = a.dataset.read, right = b.dataset.read;
         if (!left || !right) return Number(!left) - Number(!right);
+        // Keep year-only entries after exact dates within their year in either direction.
+        if (left.slice(0, 4) === right.slice(0, 4) && left.length !== right.length) {
+          return right.length - left.length;
+        }
         return left.localeCompare(right) * direction;
       });
       for (const book of ordered) {
@@ -425,6 +447,7 @@
         if (time) time.hidden = !byDate;
         list.appendChild(book);
       }
+      updateYearHeadings();
     }
     document.querySelectorAll("[data-kind]").forEach(button => button.addEventListener("click", () => {
       kind = kind === button.dataset.kind ? "both" : button.dataset.kind;

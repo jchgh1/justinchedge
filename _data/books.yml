@@ -21,7 +21,7 @@
   date_read: "2026-12-13"
 - title: "Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel"
   author: "Rolf Potts"
-  recommend: true
+  recommend: false
   rating: null
   original_year: "2002"
   pages: 205
@@ -364,7 +364,7 @@
   date_read: "2026-05-27"
 - title: "The Dhammapada"
   author: "Anonymous"
-  recommend: true
+  recommend: false
   rating: 5.0
   original_year: "c. 400 BCE"
   pages: 114
@@ -501,14 +501,14 @@
   rating: null
   original_year: "1985"
   pages: 368
-  date_read: null
+  date_read: "2026"
 - title: "Confessions of a Mask"
   author: "Yukio Mishima"
   recommend: false
   rating: null
   original_year: "1949"
   pages: 224
-  date_read: null
+  date_read: "2025"
 - title: "Real Things Real People Are Really Doing"
   author: "Wayne Spear"
   recommend: false
@@ -606,10 +606,10 @@
   rating: null
   original_year: "1997"
   pages: 272
-  date_read: null
+  date_read: "2026"
 - title: "Steve Jobs"
   author: "Walter Isaacson"
-  recommend: true
+  recommend: false
   rating: null
   original_year: "2011"
   pages: 630
@@ -648,21 +648,21 @@
   rating: 4.0
   original_year: "2010"
   pages: 291
-  date_read: null
+  date_read: "2021"
 - title: "The Metamorphosis"
   author: "Franz Kafka"
   recommend: false
   rating: 2.0
   original_year: "1915"
   pages: 201
-  date_read: null
+  date_read: "2022"
 - title: "1984"
   author: "George Orwell"
   recommend: false
   rating: 2.0
   original_year: "1949"
   pages: 368
-  date_read: null
+  date_read: "2023"
 - title: "American Cartel: Inside the Battle to Bring Down the Opioid Industry"
   author: "Scott Higham"
   recommend: false
@@ -756,11 +756,11 @@
   date_read: "2024-07-15"
 - title: "Nothing to Envy: Ordinary Lives in North Korea"
   author: "Barbara Demick"
-  recommend: true
+  recommend: false
   rating: 4.0
   original_year: "2009"
   pages: 338
-  date_read: null
+  date_read: "2024"
 - title: "Killers of the Flower Moon: The Osage Murders and the Birth of the FBI"
   author: "David Grann"
   recommend: false
@@ -816,7 +816,7 @@
   rating: null
   original_year: "1997"
   pages: 285
-  date_read: null
+  date_read: "2021"
 - title: "Brave New World"
   author: "Aldous Huxley"
   recommend: false

@@ -238,6 +238,8 @@ p { margin: 0 0 18px; }
   #reading-filters:not([hidden]) { flex-basis: 100%; }
 }
 .book-entry { line-height: 1.45; margin-bottom: 14px; scroll-margin-top: 2em; }
+.book-year { font-size: 15px; }
+.book-year ~ .book-year { margin-top: 28px; }
 .book-author, .quote-author-name, summary, cite { color: var(--muted); }
 .book-author { font-size: 15px; text-decoration: none; }
 a.book-author:hover, button.quote-author-name { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }

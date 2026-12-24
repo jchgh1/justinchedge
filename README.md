@@ -90,7 +90,7 @@ Edit `_data/books.yml`. Each book is one small block. On your phone, use the bro
   date_read: "2026-12-11"
 ```
 
-Change `recommend` to `true` to show the book in the recommendations list. Use `date_read: null` if you do not know the date; otherwise use `YYYY-MM-DD`. When editing an existing book, change only the field you need.
+Change `recommend` to `true` to show the book in the recommendations list. Use a quoted date like `"2026-12-11"`, a quoted year like `"2026"`, or `null` if the year is unknown. When editing an existing book, change only the field you need.
 
 ## After you commit
 
