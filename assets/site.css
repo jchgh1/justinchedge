@@ -54,9 +54,9 @@ p { margin: 0 0 18px; }
 
 /* Search and writing */
 .home-page {
-  --spacing: 1.1;
-  --post-gap: 16.8px;
-  --club-gap: 18px;
+  --spacing: 1.331;
+  --post-gap: 20.35px;
+  --club-gap: 21.78px;
   --search-height: 37px;
   --filter-height: 26px;
 }
