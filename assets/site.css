@@ -23,14 +23,14 @@ button, input { background: none; border: 0; padding: 0; }
 button, select, summary { cursor: pointer; }
 a, button { touch-action: manipulation; }
 a { color: var(--link); text-underline-offset: 3px; }
-a:hover, a:active, a:focus-visible, button:hover, button:focus-visible { color: var(--blue); }
+:is(a, button):is(:active, :focus-visible) { color: var(--blue); }
 :focus-visible { outline: 1px solid var(--blue); outline-offset: 3px; }
 h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.4; }
 p { margin: 0 0 18px; }
 .site-header, .container { max-width: 663px; margin-inline: auto; padding-inline: 24px; }
 .site-header { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: 14px; }
 .site-header a { color: var(--muted); text-decoration: none; }
-.site-header a:is(:hover, :focus-visible) { color: var(--blue); text-decoration: underline; }
+.site-header a:is(:focus-visible, :active) { color: var(--blue); text-decoration: underline; }
 .corner-name { white-space: nowrap; }
 .container { margin-block: 34px 100px; }
 .back-link {
@@ -78,7 +78,6 @@ p { margin: 0 0 18px; }
 .search-row input::placeholder { color: var(--muted); opacity: .85; }
 .search-row input:focus { outline-offset: 2px; border-radius: 3px; }
 .search-row [role=status], .search-clear, .date-suggestions { font-size: 13px; color: var(--muted); }
-.search-clear:hover { color: var(--blue); }
 #search-box .search-row {
   --search-button: 38px;
   --filter-gap: 3px;
@@ -94,8 +93,8 @@ p { margin: 0 0 18px; }
   color: var(--muted);
 }
 #open-search svg { display: block; margin: auto; }
-#open-search:is(:hover, :focus-visible, :active) { color: var(--blue); }
-#archive-dates button:is(:hover, :focus-visible) { color: var(--blue); }
+#open-search:is(:focus-visible, :active) { color: var(--blue); }
+#archive-dates button:is(:focus-visible, :active) { color: var(--blue); }
 #archive-dates { margin: 6px 0 4px; font-size: 14px; color: var(--muted); }
 .archive-year:not([hidden]) { display: flex; align-items: baseline; gap: 16px; }
 .archive-months { display: flex; flex-wrap: wrap; gap: 0 16px; }
@@ -143,7 +142,7 @@ p { margin: 0 0 18px; }
   border-radius: 7px;
   transition: border-radius .18s;
 }
-.expanding-filter-current:is(:hover, :focus-visible) { color: var(--text); background: rgb(152 70 83 / 58%); }
+.expanding-filter-current:is(:focus-visible, :active) { color: var(--text); background: rgb(152 70 83 / 58%); }
 .expanding-filter-options {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -164,7 +163,7 @@ p { margin: 0 0 18px; }
 .expanding-filter-options button { color: var(--muted); }
 .expanding-filter-options button[aria-pressed=true] { background: rgb(152 70 83 / 22%); color: var(--text); }
 .expanding-filter-options button:last-child { border-radius: 0 7px 7px 0; }
-.expanding-filter-options button:is(:hover, :focus-visible, :active) { color: var(--blue); }
+.expanding-filter-options button:is(:focus-visible, :active) { color: var(--blue); }
 
 /* Travel log */
 .travel-log { margin: 0; padding-left: 12px; list-style: none; border-left: 2px solid var(--burgundy); }
@@ -176,7 +175,7 @@ p { margin: 0 0 18px; }
 .visit-current .visit-row { flex-wrap: wrap; gap: 4px 12px; }
 .visit-cities summary::-webkit-details-marker { display: none; }
 .visit-cities summary > :first-child { transition: color .2s ease; }
-.visit-cities summary:is(:hover, :focus-visible, :active) > :first-child,
+.visit-cities summary:is(:focus-visible, :active) > :first-child,
 .visit-cities[open] summary > :first-child { color: var(--blue); }
 .visit-cities p { margin: 0; min-height: 0; overflow: hidden; font-size: 15px; color: var(--muted); }
 .visit-cities::details-content {
@@ -192,11 +191,11 @@ p { margin: 0 0 18px; }
   opacity: 1;
 }
 .visit-post { display: block; width: fit-content; font-size: 15px; color: var(--muted); text-decoration-color: var(--line); }
-.visit-post:is(:hover, :focus-visible) { color: var(--blue); }
+.visit-post:is(:focus-visible, :active) { color: var(--blue); }
 
 /* Book club */
 .club-review { color: inherit; text-decoration-color: var(--blue); }
-.club-review:is(:hover, :focus-visible) { color: var(--blue); }
+.club-review:is(:focus-visible, :active) { color: var(--blue); }
 .club-current {
   display: grid;
   grid-template-columns: min(29%, 124px) minmax(0, 1fr);
@@ -232,14 +231,14 @@ p { margin: 0 0 18px; }
 #book-search, #book-sort { color: #fff; }
 #book-search::placeholder { color: #fff; opacity: 1; }
 #book-sort { flex: 0 0 5em; min-height: 36px; font-size: 14px; text-align: right; white-space: nowrap; }
-#book-sort:is(:hover, :focus-visible, :active) { color: var(--blue); }
+#book-sort:is(:focus-visible, :active) { color: var(--blue); }
 #book-status, #reading-filters { margin-left: auto; font-size: 13px; white-space: nowrap; }
 #reading-filters { gap: 10px; }
 #reading-filters button { min-height: 26px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-#reading-filters button:is(:hover, :focus-visible, :active) { color: var(--blue); }
+#reading-filters button:is(:focus-visible, :active) { color: var(--blue); }
 #reading-articles { margin-bottom: 26px; }
 #reading-articles a { color: var(--text); text-decoration-color: var(--line); }
-#reading-articles a:is(:hover, :focus-visible, :active) { color: var(--blue); }
+#reading-articles a:is(:focus-visible, :active) { color: var(--blue); }
 @media (max-width: 370px) {
   .book-controls:has(#reading-filters:not([hidden])) { gap: 4px; }
   #reading-filters:not([hidden]) { flex-basis: 100%; }
@@ -249,7 +248,7 @@ p { margin: 0 0 18px; }
 .book-year ~ .book-year { margin-top: 28px; }
 .book-author, .quote-author-name, summary, cite { color: var(--muted); }
 .book-author { font-size: 15px; text-decoration: none; }
-a.book-author:hover, button.quote-author-name { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+button.quote-author-name { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .book-entry:target .book-title, .quote-author-group:target > blockquote, .quote-author-group blockquote:target { color: var(--link); }
 .quote-author-group {
   margin-bottom: 26px;
@@ -274,7 +273,7 @@ a.book-author:hover, button.quote-author-name { text-decoration: underline; text
 }
 .quote-extras > div { min-height: 0; overflow: hidden; }
 .quote-author-name { display: block; text-align: left; }
-button.quote-author-name:is(:hover, :focus-visible, :active) { color: var(--blue); }
+button.quote-author-name:is(:focus-visible, :active, [aria-expanded=true]) { color: var(--blue); }
 .quote-author-group cite { display: block; font-size: 15px; }
 
 /* Writing */
@@ -295,6 +294,19 @@ button.quote-author-name:is(:hover, :focus-visible, :active) { color: var(--blue
 .note-preview { margin: 0 0 18px; padding-left: 14px; border-left: 2px solid var(--burgundy); }
 .footnote { text-decoration: none; }
 .footnote[aria-expanded=true] { color: var(--blue); }
+
+/* Touch browsers can keep :hover active after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  a:hover, button:hover,
+  #open-search:hover, #archive-dates button:hover,
+  .expanding-filter-options button:hover,
+  .visit-cities summary:hover > :first-child,
+  #book-sort:hover, #reading-filters button:hover,
+  #reading-articles a:hover { color: var(--blue); }
+  .site-header a:hover { color: var(--blue); text-decoration: underline; }
+  a.book-author:hover { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .expanding-filter-current:hover { color: var(--text); background: rgb(152 70 83 / 58%); }
+}
 
 @media (max-width: 560px) {
   .collections { gap: 5px; font-size: 15px; }

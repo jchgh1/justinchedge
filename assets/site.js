@@ -498,6 +498,13 @@
   }
 
   function setupQuotes() {
+    let expandedPanel = null;
+
+    function setExpanded(panel, open) {
+      panel.toggleAttribute("inert", !open);
+      panel.nextElementSibling.setAttribute("aria-expanded", String(open));
+    }
+
     for (const group of document.querySelectorAll(".quote-author-group")) {
       const extra = group.querySelectorAll("blockquote + blockquote");
       if (!extra.length) continue;
@@ -515,14 +522,13 @@
       panel.append(contents);
       button.setAttribute("aria-controls", panel.id);
 
-      function setExpanded(open) {
-        panel.toggleAttribute("inert", !open);
-        button.setAttribute("aria-expanded", String(open));
-      }
-
-      button.addEventListener("click", () => setExpanded(panel.hasAttribute("inert")));
-      setExpanded(false);
       author.replaceWith(panel, button);
+      setExpanded(panel, false);
+      button.addEventListener("click", () => {
+        if (expandedPanel) setExpanded(expandedPanel, false);
+        expandedPanel = expandedPanel === panel ? null : panel;
+        if (expandedPanel) setExpanded(expandedPanel, true);
+      });
     }
 
     async function openLinkedQuote() {
