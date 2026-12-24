@@ -7,33 +7,48 @@ description: Current and past Jazz Club Book Club selections.
 <main class="book-club-page">
   <a class="back-link" href="{{ '/' | relative_url }}">Home</a>
   <h1 class="page-title">{{ page.title | escape }}</h1>
-  {% assign current = site.data.bookclub.current %}
-  {% if current.title and current.title != empty %}
-    <section class="club-current">
-      <h2 class="feed-section-label">Current Selection <span>{{ current.start | date: "%B %Y" }}</span></h2>
-      {% if current.cover and current.cover != empty %}
-        <img src="{{ current.cover | relative_url | escape }}" alt="">
-      {% endif %}
-      <div>
-        <h3>{{ current.title | escape }} <span class="book-author">by {{ current.author | escape }}</span></h3>
-        <p>{{ current.description | escape }}</p>
-        {% assign start = current.start | append: 'T00:00:00Z' | date: '%s' %}
-        {% assign finish = current.end | append: 'T00:00:00Z' | date: '%s' %}
-        {% assign days = finish | minus: start | divided_by: 86400 | plus: 1 %}
-        {% if days > 0 and current.pages > 0 %}
-          {% assign pace = current.pages | times: 1.0 | divided_by: days | ceil %}
-          <p class="club-meta">{{ current.pages }} pages <span class="club-pace">{{ pace }} {% if pace == 1 %}page{% else %}pages{% endif %} per day</span></p>
+  {% assign club = site.data.bookclub %}
+  {% assign slots = "current,long_read" | split: "," %}
+  {% for slot in slots %}
+    {% assign current = club[slot] %}
+    {% if current.title and current.title != empty %}
+      <section class="club-current">
+        <h2 class="feed-section-label">
+          {% if slot == "long_read" %}
+            Long Read <span>{{ current.start | date: "%b" }}–{{ current.end | date: "%b %Y" }}</span>
+          {% else %}
+            {% if club.long_read.title and club.long_read.title != empty %}Monthly Selection{% else %}Current Selection{% endif %}
+            <span>{{ current.start | date: "%B %Y" }}</span>
+          {% endif %}
+        </h2>
+        {% if current.cover and current.cover != empty %}
+          <img src="{{ current.cover | relative_url | escape }}" alt="">
         {% endif %}
-      </div>
-    </section>
-  {% endif %}
+        <div>
+          <h3>{{ current.title | escape }} <span class="book-author">by {{ current.author | escape }}</span></h3>
+          <p>{{ current.description | escape }}</p>
+          {% assign start = current.start | append: 'T00:00:00Z' | date: '%s' %}
+          {% assign finish = current.end | append: 'T00:00:00Z' | date: '%s' %}
+          {% assign days = finish | minus: start | divided_by: 86400 | plus: 1 %}
+          {% if days > 0 and current.pages > 0 %}
+            {% assign pace = current.pages | times: 1.0 | divided_by: days | ceil %}
+            <p class="club-meta">{{ current.pages }} pages <span class="club-pace">{{ pace }} {% if pace == 1 %}page{% else %}pages{% endif %} per day</span></p>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+  {% endfor %}
   <section>
     <ul class="club-past" aria-label="Past selections">
-      {% assign past = site.data.bookclub.past | sort: 'month' | reverse %}
+      {% assign past = club.past | sort: 'month' | reverse %}
       {% for book in past %}
         <li>
-          <span><span class="book-title">{{ book.title | escape }}</span> <span class="book-author">by {{ book.author | escape }}</span></span>
-          <time class="article-date" datetime="{{ book.month }}">{{ book.month | append: '-01' | date: "%B %Y" }}</time>
+          <span><span class="book-title">{{ book.title | escape }}</span> <span class="book-author">by {{ book.author | escape }}{% if book.from %} <em class="long-read-mark">– Long Read</em>{% endif %}</span></span>
+          {% if book.from %}
+            <span class="article-date"><time datetime="{{ book.from }}">{{ book.from | append: '-01' | date: "%b" }}</time>–<time datetime="{{ book.month }}">{{ book.month | append: '-01' | date: "%b %Y" }}</time></span>
+          {% else %}
+            <time class="article-date" datetime="{{ book.month }}">{{ book.month | append: '-01' | date: "%B %Y" }}</time>
+          {% endif %}
         </li>
       {% endfor %}
     </ul>

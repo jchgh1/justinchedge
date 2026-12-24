@@ -11,6 +11,22 @@ current:
   start: "2026-12-01"
   end: "2026-12-31"
 
+# Use Jan 1–Jun 30 or Jul 1–Dec 31. Set long_read to null to hide it.
+long_read:
+  title: The Histories
+  author: Herodotus
+  edition: The Landmark Herodotus
+  cover: "https://images.penguinrandomhouse.com/cover/9781400031146"
+  description: >-
+    Why did the Greeks and Persians go to war? Herodotus follows that question
+    from the court of a wealthy Lydian king to the banks of the Nile, stopping
+    along the way to weigh the stories people tell him.
+  pages: 1024
+  start: "2027-01-01"
+  end: "2027-06-30"
+
+# File each book under its finishing month. For a Long Read, also add
+# from: "2026-01" with month: "2026-06", or from: "2026-07" with month: "2026-12".
 past:
   - month: "2026-07"
     title: Fathers and Sons

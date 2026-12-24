@@ -4,13 +4,7 @@ layout: default
 <main class="home-page">
   <section class="about-section">
     <p class="about-copy">{{ site.data.site.bio | escape }}</p>
-    {% assign selection = site.data.bookclub.current.title %}
-    <a class="club-link" href="{{ '/book-club/' | relative_url }}">
-      <span>Jazz Club Book Club</span>
-      {% if selection and selection != empty %}
-        <i>{{ selection | escape }}</i>
-      {% endif %}
-    </a>
+    <a class="club-link" href="{{ '/book-club/' | relative_url }}">Jazz Club Book Club</a>
   </section>
   <section class="archive-feed" aria-label="Writing">
     <div id="search-box" class="search-box">

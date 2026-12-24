@@ -64,27 +64,12 @@ p { margin: 0 0 18px; }
 .about-section { margin-bottom: calc(var(--club-gap) - (var(--search-height) - var(--filter-height)) / 2); }
 .about-copy { margin-bottom: var(--club-gap); }
 .club-link {
-  display: flex;
-  align-items: baseline;
+  display: block;
   width: fit-content;
   max-width: 100%;
   font-size: 16px;
   text-decoration: none;
 }
-.club-link span { flex: none; }
-.club-link i { position: relative; padding-left: 19px; color: var(--muted); }
-.club-link i::before {
-  content: "";
-  position: absolute;
-  left: 8px;
-  top: .825em;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.club-link:is(:hover, :focus-visible, :active) i { color: inherit; }
 .search-box { margin-bottom: calc(14px * var(--spacing)); }
 .search-row { display: flex; align-items: center; gap: 10px; }
 .search-row input { flex: 1; width: 0; min-width: 0; padding: 5px 9px; margin-inline-start: -9px; font-size: 16px; }
@@ -216,7 +201,8 @@ p { margin: 0 0 18px; }
 .club-past { list-style: none; padding: 0 0 0 12px; border-left: 2px solid var(--burgundy); margin: 0; }
 .club-past li { display: flex; align-items: baseline; gap: 12px; line-height: 1.45; }
 .club-past li + li { margin-top: 9px; }
-.club-past time { margin-left: auto; white-space: nowrap; }
+.long-read-mark { color: var(--blue); font-size: 14px; font-style: italic; white-space: nowrap; }
+.club-past .article-date { margin-left: auto; white-space: nowrap; }
 
 /* Books and quotes */
 .book-controls, .book-controls > div:not([hidden]) { display: flex; align-items: center; gap: 15px; }
