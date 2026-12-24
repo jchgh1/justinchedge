@@ -313,6 +313,12 @@
     const input = document.querySelector("#book-search");
     const sort = document.querySelector("#book-sort");
     const buttons = document.querySelectorAll("[data-shelf]");
+    const bookSection = document.querySelector("#reading-books");
+    const articleSection = document.querySelector("#reading-articles");
+    const articles = Array.from(document.querySelectorAll("#reading-articles .book-entry"));
+    const filters = document.querySelector("#reading-filters");
+    const status = document.querySelector("#book-status");
+    let kind = "both";
     let author = new URLSearchParams(location.search).get("author");
     let shelf = author || location.hash ? "all" : "recommended";
     input.value = author || "";
@@ -322,8 +328,15 @@
       update();
     });
 
+    function countLabel(n, noun) {
+      return n + " " + noun + (n === 1 ? "" : "s");
+    }
+
     function update() {
       const terms = termsOf(input.value);
+      const mixed = shelf === "recommended" && articles.length > 0;
+      const showBooks = !mixed || kind !== "articles";
+      const showArticles = mixed && kind !== "books";
       let count = 0;
       buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.shelf === shelf)));
       for (const book of books) {
@@ -333,9 +346,34 @@
           (author ? writer !== author : !matches(normalize(title + " " + writer), terms));
         if (!book.hidden) count++;
       }
+      let articleCount = 0;
+      for (const article of articles) {
+        article.hidden = !matches(normalize(article.textContent), terms);
+        if (!article.hidden) articleCount++;
+      }
+      if (articleSection) articleSection.hidden = !showArticles || !articleCount;
+      bookSection.hidden = !showBooks || !count;
+      const heading = bookSection.querySelector("h2");
+      if (heading) heading.hidden = !mixed;
+      sort.hidden = !showBooks;
       clear.hidden = !input.value;
-      document.querySelector("#books-empty").hidden = count > 0;
-      document.querySelector("#book-status").textContent = count + (count === 1 ? " book" : " books");
+      if (filters) {
+        filters.hidden = !mixed;
+        for (const button of filters.querySelectorAll("[data-kind]")) {
+          const isArticle = button.dataset.kind === "articles";
+          const active = button.dataset.kind === kind;
+          const label = isArticle ? countLabel(articleCount, "article") : countLabel(count, "book");
+          button.textContent = label;
+          button.title = active ? "Show both" : "Show only " + button.dataset.kind;
+          button.setAttribute("aria-pressed", String(active));
+          button.setAttribute("aria-label", label + ". " + button.title);
+        }
+      }
+      status.textContent = countLabel(count, "book");
+      status.hidden = mixed;
+      const empty = document.querySelector("#books-empty");
+      empty.hidden = (showBooks && count > 0) || (showArticles && articleCount > 0);
+      empty.textContent = !showBooks ? "No matching articles." : !showArticles ? "No matching books." : "No matching recommendations.";
     }
 
     // Author links can filter the books already on this page.
@@ -345,7 +383,7 @@
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (link.href !== location.href) {
-        history.replaceState({ shelf, query: input.value, author }, "", location.href);
+        history.replaceState({ shelf, query: input.value, author, kind }, "", location.href);
         history.pushState(null, "", link.href);
       }
       author = link.dataset.author;
@@ -357,6 +395,7 @@
 
     window.addEventListener("popstate", event => {
       author = event.state?.author ?? new URLSearchParams(location.search).get("author");
+      kind = event.state?.kind || "both";
       shelf = event.state?.shelf || (author || location.hash ? "all" : "recommended");
       input.value = event.state?.query ?? author ?? "";
       update();
@@ -387,8 +426,13 @@
         list.appendChild(book);
       }
     }
+    document.querySelectorAll("[data-kind]").forEach(button => button.addEventListener("click", () => {
+      kind = kind === button.dataset.kind ? "both" : button.dataset.kind;
+      update();
+    }));
     buttons.forEach(button => button.addEventListener("click", () => {
       shelf = button.dataset.shelf;
+      kind = "both";
       update();
     }));
     sort.addEventListener("click", cycleSort);

@@ -219,14 +219,24 @@ p { margin: 0 0 18px; }
 .club-past time { margin-left: auto; white-space: nowrap; }
 
 /* Books and quotes */
-.book-controls, .book-controls > div { display: flex; align-items: center; gap: 15px; }
+.book-controls, .book-controls > div:not([hidden]) { display: flex; align-items: center; gap: 15px; }
 .book-controls { justify-content: space-between; margin: 14px 0 26px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
 .book-controls [aria-pressed=true] { color: var(--link); }
 #book-search, #book-sort { color: #fff; }
 #book-search::placeholder { color: #fff; opacity: 1; }
 #book-sort { flex: 0 0 5em; min-height: 36px; font-size: 14px; text-align: right; white-space: nowrap; }
 #book-sort:is(:hover, :focus-visible, :active) { color: var(--blue); }
-#book-status { margin-left: auto; font-size: 13px; white-space: nowrap; }
+#book-status, #reading-filters { margin-left: auto; font-size: 13px; white-space: nowrap; }
+#reading-filters { gap: 10px; }
+#reading-filters button { min-height: 26px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+#reading-filters button:is(:hover, :focus-visible, :active) { color: var(--blue); }
+#reading-articles { margin-bottom: 26px; }
+#reading-articles a { color: var(--text); text-decoration-color: var(--line); }
+#reading-articles a:is(:hover, :focus-visible, :active) { color: var(--blue); }
+@media (max-width: 370px) {
+  .book-controls:has(#reading-filters:not([hidden])) { gap: 4px; }
+  #reading-filters:not([hidden]) { flex-basis: 100%; }
+}
 .book-entry { line-height: 1.45; margin-bottom: 14px; scroll-margin-top: 2em; }
 .book-author, .quote-author-name, summary, cite { color: var(--muted); }
 .book-author { font-size: 15px; text-decoration: none; }

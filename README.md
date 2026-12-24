@@ -8,6 +8,7 @@ The site is built with Jekyll. A commit to the production branch on GitHub start
 | --- | --- |
 | Add or revise an essay | `_posts/YYYY-MM-DD-your-title.md` |
 | Change the homepage bio or pinned links | `_data/site.yml` |
+| Link an article you recommend | `_data/articles.yml` |
 | Add a book, change its read date, or recommend it | `_data/books.yml` |
 
 You usually only need these files. Leave the HTML, CSS, JavaScript, and `_config.yml` alone unless you want to change how the site works or looks.
@@ -70,6 +71,10 @@ Edit `_data/site.yml`.
 - To pin another item, copy the three indented fields under the existing list item. Use a site path for `url`, such as `/reading.html` or `/your-post-title/`.
 
 Keep text values indented under their labels. Put quotes around dates in `YYYY-MM-DD` format.
+
+## Recommend an article
+
+Add a title, an optional author and a full link at the top of `_data/articles.yml`. Every entry appears under Recommendations in file order. All books stays book-only. Click either count to filter, then click it again to show both sections.
 
 ## Update the books list
 

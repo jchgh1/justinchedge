@@ -2,33 +2,52 @@
 layout: default
 title: Reading recommendations
 permalink: /reading.html
-description: A selection of books I recommend and a record of the books I've read.
+description: Books and articles I recommend and a record of the books I've read.
 ---
 <main class="reading-page">
   <a class="back-link" href="{{ '/' | relative_url }}">Home</a>
   <h1 class="page-title">Reading recommendations</h1>
   <div id="book-tools" hidden>
     <div class="search-row">
-      <input id="book-search" type="search" aria-label="Search books by title or author" placeholder="Search titles or authors" autocomplete="off">
+      <input id="book-search" type="search" aria-label="Search by title or author" placeholder="Search titles or authors" autocomplete="off">
       <button class="search-clear" type="button" hidden>Clear</button>
       <button type="button" id="book-sort" aria-controls="all-books" aria-label="Sort books: A–Z. Switch to Last read">A–Z</button>
     </div>
     <div class="book-controls">
-      <div role="group" aria-label="Books to show">
+      <div role="group" aria-label="Reading lists">
         <button type="button" data-shelf="recommended" aria-pressed="true">Recommendations</button>
         <button type="button" data-shelf="all" aria-pressed="false">All books</button>
       </div>
+      {% if site.data.articles.size > 0 %}
+        <div id="reading-filters" role="group" aria-label="Filter recommendations">
+          <button type="button" data-kind="articles" aria-pressed="false" aria-controls="reading-articles reading-books"></button>
+          <button type="button" data-kind="books" aria-pressed="false" aria-controls="reading-articles reading-books"></button>
+        </div>
+      {% endif %}
       <span id="book-status" role="status"></span>
     </div>
   </div>
-  <div class="book-list" id="all-books">
-    {% assign books = site.data.books | sort: 'title' %}
-    {% for book in books %}
-      <article class="book-entry" id="book-{{ forloop.index }}" data-recommend="{{ book.recommend }}" data-read="{{ book.date_read | escape }}">
-        <span class="book-title">{{ book.title | escape }}</span> <a class="book-author" data-author="{{ book.author | escape }}" href="?author={{ book.author | url_encode | escape }}">by {{ book.author | escape }}</a>
-        {% if book.date_read %}<time class="article-date" datetime="{{ book.date_read | escape }}" hidden>{{ book.date_read | date: "%B %-d, %Y" }}</time>{% endif %}
-      </article>
-    {% endfor %}
-  </div>
+  {% if site.data.articles.size > 0 %}
+    <section id="reading-articles">
+      <h2 class="feed-section-label">Articles</h2>
+      {% for item in site.data.articles %}
+        <article class="book-entry">
+          <a class="book-title" href="{{ item.url | escape }}">{{ item.title | escape }}</a>{% if item.author %} <span class="book-author">by {{ item.author | escape }}</span>{% endif %}
+        </article>
+      {% endfor %}
+    </section>
+  {% endif %}
+  <section id="reading-books">
+    {% if site.data.articles.size > 0 %}<h2 class="feed-section-label">Books</h2>{% endif %}
+    <div class="book-list" id="all-books">
+      {% assign books = site.data.books | sort: 'title' %}
+      {% for book in books %}
+        <article class="book-entry" id="book-{{ forloop.index }}" data-recommend="{{ book.recommend }}" data-read="{{ book.date_read | escape }}">
+          <span class="book-title">{{ book.title | escape }}</span> <a class="book-author" data-author="{{ book.author | escape }}" href="?author={{ book.author | url_encode | escape }}">by {{ book.author | escape }}</a>
+          {% if book.date_read %}<time class="article-date" datetime="{{ book.date_read | escape }}" hidden>{{ book.date_read | date: "%B %-d, %Y" }}</time>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
   <p id="books-empty" hidden>No matching books.</p>
 </main>
