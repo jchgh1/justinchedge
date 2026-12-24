@@ -42,9 +42,7 @@
     bar.addEventListener("pointerleave", trackHover);
     bar.addEventListener("pointercancel", trackHover);
     current.addEventListener("click", () => {
-      if (bar.hasAttribute("data-writing-filter") || bar.classList.contains("is-expanded")) {
-        select((selected + 1) % choices.length);
-      }
+      select((selected + 1) % choices.length);
       expand(true);
     });
     choices.forEach((choice, index) => choice.addEventListener("click", () => {
@@ -64,39 +62,6 @@
     };
   }
 
-  function setupTracker() {
-    const form = document.querySelector("#tracker-password-form");
-    const input = document.querySelector("#tracker-password");
-    const content = document.querySelector("#tracker-content");
-    const bar = content.querySelector("[data-tracker-filter]");
-    const panels = content.querySelectorAll("[data-panel]");
-    const empty = content.querySelector("#tracker-all-empty");
-    setupFilter(bar, key => {
-      const all = key === "all";
-      panels.forEach(panel => {
-        panel.hidden = all ? !panel.querySelector(".tracker-static-item") : panel.dataset.panel !== key;
-      });
-      empty.hidden = !all || Boolean(content.querySelector(".tracker-static-item"));
-    });
-    function unlock() {
-      if (input.value !== "jazz") return;
-      input.value = "";
-      form.hidden = true;
-      content.hidden = false;
-      bar.querySelector(".expanding-filter-current").focus({ preventScroll: true });
-    }
-    input.addEventListener("input", unlock);
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      unlock();
-    });
-    window.addEventListener("pagehide", () => {
-      input.value = "";
-      form.hidden = false;
-      content.hidden = true;
-    });
-  }
-
   function setupShortcut(resetHome) {
     const name = document.querySelector(".corner-name");
     let clicks = 0;
@@ -107,7 +72,7 @@
       clearTimeout(timer);
       if (++clicks === 3) {
         clicks = 0;
-        location.assign(new URL("private-tracker/", name.href));
+        location.assign(new URL("secret/", name.href));
         return;
       }
       if (clicks === 1) resetHome();
@@ -500,7 +465,6 @@
   }
 
   if (document.querySelector(".home-page")) setupHome();
-  if (document.querySelector("#private-tracker")) setupTracker();
   if (document.querySelector(".reading-page")) setupBooks();
   if (document.querySelector(".quotes-page")) setupQuotes();
   if (document.querySelector("#post-body")) setupPost();

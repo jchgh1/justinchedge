@@ -12,24 +12,11 @@ The site is built with Jekyll. A commit to the production branch on GitHub start
 
 You usually only need these files. Leave the HTML, CSS, JavaScript, and `_config.yml` alone unless you want to change how the site works or looks.
 
-## Private tracker and quotes
+## Homepage shortcut
 
-Triple-click **Justin Hedge** in the top-left corner of the homepage to open the tracker. Enter the password `jazz`. Update these files to change the lists:
+Triple-click **Justin Hedge** in the top-left corner of the homepage to open `/secret/`. Edit `secret.html` to change the greeting. Anyone with the link can view the page.
 
-- `_data/tracker_read.yml`
-- `_data/tracker_listen.yml`
-- `_data/tracker_watch.yml`
-- `_data/tracker_misc.yml`
-- `_data/tracker_todo.yml`
-
-Add items under `items` with a title. `url` and `done` are optional. Commit the changes to publish them, then open the site from any device. The password screen is a casual visual lock. The published page and YAML data are public in this static site.
-
-```yaml
-items:
-  - title: "A book, movie, podcast, or task"
-    url: "https://example.com"
-    done: false
-```
+## Quotes
 
 Add favorite quotes to `_data/quotes.yml`. Each quote needs `text` and `author` fields. The Quotes I Like page groups them by author. An author with multiple quotes can be expanded. Add an optional `book` field to show the source below the author.
 

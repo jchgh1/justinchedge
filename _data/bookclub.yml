@@ -1,0 +1,35 @@
+# Clear the fields under current to hide this section. Both dates count as reading days.
+current:
+  title: On the Road
+  author: Jack Kerouac
+  cover: "https://images.penguinrandomhouse.com/cover/9780143129509"
+  description: >-
+    Sal Paradise heads west from New York, drawn to the restless Dean Moriarty.
+    Their trips across America take them from late-night jazz clubs to long stretches
+    of open highway, often on the last few dollars between them.
+  pages: 320
+  start: "2026-12-01"
+  end: "2026-12-31"
+
+past:
+  - month: "2026-07"
+    title: Fathers and Sons
+    author: Ivan Turgenev
+  - month: "2026-06"
+    title: Fear and Trembling
+    author: Søren Kierkegaard
+  - month: "2026-05"
+    title: A Borrowed Man
+    author: Gene Wolfe
+  - month: "2026-04"
+    title: Billy Budd, Bartleby, and Other Stories
+    author: Herman Melville
+  - month: "2026-03"
+    title: Slaughterhouse-Five
+    author: Kurt Vonnegut
+  - month: "2026-02"
+    title: Notes from Underground
+    author: Fyodor Dostoevsky
+  - month: "2026-01"
+    title: The Old Man and the Sea
+    author: Ernest Hemingway
