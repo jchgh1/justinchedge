@@ -1,4 +1,6 @@
 <meta charset="UTF-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111314">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {% capture title %}{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}{% endcapture %}
 {% assign description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
@@ -20,4 +22,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png?v=red-37' | relative_url }}">
 <link rel="shortcut icon" href="{{ '/favicon.ico?v=red-37' | relative_url }}">
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+{% comment %}Jekyll reads the shared CSS once per page so a cold visit can paint with the HTML.{% endcomment %}
+{% assign styles = site.pages | where: "url", "/assets/site.css" | first %}
+{% if styles %}
+<style>{{ styles.content }}</style>
+{% else %}
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% endif %}

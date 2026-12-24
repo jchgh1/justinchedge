@@ -1,0 +1,12 @@
+{% assign volumes = site.data.books | where: "series", include.book.series | sort: "volume" %}
+<article class="book-entry book-series" data-read="" hidden>
+  <span class="book-title">{{ include.book.series | escape }}</span> <a class="book-author" data-author="{{ include.book.author | escape }}" href="?author={{ include.book.author | url_encode | escape }}">by {{ include.book.author | escape }}</a>
+  <ol>
+    {% for volume in volumes %}
+      <li value="{{ volume.volume }}">
+        <span>{{ volume.title | split: " (" | first | escape }}</span>
+        <time class="article-date" datetime="{{ volume.date_read }}" hidden>{{ volume.date_read | date: "%B %-d, %Y" }}</time>
+      </li>
+    {% endfor %}
+  </ol>
+</article>

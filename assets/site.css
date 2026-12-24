@@ -1,3 +1,5 @@
+---
+---
 :root {
   color-scheme: dark;
   --background: #111314;
@@ -306,6 +308,13 @@ p { margin: 0 0 18px; }
   #reading-filters:not([hidden]) { flex-basis: 100%; }
 }
 .book-entry { line-height: 1.45; margin-bottom: 14px; scroll-margin-top: 2em; }
+.book-series ol { margin: 5px 0 0; padding-left: 1.6em; font-size: 15px; }
+.book-series li + li { margin-top: 3px; }
+.book-series li::marker { color: var(--muted); font-size: 13px; }
+.book-series time:not([hidden]) { display: inline-block; margin: 0 0 0 6px; white-space: nowrap; }
+@media (scripting: enabled) {
+  #book-tools[hidden] ~ #reading-books [data-recommend="false"] { display: none; }
+}
 .book-year { font-size: 15px; }
 .book-year ~ .book-year { margin-top: 28px; }
 .book-author, .quote-author-name, summary, cite { color: var(--muted); }

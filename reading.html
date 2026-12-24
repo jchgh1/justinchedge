@@ -42,12 +42,13 @@ description: Books and articles I recommend and a record of the books I've read.
     <div class="book-list" id="all-books">
       {% assign books = site.data.books | sort: 'title' %}
       {% for book in books %}
-        <article class="book-entry" id="book-{{ forloop.index }}" data-recommend="{{ book.recommend }}" data-read="{{ book.date_read | escape }}">
+        <article class="book-entry" id="book-{{ forloop.index }}"{% if book.series %} data-volume{% endif %} data-recommend="{{ book.recommend }}" data-read="{{ book.date_read | escape }}">
           <span class="book-title">{{ book.title | escape }}</span> <a class="book-author" data-author="{{ book.author | escape }}" href="?author={{ book.author | url_encode | escape }}">by {{ book.author | escape }}</a>
           {% if book.date_read %}
             <time class="article-date" datetime="{{ book.date_read | escape }}" hidden>{% if book.date_read.size == 4 %}{{ book.date_read | escape }}{% else %}{{ book.date_read | date: "%B %-d, %Y" }}{% endif %}</time>
           {% endif %}
         </article>
+        {% if book.volume == 1 %}{% include reading-series.html book=book %}{% endif %}
       {% endfor %}
     </div>
   </section>

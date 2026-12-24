@@ -7,11 +7,11 @@
       {
         "prefetch": [
           {
-            "where": {"selector_matches": "#articles > article:nth-of-type(-n+3) a.article-card-link"},
+            "where": {"selector_matches": ".collections a, #articles > article:nth-of-type(-n+3) a.article-card-link"},
             "eagerness": "immediate"
           },
           {
-            "where": {"selector_matches": ".collections a, .club-review, .visit-post, #articles > article:nth-of-type(n+4) a.article-card-link, .post-nav a"},
+            "where": {"selector_matches": ".club-review, .visit-post, #articles > article:nth-of-type(n+4) a.article-card-link, .post-nav a"},
             "eagerness": "moderate"
           }
         ]

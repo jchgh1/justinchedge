@@ -117,6 +117,8 @@ Edit `_data/books.yml`. Each book is one small block. On your phone, use the bro
 
 Change `recommend` to `true` to show the book in the recommendations list. Use a quoted date like `"2026-12-11"`, a quoted year like `"2026"`, or `null` if the year is unknown. When editing an existing book, change only the field you need.
 
+To group a series in All books, give each book the same `series` name and a `volume` number starting at 1. Each book still counts individually, and its `recommend` flag controls whether it appears in Recommendations. Date sorting uses the first or last read date among the matching volumes.
+
 ## After you commit
 
 Cloudflare Pages builds the site from the commit. Check the commit or deployment status in GitHub/Cloudflare if the change does not appear after the build finishes.

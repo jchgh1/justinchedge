@@ -340,7 +340,18 @@
     };
   }
 
+  function prefetchCollections() {
+    if (HTMLScriptElement.supports?.("speculationrules") || navigator.connection?.saveData) return;
+    for (const link of document.querySelectorAll(".collections a")) {
+      const hint = document.createElement("link");
+      hint.rel = "prefetch";
+      hint.href = link.href;
+      document.head.append(hint);
+    }
+  }
+
   function setupHome() {
+    prefetchCollections();
     const input = document.querySelector("#search-input");
     const suggestions = document.querySelector("#date-suggestions");
     const empty = document.querySelector("#search-empty");
@@ -413,6 +424,12 @@
 
   function setupBooks() {
     const list = document.querySelector("#all-books");
+    // Place a series by its own title without changing the individual book IDs.
+    for (const series of list.querySelectorAll(".book-series")) {
+      const title = series.querySelector(".book-title").textContent;
+      const next = [...list.children].find(item => item.querySelector(".book-title").textContent > title);
+      list.insertBefore(series, next || null);
+    }
     const books = Array.from(list.children);
     const input = document.querySelector("#book-search");
     const sort = document.querySelector("#book-sort");
@@ -436,6 +453,10 @@
       return n + " " + noun + (n === 1 ? "" : "s");
     }
 
+    function readDate(book) {
+      return orders[order].direction > 0 && book.dataset.firstRead ? book.dataset.firstRead : book.dataset.read;
+    }
+
     function updateYearHeadings() {
       list.querySelectorAll(".book-year").forEach(heading => heading.remove());
       if (shelf !== "all" || orders[order].direction === 0) return;
@@ -443,7 +464,7 @@
       // Use the visible books in their current sort order so searches skip empty years.
       let previousYear;
       for (const book of list.querySelectorAll(".book-entry:not([hidden])")) {
-        const year = book.dataset.read.slice(0, 4) || "Undated";
+        const year = readDate(book).slice(0, 4) || "Undated";
         if (year === previousYear) continue;
         const heading = document.createElement("h2");
         heading.className = "book-year feed-section-label";
@@ -459,13 +480,35 @@
       const showBooks = !mixed || kind !== "articles";
       const showArticles = mixed && kind !== "books";
       let count = 0;
+      let seriesDateChanged = false;
       buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.shelf === shelf)));
       for (const book of books) {
         const writer = book.querySelector(".book-author").dataset.author;
         const title = book.querySelector(".book-title").textContent;
-        book.hidden = (shelf === "recommended" && book.dataset.recommend !== "true") ||
-          (author ? writer !== author : !matches(normalize(title + " " + writer), terms));
-        if (!book.hidden) count++;
+        const onShelf = shelf === "recommended" ? book.dataset.recommend === "true" : !book.hasAttribute("data-volume");
+        book.hidden = !onShelf || (author !== null && writer !== author);
+        if (book.hidden) continue;
+        const volumes = book.querySelectorAll("li");
+        const text = normalize(title + " " + writer);
+        if (volumes.length) {
+          const dates = [];
+          for (const volume of volumes) {
+            volume.hidden = !matches(text + " " + normalize(volume.firstElementChild.textContent), terms);
+            if (!volume.hidden) dates.push(volume.querySelector("time").dateTime);
+          }
+          book.hidden = !dates.length;
+          if (book.hidden) continue;
+          count += dates.length;
+          // A search for one volume should use that volume's own year.
+          const previous = readDate(book);
+          dates.sort();
+          book.dataset.firstRead = dates[0];
+          book.dataset.read = dates[dates.length - 1];
+          if (previous !== readDate(book)) seriesDateChanged = true;
+        } else {
+          book.hidden = !matches(text, terms);
+          if (!book.hidden) count++;
+        }
       }
       let articleCount = 0;
       for (const article of articles) {
@@ -476,6 +519,7 @@
       bookSection.hidden = !showBooks || !count;
       const heading = bookSection.querySelector(":scope > h2");
       if (heading) heading.hidden = !mixed;
+      if (seriesDateChanged && orders[order].direction) sortBooks();
       updateYearHeadings();
       sort.hidden = !showBooks;
       clear.hidden = !input.value;
@@ -531,14 +575,20 @@
     let order = 0;
     function cycleSort() {
       order = (order + 1) % orders.length;
-      const { label, direction } = orders[order];
+      const { label } = orders[order];
       const next = orders[(order + 1) % orders.length].label;
       sort.textContent = label;
       sort.setAttribute("aria-label", "Sort books: " + label + ". Switch to " + next);
+      sortBooks();
+      updateYearHeadings();
+    }
+
+    function sortBooks() {
+      const { direction } = orders[order];
       const byDate = direction !== 0;
       const ordered = books.slice();
       if (byDate) ordered.sort((a, b) => {
-        const left = a.dataset.read, right = b.dataset.read;
+        const left = readDate(a), right = readDate(b);
         if (!left || !right) return Number(!left) - Number(!right);
         // Keep year-only entries after exact dates within their year in either direction.
         if (left.slice(0, 4) === right.slice(0, 4) && left.length !== right.length) {
@@ -547,11 +597,9 @@
         return left.localeCompare(right) * direction;
       });
       for (const book of ordered) {
-        const time = book.querySelector("time");
-        if (time) time.hidden = !byDate;
+        for (const time of book.querySelectorAll("time")) time.hidden = !byDate;
         list.appendChild(book);
       }
-      updateYearHeadings();
     }
     document.querySelectorAll("[data-kind]").forEach(button => button.addEventListener("click", () => {
       kind = kind === button.dataset.kind ? "both" : button.dataset.kind;
