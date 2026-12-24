@@ -1,45 +1,61 @@
 ---
 layout: default
-published: false
-title: Where is Justin?
-permalink: /country.html
+title: Travel Log
+permalink: /travel-log/
+description: Where I've been and what I've written about each visit.
 ---
-<main class="country-page">
+<main class="travel-page">
   <a class="back-link" href="{{ '/' | relative_url }}">Home</a>
-  <h1 class="page-title country-title">Where is Justin?</h1>
+  <h1 class="page-title">{{ page.title }}</h1>
 
-  <section class="current-location" aria-label="Current location">
-    <div class="location-label">Currently in</div>
-    <p class="current-country">{{ site.data.location.current_country }}</p>
-  </section>
-
-  {% assign country_history = site.data.country_history %}
-  {% assign history_by_year = country_history | group_by_exp: "visit", "visit.month | date: '%Y'" %}
-  {% if history_by_year.size > 0 %}
-    <div class="country-history">
-      {% for year_group in history_by_year reversed %}
-        <section class="country-year">
-          <h2>{{ year_group.name }}</h2>
-          <ul>
-            {% assign seen_months = "|" %}
-            {% for visit in year_group.items %}
-              {% assign month_key = visit.month | date: "%Y-%m" %}
-              {% assign month_token = month_key | prepend: "|" | append: "|" %}
-              {% unless seen_months contains month_token %}
-                <li>
-                  <time datetime="{{ month_key }}">{{ visit.month | date: "%B" }}</time>
-                  <span>{{ visit.country }}</span>
-                </li>
-                {% capture seen_months %}{{ seen_months }}{{ month_key }}|{% endcapture %}
-              {% endunless %}
-            {% endfor %}
-          </ul>
-        </section>
+  {% comment %}Sort dates, keeping arrivals on the same date in file order, then read newest first.{% endcomment %}
+  {% assign dates = site.data.travel | group_by: "date" | sort: "name" %}
+  {% assign visits = "" | split: "," %}
+  {% for day in dates %}
+    {% assign visits = visits | concat: day.items %}
+  {% endfor %}
+  {% assign linked = "" | split: "," %}
+  {% for visit in visits reversed %}
+    {% assign key = visit.id | default: visit.date %}
+    {% assign country = visit.country | strip | downcase %}
+    {% assign place = visit.place | default: visit.country | strip | downcase %}
+    {% capture location %}{{ visit.country | escape }}{% if visit.place %} · {{ visit.place | escape }}{% endif %}{% endcapture %}
+    {% capture entry %}
+      <div class="visit-row">
+        {% if forloop.first %}
+          <h2>Currently in {% if country == "united states" %}the {% endif %}{{ location }}</h2>
+        {% else %}
+          <span>{{ location }}</span>
+        {% endif %}
+        <time class="article-date" datetime="{{ visit.date | escape }}">
+          {% if visit.date.size == 7 %}{{ visit.date | append: "-01" | date: "%B %Y" }}{% else %}{{ visit.date | date: "%B %-d, %Y" }}{% endif %}
+        </time>
+      </div>
+      {% comment %}Match a place only once, to the latest arrival before publication.{% endcomment %}
+      {% for post in site.posts %}
+        {% if linked contains post.url %}{% continue %}{% endif %}
+        {% if post.visit %}
+          {% unless post.visit == key %}{% continue %}{% endunless %}
+        {% elsif post.place %}
+          {% assign target = post.place | strip | downcase %}
+          {% unless target == country or target == place %}{% continue %}{% endunless %}
+          {% assign published = post.date | date: "%Y-%m-%d" %}
+          {% if published < visit.date %}{% continue %}{% endif %}
+        {% else %}
+          {% continue %}
+        {% endif %}
+        <a class="visit-post" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        {% assign linked = linked | push: post.url %}
       {% endfor %}
-    </div>
+    {% endcapture %}
+    {% if forloop.first %}
+      <section class="visit-current" id="visit-{{ key | slugify }}">{{ entry }}</section>
+    {% else %}
+      {% if forloop.index == 2 %}<ol class="travel-log" aria-label="Past visits">{% endif %}
+      <li id="visit-{{ key | slugify }}">{{ entry }}</li>
+      {% if forloop.last %}</ol>{% endif %}
+    {% endif %}
   {% else %}
-    <p class="country-empty">No earlier locations yet.</p>
-  {% endif %}
-
-  <p class="tracking-note">Started tracking in {{ site.data.location.tracking_started }}.</p>
+    <p>No visits logged yet.</p>
+  {% endfor %}
 </main>

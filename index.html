@@ -4,7 +4,12 @@ layout: default
 <main class="home-page">
   <section class="about-section">
     <p class="about-copy">{{ site.data.site.bio | escape }}</p>
-    <a class="club-link" href="{{ '/book-club/' | relative_url }}">Jazz Club Book Club</a>
+    <nav class="collections" aria-label="Collections">
+      <a href="{{ '/book-club/' | relative_url }}">Jazz Club Book Club</a>
+      <a href="{{ '/travel-log/' | relative_url }}">Travel Log</a>
+      <a href="{{ '/reading' | relative_url }}">Reading Recommendations</a>
+      <a href="{{ '/quotes' | relative_url }}">Quotes</a>
+    </nav>
   </section>
   <section class="archive-feed" aria-label="Writing">
     <div id="search-box" class="search-box">
@@ -34,29 +39,10 @@ layout: default
       <div id="date-suggestions" class="date-suggestions" aria-label="Matching dates" hidden></div>
     </div>
     <div id="articles">
-      {% if site.data.site.pinned_posts.size > 0 %}
-        <section class="pinned-group" aria-label="Pinned links">
-          {% for pinned in site.data.site.pinned_posts %}
-            <article class="archive-entry pinned-reading">
-              <a class="article-card-link" href="{{ pinned.url | relative_url | escape }}">
-                <span>{{ pinned.title | escape }}</span>
-                {% if pinned.date %}
-                  <time class="article-date" datetime="{{ pinned.date | date: '%Y-%m-%d' }}">
-                    <span class="full-date">{{ pinned.date | date: "%B %-d, %Y" }}</span>
-                    <span class="short-date">{{ pinned.date | date: "%b %-d, %Y" }}</span>
-                  </time>
-                {% endif %}
-              </a>
-            </article>
-          {% endfor %}
-        </section>
-      {% endif %}
-      {% assign pinned_urls = site.data.site.pinned_posts | map: "url" %}
-      <h2 id="all-posts-label" class="feed-section-label">All posts</h2>
       {% for post in site.posts %}
-        <article class="archive-entry" data-post{% if pinned_urls contains post.url %} data-pinned hidden{% endif %} data-type="{{ post.type | default: 'misc' | downcase | strip | escape }}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}">
+        <article class="archive-entry" data-post data-type="{{ post.type | default: 'misc' | downcase | strip | escape }}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-search="{{ post.title | escape }} {{ post.content | markdownify | strip_html | normalize_whitespace | escape }}">
           <a class="article-card-link" href="{{ post.url | relative_url }}">
-            <h3 class="article-title">{{ post.title | escape }}</h3>
+            <h2 class="article-title">{{ post.title | escape }}</h2>
             <time class="article-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
           </a>
         </article>

@@ -11,13 +11,13 @@
             "eagerness": "immediate"
           },
           {
-            "where": {"selector_matches": ".pinned-reading a, #articles > article:nth-of-type(n+4) a.article-card-link, .post-nav a"},
+            "where": {"selector_matches": ".collections a, .club-review, .visit-post, #articles > article:nth-of-type(n+4) a.article-card-link, .post-nav a"},
             "eagerness": "moderate"
           }
         ]
       }
     </script>
-    {% if page.layout == 'post' or page.url == '/reading.html' or page.url == '/quotes.html' %}
+    {% if page.layout == 'post' or page.url == '/reading.html' or page.url == '/quotes.html' or page.url == '/travel-log/' or page.url == '/book-club/' %}
       <link rel="prefetch" href="{{ '/' | relative_url }}" as="document">
     {% endif %}
   </head>

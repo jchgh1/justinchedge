@@ -35,7 +35,7 @@
       selected = index;
       current.textContent = choices[index].textContent;
       choices.forEach((choice, i) => choice.setAttribute("aria-pressed", String(i === index)));
-      onChange(choices[index].dataset.choice, current.textContent);
+      onChange(choices[index].dataset.choice);
     }
 
     // Keep the filter open while moving between the categories and search icon.
@@ -216,7 +216,6 @@
       onSearch(search) {
         dates.hidden = Boolean(search.day) || !years.has(search.year);
       },
-      get open() { return !dates.hidden; },
       render(search) {
         for (const [year, group] of years) {
           group.row.hidden = !group.period.total;
@@ -232,8 +231,6 @@
   function setupHome() {
     const input = document.querySelector("#search-input");
     const suggestions = document.querySelector("#date-suggestions");
-    const pinned = document.querySelector(".pinned-group");
-    const heading = document.querySelector("#all-posts-label");
     const empty = document.querySelector("#search-empty");
     const entries = Array.from(document.querySelectorAll("[data-post]"), entry => {
       const [year, month, day] = entry.dataset.date.split("-").map(Number);
@@ -252,9 +249,7 @@
 
     function update(search = parseQuery(input.value.trim())) {
       const query = input.value.trim();
-      const browsing = archive.open || Boolean(query);
       const inCategory = entry => category === "all" || entry.dataset.type === category;
-      if (pinned) pinned.hidden = browsing || category !== "all";
       let posts = 0;
       suggestions.replaceChildren();
       for (const { entry, year, month, day, date, text, periods } of entries) {
@@ -263,8 +258,7 @@
         if (relevant) periods.forEach(period => period.total++);
         const correctDate = (!search.month || search.month === month) && (!search.day || search.day === day)
           && (!search.year || search.year === year);
-        const excluded = !browsing && entry.hasAttribute("data-pinned");
-        entry.hidden = excluded || !relevant || !correctDate;
+        entry.hidden = !relevant || !correctDate;
         if (entry.hidden) continue;
         posts++;
         if (search.day) {
@@ -283,7 +277,6 @@
       }
       suggestions.hidden = !suggestions.childElementCount;
       archive.render(search);
-      heading.hidden = !posts;
       clear.hidden = !query;
       document.querySelector("#search-status").textContent = query ? posts + (posts === 1 ? " result" : " results") : "";
       empty.hidden = posts > 0;
@@ -293,9 +286,8 @@
     input.addEventListener("keydown", event => {
       if (event.key === "Escape") suggestions.hidden = true;
     });
-    const resetFilter = setupFilter(document.querySelector("[data-writing-filter]"), (key, label) => {
+    const resetFilter = setupFilter(document.querySelector("[data-writing-filter]"), key => {
       category = key;
-      heading.textContent = key === "all" ? "All posts" : label;
       update();
     }, 1700);
     setupShortcut(() => {

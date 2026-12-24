@@ -1,0 +1,6 @@
+{%- assign review = site.posts | where: "review", include.book.title | first -%}
+{%- if review -%}
+  <a class="club-review" href="{{ review.url | relative_url }}" aria-label="Read the review of {{ include.book.title | escape }}">{{ include.book.title | escape }}</a>
+{%- else -%}
+  {{ include.book.title | escape }}
+{%- endif -%}

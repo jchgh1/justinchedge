@@ -1,0 +1,12 @@
+# Append arrivals in travel order. Quote the date. Use YYYY-MM when only the month is known.
+# For the same date, the last entry is the latest. Give repeat dates a unique id.
+- date: "2026-01"
+  country: Canada
+- date: "2026-01"
+  country: United States
+  id: us-2026-01
+- date: "2026-10"
+  country: Canada
+- date: "2026-10"
+  country: United States
+  id: us-2026-10

@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Quotes I Like
+title: Quotes
 permalink: /quotes.html
 description: Passages I’ve kept, collected by author.
 ---
 <main class="quotes-page">
   <a class="back-link" href="{{ '/' | relative_url }}">Home</a>
-  <h1 class="page-title">Quotes I Like</h1>
+  <h1 class="page-title">Quotes</h1>
   {% assign authors = site.data.quotes | group_by: "author" | sort: "name" %}
   {% for group in authors %}
     {% assign author_index = forloop.index %}

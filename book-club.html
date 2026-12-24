@@ -25,7 +25,7 @@ description: Current and past Jazz Club Book Club selections.
           <img src="{{ current.cover | relative_url | escape }}" alt="">
         {% endif %}
         <div>
-          <h3>{{ current.title | escape }} <span class="book-author">by {{ current.author | escape }}</span></h3>
+          <h3>{% include club-title.html book=current %} <span class="book-author">by {{ current.author | escape }}</span></h3>
           <p>{{ current.description | escape }}</p>
           {% assign start = current.start | append: 'T00:00:00Z' | date: '%s' %}
           {% assign finish = current.end | append: 'T00:00:00Z' | date: '%s' %}
@@ -43,7 +43,7 @@ description: Current and past Jazz Club Book Club selections.
       {% assign past = club.past | sort: 'month' | reverse %}
       {% for book in past %}
         <li>
-          <span><span class="book-title">{{ book.title | escape }}</span> <span class="book-author">by {{ book.author | escape }}{% if book.from %} <em class="long-read-mark">– Long Read</em>{% endif %}</span></span>
+          <span><span class="book-title">{% include club-title.html book=book %}</span> <span class="book-author">by {{ book.author | escape }}{% if book.from %} <em class="long-read-mark">– Long Read</em>{% endif %}</span></span>
           {% if book.from %}
             <span class="article-date"><time datetime="{{ book.from }}">{{ book.from | append: '-01' | date: "%b" }}</time>–<time datetime="{{ book.month }}">{{ book.month | append: '-01' | date: "%b %Y" }}</time></span>
           {% else %}

@@ -50,26 +50,27 @@ p { margin: 0 0 18px; }
 .back-link::before { border-left: 1px solid currentColor; }
 .back-link::after { border-right: 1px solid currentColor; }
 .page-title { margin-bottom: 24px; font-size: 24px; }
-.quotes-page .page-title, .reading-page .page-title, .book-club-page .page-title { color: var(--burgundy); }
+.quotes-page .page-title, .reading-page .page-title, .book-club-page .page-title, .travel-page .page-title { color: var(--burgundy); }
 
 /* Search and writing */
 .home-page {
   --spacing: 1.331;
   --post-gap: 20.35px;
-  --club-gap: 21.78px;
+  --nav-gap: 21.78px;
   --search-height: 37px;
   --filter-height: 26px;
 }
 /* The filter is centered inside a taller search row. */
-.about-section { margin-bottom: calc(var(--club-gap) - (var(--search-height) - var(--filter-height)) / 2); }
-.about-copy { margin-bottom: var(--club-gap); }
-.club-link {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
+.about-section { margin-bottom: calc(var(--nav-gap) - (var(--search-height) - var(--filter-height)) / 2); }
+.about-copy { margin-bottom: var(--nav-gap); }
+.collections {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   font-size: 16px;
-  text-decoration: none;
 }
+.collections a { text-decoration: none; }
 .search-box { margin-bottom: calc(14px * var(--spacing)); }
 .search-row { display: flex; align-items: center; gap: 10px; }
 .search-row input { flex: 1; width: 0; min-width: 0; padding: 5px 9px; margin-inline-start: -9px; font-size: 16px; }
@@ -108,19 +109,9 @@ p { margin: 0 0 18px; }
 .date-suggestions { max-height: 10em; overflow-y: auto; }
 .date-suggestions button { display: block; padding-block: 4px; text-align: left; }
 .feed-section-label { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-#all-posts-label { margin-bottom: calc(8px * var(--spacing)); }
-.pinned-group {
-  margin-bottom: calc(17px * var(--spacing));
-  padding-left: 12px;
-  border-left: 2px solid var(--burgundy);
-}
-.pinned-reading + .pinned-reading { margin-top: calc(8px * var(--spacing)); }
 .article-card-link { display: block; color: var(--text); text-decoration: none; line-height: 1.4; }
 #articles > .archive-entry { margin-bottom: var(--post-gap); }
-.pinned-reading .article-card-link, .article-title { font-size: 18px; }
-.pinned-reading .article-card-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(2px * var(--spacing)) 8px; }
-.pinned-reading .article-date { flex: none; white-space: nowrap; text-align: left; }
-.pinned-reading .short-date { display: none; }
+.article-title { font-size: 18px; }
 .article-date { font-size: 13px; color: var(--muted); }
 #articles > .archive-entry .article-date { display: block; margin-top: calc(3px * var(--spacing)); }
 .book-entry time:not([hidden]) { display: block; margin-top: 3px; }
@@ -175,7 +166,20 @@ p { margin: 0 0 18px; }
 .expanding-filter-options button:last-child { border-radius: 0 7px 7px 0; }
 .expanding-filter-options button:is(:hover, :focus-visible, :active) { color: var(--blue); }
 
+/* Travel log */
+.travel-log { margin: 0; padding-left: 12px; list-style: none; border-left: 2px solid var(--burgundy); }
+.travel-log li + li { margin-top: 18px; }
+.visit-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.visit-row time { white-space: nowrap; }
+.visit-current { margin-bottom: 30px; }
+.visit-current h2 { color: #fff; font-size: 19px; }
+.visit-current .visit-row { flex-wrap: wrap; gap: 4px 12px; }
+.visit-post { display: block; width: fit-content; font-size: 15px; color: var(--muted); text-decoration-color: var(--line); }
+.visit-post:is(:hover, :focus-visible) { color: var(--blue); }
+
 /* Book club */
+.club-review { color: inherit; text-decoration-color: var(--blue); }
+.club-review:is(:hover, :focus-visible) { color: var(--blue); }
 .club-current {
   display: grid;
   grid-template-columns: min(29%, 124px) minmax(0, 1fr);
@@ -275,6 +279,9 @@ button.quote-author-name:is(:hover, :focus-visible, :active) { color: var(--blue
 .footnote { text-decoration: none; }
 .footnote[aria-expanded=true] { color: var(--blue); }
 
+@media (max-width: 560px) {
+  .collections { gap: 5px; font-size: 15px; }
+}
 @media (max-width: 480px) {
   .book-club-page .book-author { display: block; }
   .club-current .book-author { margin-top: 4px; }
@@ -284,8 +291,6 @@ button.quote-author-name:is(:hover, :focus-visible, :active) { color: var(--blue
   .club-current img + div h3 { grid-area: 2 / 1 / 3 / 3; margin-bottom: 14px; }
   .club-current img + div .club-meta { grid-area: 2 / 3; margin-bottom: 14px; justify-self: end; text-align: right; }
   .club-current img + div p:not(.club-meta) { grid-area: 3 / 2 / 4 / -1; margin: 0; font-size: 15px; line-height: 1.45; }
-  .pinned-reading .full-date { display: none; }
-  .pinned-reading .short-date { display: inline; }
   .site-header, .container { padding-inline: 18px; }
   .site-header { font-size: 13px; }
   .corner-email { font-size: 11px; }

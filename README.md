@@ -7,7 +7,10 @@ The site is built with Jekyll. A commit to the production branch on GitHub start
 | To change | Edit this file |
 | --- | --- |
 | Add or revise an essay | `_posts/YYYY-MM-DD-your-title.md` |
-| Change the homepage bio or pinned links | `_data/site.yml` |
+| Change the homepage bio | `_data/site.yml` |
+| Log an arrival or update the current country | `_data/travel.yml` |
+| Update monthly and long reads | `_data/bookclub.yml` |
+| Add a quote | `_data/quotes.yml` |
 | Link an article you recommend | `_data/articles.yml` |
 | Add a book, change its read date, or recommend it | `_data/books.yml` |
 
@@ -19,7 +22,7 @@ Triple-click **Justin Hedge** in the top-left corner of the homepage to open `/s
 
 ## Quotes
 
-Add favorite quotes to `_data/quotes.yml`. Each quote needs `text` and `author` fields. The Quotes I Like page groups them by author. An author with multiple quotes can be expanded. Add an optional `book` field to show the source below the author.
+Add favorite quotes to `_data/quotes.yml`. Each quote needs `text` and `author` fields. The Quotes page groups them by author. An author with multiple quotes can be expanded. Add an optional `book` field to show the source below the author.
 
 ```yaml
 - text: >-
@@ -46,7 +49,7 @@ type: essay
 Write your essay here.
 ```
 
-Set `type: travel`, `type: essay`, or `type: fiction` at the top of the Markdown file to choose its homepage filter. Omit `type` or use `type: misc` for writing that appears only under All. The two pinned pages appear under All.
+Set `type: travel`, `type: essay`, or `type: fiction` at the top of the Markdown file to choose its homepage filter. Omit `type` or use `type: misc` for writing that appears only under All.
 
 Use the same date in the filename and `date` field. To edit an essay, open its file in `_posts/` and tap the pencil/edit control. Commit the change to the production branch (usually `main`) to publish it. GitHub's browser editor supports creating files in folders by typing the folder path in the filename field. [GitHub instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files)
 
@@ -62,15 +65,34 @@ I kept the original ticket.[^1]
 
 Readers can tap the number to open or close the note. Progress and links to the previous and next piece of the same type are automatic.
 
-## Change the homepage bio or pinned links
+## Change the homepage bio
 
-Edit `_data/site.yml`.
+Edit the paragraph under `bio: >-` in `_data/site.yml`.
 
-- Replace the text under `bio: >-` to update the homepage paragraph.
-- Under `pinned_posts:`, edit a pinned item's `title`, `url`, or `date`.
-- To pin another item, copy the three indented fields under the existing list item. Use a site path for `url`, such as `/reading.html` or `/your-post-title/`.
+## Update the Travel Log
 
-Keep text values indented under their labels. Put quotes around dates in `YYYY-MM-DD` format.
+With the repository connected, tell ChatGPT something like “I arrived in Japan on March 14, 2027. Add it to my Travel Log.” Include the arrival date when catching up after time offline. Ask to publish when ready.
+
+Append an entry at the bottom of `_data/travel.yml` for each arrival, including return visits. The Travel Log displays your current stay above the list of previous visits, newest first. For arrivals with the same date or month, enter them in travel order. The last one listed is the most recent. The website never checks your device location.
+
+```yaml
+- date: "2027-03-14"
+  country: Japan
+```
+
+Use a quoted `"YYYY-MM"` if only the month is known. A city or region can go in an optional `place` field on the same entry. If two visits share a date, the first can use the date as its key. Give later visits a unique `id` such as `us-2026-10` for linking.
+
+## Optional fields for individual posts
+
+Regular Markdown posts need no changes. Add one of these lines between the opening and closing `---` when relevant.
+
+| Field | What it does |
+| --- | --- |
+| `review: "On the Road"` | Links that title in Book Club to this post. Match the title in `_data/bookclub.yml` exactly. Use `type: essay` for the Essays filter. |
+| `place: Japan` | Lists the post under the latest matching country or place on or before the publication date. |
+| `visit: "2027-03-14"` | Links to a specific visit even if you write about it later. Use the entry’s `id` instead of the date if it has one. This takes priority over `place`. |
+
+Use `type: travel` to include a piece in the Travel filter with or without a visit. Reviews and travel writing live in `_posts` once and remain searchable on the homepage.
 
 ## Recommend an article
 
