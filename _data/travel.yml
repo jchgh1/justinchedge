@@ -2,11 +2,19 @@
 # For the same date, the last entry is the latest. Give repeat dates a unique id.
 - date: "2026-01"
   country: Canada
+  cities: ["Fort Erie, Ontario"]
 - date: "2026-01"
   country: United States
   id: us-2026-01
+  cities: [Charlotte]
 - date: "2026-10"
   country: Canada
+  cities: ["Fort Erie, Ontario"]
 - date: "2026-10"
   country: United States
   id: us-2026-10
+  cities:
+    - Pennsylvania
+    - Lynchburg, Virginia
+    - Washington, D.C.
+    - Charlotte

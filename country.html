@@ -20,17 +20,25 @@ description: Where I've been and what I've written about each visit.
     {% assign country = visit.country | strip | downcase %}
     {% assign place = visit.place | default: visit.country | strip | downcase %}
     {% capture location %}{{ visit.country | escape }}{% if visit.place %} · {{ visit.place | escape }}{% endif %}{% endcapture %}
+    {% capture row %}
+      {% if forloop.first %}
+        <h2>Currently in {% if country == "united states" %}the {% endif %}{{ location }}</h2>
+      {% else %}
+        <span>{{ location }}</span>
+      {% endif %}
+      <time class="article-date" datetime="{{ visit.date | escape }}">
+        {% if visit.date.size == 7 %}{{ visit.date | append: "-01" | date: "%B %Y" }}{% else %}{{ visit.date | date: "%B %-d, %Y" }}{% endif %}
+      </time>
+    {% endcapture %}
     {% capture entry %}
-      <div class="visit-row">
-        {% if forloop.first %}
-          <h2>Currently in {% if country == "united states" %}the {% endif %}{{ location }}</h2>
-        {% else %}
-          <span>{{ location }}</span>
-        {% endif %}
-        <time class="article-date" datetime="{{ visit.date | escape }}">
-          {% if visit.date.size == 7 %}{{ visit.date | append: "-01" | date: "%B %Y" }}{% else %}{{ visit.date | date: "%B %-d, %Y" }}{% endif %}
-        </time>
-      </div>
+      {% if visit.cities.size > 0 %}
+        <details class="visit-cities" name="travel-visits">
+          <summary class="visit-row">{{ row }}</summary>
+          <p>{{ visit.cities | join: " · " | escape }}</p>
+        </details>
+      {% else %}
+        <div class="visit-row">{{ row }}</div>
+      {% endif %}
       {% comment %}Match a place only once, to the latest arrival before publication.{% endcomment %}
       {% for post in site.posts %}
         {% if linked contains post.url %}{% continue %}{% endif %}

@@ -78,7 +78,10 @@ Append an entry at the bottom of `_data/travel.yml` for each arrival, including 
 ```yaml
 - date: "2027-03-14"
   country: Japan
+  cities: [Tokyo, Kyoto, Osaka]
 ```
+
+The `cities` line is optional. List cities in the order you visited them. Selecting a visit reveals its cities and closes the previous visit. Leave the line out for a plain entry.
 
 Use a quoted `"YYYY-MM"` if only the month is known. A city or region can go in an optional `place` field on the same entry. If two visits share a date, the first can use the date as its key. Give later visits a unique `id` such as `us-2026-10` for linking.
 
