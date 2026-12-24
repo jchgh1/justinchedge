@@ -362,13 +362,24 @@
       update();
     });
 
-    function reorder() {
-      const byDate = sort.value !== "title";
+    const orders = [
+      { label: "A–Z", direction: 0 },
+      { label: "Last read", direction: -1 },
+      { label: "First read", direction: 1 }
+    ];
+    let order = 0;
+    function cycleSort() {
+      order = (order + 1) % orders.length;
+      const { label, direction } = orders[order];
+      const next = orders[(order + 1) % orders.length].label;
+      sort.textContent = label;
+      sort.setAttribute("aria-label", "Sort books: " + label + ". Switch to " + next);
+      const byDate = direction !== 0;
       const ordered = books.slice();
       if (byDate) ordered.sort((a, b) => {
         const left = a.dataset.read, right = b.dataset.read;
         if (!left || !right) return Number(!left) - Number(!right);
-        return left.localeCompare(right) * (sort.value === "recent" ? -1 : 1);
+        return left.localeCompare(right) * direction;
       });
       for (const book of ordered) {
         const time = book.querySelector("time");
@@ -380,9 +391,8 @@
       shelf = button.dataset.shelf;
       update();
     }));
-    sort.addEventListener("change", reorder);
+    sort.addEventListener("click", cycleSort);
     document.querySelector("#book-tools").hidden = false;
-    if (sort.value !== "title") reorder();
     update();
   }
 

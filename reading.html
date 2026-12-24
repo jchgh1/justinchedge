@@ -11,18 +11,14 @@ description: A selection of books I recommend and a record of the books I've rea
     <div class="search-row">
       <input id="book-search" type="search" aria-label="Search books by title or author" placeholder="Search titles or authors" autocomplete="off">
       <button class="search-clear" type="button" hidden>Clear</button>
-      <span id="book-status" role="status"></span>
+      <button type="button" id="book-sort" aria-controls="all-books" aria-label="Sort books: A–Z. Switch to Last read">A–Z</button>
     </div>
     <div class="book-controls">
       <div role="group" aria-label="Books to show">
         <button type="button" data-shelf="recommended" aria-pressed="true">Recommendations</button>
         <button type="button" data-shelf="all" aria-pressed="false">All books</button>
       </div>
-      <select id="book-sort" aria-label="Sort books">
-        <option value="title">A–Z</option>
-        <option value="recent">Last read</option>
-        <option value="oldest">First read</option>
-      </select>
+      <span id="book-status" role="status"></span>
     </div>
   </div>
   <div class="book-list" id="all-books">

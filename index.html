@@ -41,8 +41,7 @@ layout: default
     </div>
     <div id="articles">
       {% if site.data.site.pinned_posts.size > 0 %}
-        <section class="pinned-group">
-          <h2 class="feed-section-label">Start here</h2>
+        <section class="pinned-group" aria-label="Pinned links">
           {% for pinned in site.data.site.pinned_posts %}
             <article class="archive-entry pinned-reading">
               <a class="article-card-link" href="{{ pinned.url | relative_url | escape }}">
