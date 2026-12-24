@@ -84,9 +84,23 @@ p { margin: 0 0 18px; }
 .search-row input:focus { outline-offset: 2px; border-radius: 3px; }
 .search-row [role=status], .search-clear, .date-suggestions { font-size: 13px; color: var(--muted); }
 .search-clear:hover { color: var(--blue); }
-#archive-toggle { font-size: 14px; min-height: 32px; color: var(--link); }
-#archive-toggle:is(:hover, :focus-visible), #archive-dates button:is(:hover, :focus-visible) { color: var(--blue); }
-#archive-toggle[aria-expanded=true] { text-decoration: underline; }
+#search-box .search-row {
+  --search-button: 38px;
+  --filter-gap: 3px;
+  min-height: 37px;
+  gap: var(--filter-gap);
+}
+.writing-tools { display: flex; flex: 1; min-width: 0; align-items: center; gap: 10px; }
+#search-input { margin-inline-start: 6px; }
+#search-status:empty, .is-expanded + .writing-tools { display: none; }
+#open-search {
+  flex: 0 0 var(--search-button);
+  height: 37px;
+  color: var(--muted);
+}
+#open-search svg { display: block; margin: auto; }
+#open-search:is(:hover, :focus-visible, :active) { color: var(--blue); }
+#archive-dates button:is(:hover, :focus-visible) { color: var(--blue); }
 #archive-dates { margin: 6px 0 4px; font-size: 14px; color: var(--muted); }
 .archive-year:not([hidden]) { display: flex; align-items: baseline; gap: 16px; }
 .archive-months { display: flex; flex-wrap: wrap; gap: 0 16px; }
@@ -95,8 +109,7 @@ p { margin: 0 0 18px; }
 #archive-dates button[aria-pressed=true] { color: var(--link); text-decoration: underline; }
 #archive-dates button span { font-size: 12px; color: var(--muted); }
 @media (max-width: 480px) {
-  #search-box .search-row { gap: 8px; }
-  #search-box .search-row [role=status]:empty { display: none; }
+  .writing-tools { gap: 8px; }
 }
 .date-suggestions { max-height: 10em; overflow-y: auto; }
 .date-suggestions button { display: block; padding-block: 4px; text-align: left; }
@@ -113,20 +126,23 @@ p { margin: 0 0 18px; }
 #articles > .archive-entry .article-date, .book-entry time:not([hidden]) { display: block; margin-top: 3px; }
 #search-empty, #books-empty { color: var(--muted); }
 
-/* Only the neutral section is revealed. Selecting a label never changes the grid. */
+/* Keep the selected button fixed as the options expand into the search space. */
 .expanding-filter {
-  --current: 76px;
-  --columns: 1fr 1fr 1fr .7fr;
-  width: min(100%, 396px);
-  margin-bottom: 22px;
+  --cell: min(76px, (100% - var(--search-button) - var(--filter-gap)) / 5);
+  flex: 0 0 var(--cell);
+  min-width: 0;
   font-size: 14px;
   white-space: nowrap;
   line-height: 1.2;
 }
-.writing-filter { margin-bottom: 16px; }
+
 .expanding-filter:not([hidden]) {
   display: grid;
-  grid-template-columns: var(--current) minmax(0, 1fr);
+  grid-template-columns: 1fr 0;
+}
+.writing-filter.is-expanded {
+  flex-basis: calc(5 * var(--cell));
+  grid-template-columns: 1fr 4fr;
 }
 .expanding-filter button { min-width: 0; min-height: 26px; }
 .expanding-filter button:focus-visible { outline-offset: -2px; }
@@ -139,13 +155,14 @@ p { margin: 0 0 18px; }
 .expanding-filter-current:is(:hover, :focus-visible) { color: var(--text); background: rgb(152 70 83 / 58%); }
 .expanding-filter-options {
   display: grid;
-  grid-template-columns: var(--columns);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-radius: 0 7px 7px 0;
   background: rgb(182 191 193 / 6%);
+  overflow: hidden;
   visibility: hidden;
   /* A mask reveals the bar without clipping the buttons' hit areas. */
   mask: linear-gradient(black, black) left / 0% 100% no-repeat;
-  transition: mask-size .3s ease, visibility 0s .3s;
+  transition: mask-size .22s ease;
 }
 .is-expanded .expanding-filter-current { border-radius: 7px 0 0 7px; }
 .is-expanded .expanding-filter-options {
@@ -257,13 +274,7 @@ button.quote-author-name:is(:hover, :focus-visible, :active) { color: var(--blue
   .corner-email { font-size: 11px; }
   .container { margin-top: 22px; }
   .expanding-filter { font-size: 13px; }
-  .writing-filter { --current: 64px; }
   .book-controls, .book-controls > div { gap: 10px; }
-}
-@media (max-width: 340px) {
-  .writing-filter { --current: 64px; }
-  .expanding-filter-options { grid-template-columns: max-content max-content max-content; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: space-evenly; overflow-x: auto; }
-  .expanding-filter-options button { padding-inline: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .expanding-filter-current, .expanding-filter-options, .quote-author-group, .quote-extras { transition: none; }

@@ -13,21 +13,28 @@ layout: default
     </a>
   </section>
   <section class="archive-feed" aria-label="Writing">
-    <div class="expanding-filter writing-filter" data-writing-filter hidden>
-      <button class="expanding-filter-current" type="button" aria-expanded="false" aria-controls="writing-options">All</button>
-      <div id="writing-options" class="expanding-filter-options" role="group" aria-label="Writing filters" aria-hidden="true" inert>
-        <button type="button" data-choice="travel">Travel</button>
-        <button type="button" data-choice="essay">Essays</button>
-        <button type="button" data-choice="fiction">Fiction</button>
-        <button type="button" data-choice="all">All</button>
-      </div>
-    </div>
     <div id="search-box" class="search-box">
       <div class="search-row">
-        <input id="search-input" type="search" placeholder="Search dates, titles or text" aria-label="Search dates, titles or text" autocomplete="off">
-        <button class="search-clear" type="button" hidden>Clear</button>
-        <span id="search-status" role="status"></span>
-        <button id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-dates" hidden>Archive</button>
+        <div class="expanding-filter writing-filter" data-writing-filter hidden>
+          <button class="expanding-filter-current" type="button" aria-expanded="false" aria-controls="writing-options">All</button>
+          <div id="writing-options" class="expanding-filter-options" role="group" aria-label="Writing filters" aria-hidden="true" inert>
+            <button type="button" data-choice="travel">Travel</button>
+            <button type="button" data-choice="essay">Essays</button>
+            <button type="button" data-choice="fiction">Fiction</button>
+            <button type="button" data-choice="all">All</button>
+          </div>
+        </div>
+        <div class="writing-tools">
+          <input id="search-input" type="search" placeholder="Search writing" aria-label="Search dates, titles or text" autocomplete="off">
+          <button class="search-clear" type="button" hidden>Clear</button>
+          <span id="search-status" role="status"></span>
+        </div>
+        <button id="open-search" type="button" aria-label="Open search" aria-controls="search-input" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"></circle>
+            <path d="m15 15 6 6"></path>
+          </svg>
+        </button>
       </div>
       <nav id="archive-dates" aria-label="Browse posts by publication date" hidden></nav>
       <div id="date-suggestions" class="date-suggestions" aria-label="Matching dates" hidden></div>

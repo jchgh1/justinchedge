@@ -5,19 +5,25 @@
     const current = bar.querySelector(".expanding-filter-current");
     const options = bar.querySelector(".expanding-filter-options");
     const choices = Array.from(options.querySelectorAll("[data-choice]"));
+    const row = bar.closest(".search-row");
+    const openSearch = row.querySelector("#open-search");
+    const input = row.querySelector("#search-input");
     let selected = 0;
     let timer;
     let hovered = false;
 
     function resetTimer() {
       clearTimeout(timer);
-      if (!hovered && bar.classList.contains("is-expanded")) {
+      if (!hovered && bar.classList.contains("is-expanded") && !row.querySelector(":focus-visible")) {
         timer = setTimeout(() => expand(false), closeDelay);
       }
     }
 
     function expand(open) {
-      if (!open && options.contains(document.activeElement)) current.focus({ preventScroll: true });
+      if (!open && (options.contains(document.activeElement) || document.activeElement === openSearch)) {
+        current.focus({ preventScroll: true });
+      }
+      openSearch.hidden = !open;
       bar.classList.toggle("is-expanded", open);
       current.setAttribute("aria-expanded", String(open));
       options.setAttribute("aria-hidden", String(!open));
@@ -32,15 +38,15 @@
       onChange(choices[index].dataset.choice, current.textContent);
     }
 
-    // Watch the whole bar so crossing between choices never starts the timer.
+    // Keep the filter open while moving between the categories and search icon.
     function trackHover(event) {
       if (event.pointerType === "touch") return;
       hovered = event.type === "pointerenter";
       resetTimer();
     }
-    bar.addEventListener("pointerenter", trackHover);
-    bar.addEventListener("pointerleave", trackHover);
-    bar.addEventListener("pointercancel", trackHover);
+    row.addEventListener("pointerenter", trackHover);
+    row.addEventListener("pointerleave", trackHover);
+    row.addEventListener("pointercancel", trackHover);
     current.addEventListener("click", () => {
       select((selected + 1) % choices.length);
       expand(true);
@@ -49,10 +55,22 @@
       select(index);
       expand(true);
     }));
-    bar.addEventListener("keydown", event => {
-      if (event.key === "Escape") expand(false);
-      else resetTimer();
+    openSearch.addEventListener("click", () => {
+      expand(false);
+      input.focus({ preventScroll: true });
     });
+    row.addEventListener("keydown", event => {
+      if (event.key === "Escape" && bar.classList.contains("is-expanded")) {
+        event.stopPropagation();
+        expand(false);
+      }
+    });
+    row.addEventListener("focusin", resetTimer);
+    function dismiss(event) {
+      if (!row.contains(event.target) && bar.classList.contains("is-expanded")) expand(false);
+    }
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("click", dismiss);
     const defaultIndex = choices.findIndex(choice => choice.dataset.choice === "all");
     select(defaultIndex);
     bar.hidden = false;
@@ -133,16 +151,9 @@
   }
 
   function setupArchive(input, entries, update) {
-    const toggle = document.querySelector("#archive-toggle");
     const dates = document.querySelector("#archive-dates");
     const years = new Map();
-    let browsingByChoice = false;
     const monthName = month => new Date(2000, month - 1, 1).toLocaleString("en-US", { month: "long" });
-
-    function setOpen(open) {
-      dates.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
-    }
 
     function makePeriod(parent, year, month) {
       const button = document.createElement("button");
@@ -155,7 +166,10 @@
         const { keywords } = parseQuery(input.value);
         const selected = button.getAttribute("aria-pressed") === "true";
         const date = selected ? (month ? String(year) : "") : label;
-        browsingByChoice = !date;
+        if (!date) {
+          dates.hidden = true;
+          input.focus({ preventScroll: true });
+        }
         input.value = [date, keywords].filter(Boolean).join(" ");
         update();
       });
@@ -189,26 +203,18 @@
       period.total = 0;
     }
 
-    toggle.hidden = !years.size;
-    toggle.addEventListener("click", () => {
-      browsingByChoice = dates.hidden;
-      setOpen(browsingByChoice);
-      update();
-    });
     input.closest(".search-box").addEventListener("keydown", event => {
       if (event.key === "Escape" && !dates.hidden) {
         event.preventDefault();
-        if (dates.contains(document.activeElement)) toggle.focus();
-        browsingByChoice = false;
-        setOpen(false);
+        if (dates.contains(document.activeElement)) input.focus();
+        dates.hidden = true;
         update();
       }
     });
 
     return {
       onSearch(search) {
-        if (!input.value.trim() || search.year) browsingByChoice = false;
-        setOpen(browsingByChoice || (!search.day && years.has(search.year)));
+        dates.hidden = Boolean(search.day) || !years.has(search.year);
       },
       get open() { return !dates.hidden; },
       render(search) {
