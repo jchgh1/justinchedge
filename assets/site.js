@@ -132,8 +132,9 @@
       }
       const position = (event.clientX - gesture.left) / gesture.width - .5;
       const slot = Math.max(0, Math.min(slots.length - 1, position));
-      moveTo(gesture.type === "touch" ? Math.round(slot) : slot);
-      return Math.round(slot);
+      // Follow the pointer continuously and snap to an option only on release.
+      moveTo(slot);
+      return slot;
     }
 
     bar.addEventListener("pointermove", drag);
@@ -142,7 +143,7 @@
       const slot = drag(event);
       gesture = null;
       bar.classList.remove("is-dragging");
-      if (dragged) confirm(slot);
+      if (dragged) confirm(Math.round(slot));
       else resetTimer();
     });
     function cancelDrag(event) {
