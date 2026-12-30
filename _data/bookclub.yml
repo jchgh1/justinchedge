@@ -15,14 +15,6 @@ current:
 # spanning Jan 1–Jun 30 or Jul 1–Dec 31. Leave null to hide it.
 long_read: null
 
-# Personal reads, separate from club selections. Use [] to hide the list.
-reading:
-  - title: The Complete Essays
-    author: Michel de Montaigne
-    note: I keep this one by my bed and dip in and out.
-  - title: Private Government
-    author: Elizabeth Anderson
-
 # File each book under its finishing month. For a Long Read, also add
 # from: "2026-01" with month: "2026-06", or from: "2026-07" with month: "2026-12".
 past:

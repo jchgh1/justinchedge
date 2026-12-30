@@ -269,7 +269,7 @@ p { margin: 0 0 18px; }
   margin-bottom: 30px;
 }
 .club-current h2, .club-current h2 + div { grid-column: 1 / -1; }
-.club-current h2, .club-reading h2 {
+.club-current h2 {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -279,7 +279,9 @@ p { margin: 0 0 18px; }
   font-size: 15px;
 }
 .club-current h2 span { color: var(--muted); font-size: 13px; }
-.club-current img { width: 100%; align-self: start; margin-top: 5px; }
+.club-current img { width: 100%; align-self: end; margin-top: 5px; }
+.club-current img + div { display: flex; flex-direction: column; justify-content: space-between; }
+.club-current img + div .club-meta { margin-bottom: -4px; }
 .club-current h3 { font-size: 23px; line-height: 1.2; }
 .club-current p { margin: 10px 0; font-size: 16px; line-height: 1.55; }
 .club-current .club-meta { margin: 0; color: #fff; font-weight: 500; font-size: 15px; line-height: 1.45; }
@@ -301,11 +303,6 @@ p { margin: 0 0 18px; }
 .club-dregs p { margin: 0; font-size: 15px; }
 .club-dregs p:first-child { color: var(--muted); margin-bottom: 6px; }
 .club-dregs .club-past { padding: 0; border: 0; }
-.club-reading { margin-top: 26px; }
-.club-reading h2 em, .club-reading p { color: var(--muted); font-size: 15px; }
-.club-reading ul { margin: 0; padding: 0; list-style: none; line-height: 1.45; }
-.club-reading li + li { margin-top: 10px; }
-.club-reading p { margin: 2px 0 0; }
 
 /* Books and quotes */
 .book-controls, .book-controls > div:not([hidden]) { display: flex; align-items: center; gap: 15px; }
@@ -405,18 +402,23 @@ button.quote-author-name:is(:focus-visible, :active, [aria-expanded=true]) { col
 @media (max-width: 480px) {
   .book-club-page .book-author { display: block; }
   .club-current .book-author { margin-top: 4px; }
-  .club-current { grid-template-columns: 34% minmax(0, 1fr) fit-content(40%); }
-  .club-current img { grid-area: 3 / 1; height: auto; margin-top: 3px; }
+  .club-current { grid-template-columns: min(34%, 124px) minmax(0, 1fr); }
+  .club-current img { grid-area: 3 / 1 / 5 / 2; height: auto; margin-top: 3px; }
   .club-current img + div { display: contents; }
-  .club-current img + div h3 { grid-area: 2 / 1 / 3 / 3; margin-bottom: 14px; }
-  .club-current img + div .club-meta { grid-area: 2 / 3; margin-bottom: 14px; justify-self: end; text-align: right; }
-  .club-current img + div p:not(.club-meta) { grid-area: 3 / 2 / 4 / -1; margin: 0; font-size: 15px; line-height: 1.45; }
+  .club-current img + div h3 { grid-area: 2 / 1 / 3 / -1; margin-bottom: 14px; }
+  .club-current img + div .club-meta { grid-area: 4 / 2; align-self: end; margin-top: 10px; }
+  .club-current img + div p:not(.club-meta) { grid-area: 3 / 2; margin: 0; font-size: clamp(14px, 3.85vw, 15px); line-height: 1.45; }
   .site-header, .container { padding-inline: 18px; }
   .site-header { font-size: 13px; }
   .corner-email { font-size: 11px; }
   .container { margin-top: 22px; }
   .expanding-filter { font-size: 13px; }
   .book-controls, .book-controls > div { gap: 10px; }
+}
+@media (max-width: 380px) {
+  .club-current { column-gap: 12px; }
+  .club-current img + div p:not(.club-meta) { line-height: 1.35; }
+  .club-current img + div .club-meta { margin-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .visit-cities::details-content, .visit-cities summary > :first-child,
