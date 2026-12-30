@@ -39,18 +39,31 @@ description: Current and past Jazz Club Book Club selections.
     {% endif %}
   {% endfor %}
   <section>
-    <ul class="club-past" aria-label="Past selections">
-      {% assign past = club.past | sort: 'month' | reverse %}
-      {% for book in past %}
-        <li>
-          <span><span class="book-title">{% include club-title.html book=book %}</span> <span class="book-author">by {{ book.author | escape }}{% if book.from %} <em class="long-read-mark">– Long Read</em>{% endif %}</span></span>
-          {% if book.from %}
-            <span class="article-date"><time datetime="{{ book.from }}">{{ book.from | append: '-01' | date: "%b" }}</time>–<time datetime="{{ book.month }}">{{ book.month | append: '-01' | date: "%b %Y" }}</time></span>
-          {% else %}
-            <time class="article-date" datetime="{{ book.month }}">{{ book.month | append: '-01' | date: "%B %Y" }}</time>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
+    {% include club-list.html books=club.past label="Past selections" %}
   </section>
+  <details class="club-dregs">
+    <summary>The Dregs of Jazz</summary>
+    <div>
+      <p><em>What we just couldn't finish</em></p>
+      {% if club.dregs.size > 0 %}
+        {% include club-list.html books=club.dregs label="Books we voted to stop reading" %}
+      {% else %}
+        <p>None yet.</p>
+      {% endif %}
+    </div>
+  </details>
+  {% if club.reading.size > 0 %}
+    <section class="club-reading">
+      <h2 class="feed-section-label">What I’m reading <em>Feel free to read along.</em></h2>
+      <ul>
+        {% for book in club.reading %}
+          <li>
+            <span class="book-title">{{ book.title | escape }}</span>
+            <span class="book-author">by {{ book.author | escape }}</span>
+            {% if book.note and book.note != empty %}<p>{{ book.note | escape }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
 </main>

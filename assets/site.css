@@ -239,19 +239,19 @@ p { margin: 0 0 18px; }
 .visit-current { margin-bottom: 30px; }
 .visit-current h2 { color: #fff; font-size: 19px; }
 .visit-current .visit-row { flex-wrap: wrap; gap: 4px 12px; }
-.visit-cities summary::-webkit-details-marker { display: none; }
-.visit-cities summary > :first-child { transition: color .2s ease; }
+.visit-cities summary::-webkit-details-marker, .club-dregs summary::-webkit-details-marker { display: none; }
+.visit-cities summary > :first-child, .club-dregs summary { transition: color .2s ease; }
 .visit-cities summary:is(:focus-visible, :active) > :first-child,
 .visit-cities[open] summary > :first-child { color: var(--blue); }
 .visit-cities p { margin: 0; min-height: 0; overflow: hidden; font-size: 15px; color: var(--muted); }
-.visit-cities::details-content {
+.visit-cities::details-content, .club-dregs::details-content {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   transition: grid-template-rows .28s ease, opacity .24s ease, padding-top .28s ease,
     content-visibility .28s allow-discrete;
 }
-.visit-cities[open]::details-content {
+.visit-cities[open]::details-content, .club-dregs[open]::details-content {
   grid-template-rows: 1fr;
   padding-top: 4px;
   opacity: 1;
@@ -269,7 +269,7 @@ p { margin: 0 0 18px; }
   margin-bottom: 30px;
 }
 .club-current h2, .club-current h2 + div { grid-column: 1 / -1; }
-.club-current h2 {
+.club-current h2, .club-reading h2 {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -289,6 +289,23 @@ p { margin: 0 0 18px; }
 .club-past li + li { margin-top: 9px; }
 .long-read-mark { color: var(--blue); font-size: 14px; font-style: italic; white-space: nowrap; }
 .club-past .article-date { margin-left: auto; white-space: nowrap; }
+.club-dregs { margin-top: 16px; }
+.club-dregs summary {
+  display: block;
+  width: fit-content;
+  padding-block: 4px;
+  font-size: 15px;
+}
+.club-dregs summary:is(:focus-visible, :active), .club-dregs[open] summary { color: var(--blue); }
+.club-dregs > div { min-height: 0; overflow: hidden; }
+.club-dregs p { margin: 0; font-size: 15px; }
+.club-dregs p:first-child { color: var(--muted); margin-bottom: 6px; }
+.club-dregs .club-past { padding: 0; border: 0; }
+.club-reading { margin-top: 26px; }
+.club-reading h2 em, .club-reading p { color: var(--muted); font-size: 15px; }
+.club-reading ul { margin: 0; padding: 0; list-style: none; line-height: 1.45; }
+.club-reading li + li { margin-top: 10px; }
+.club-reading p { margin: 2px 0 0; }
 
 /* Books and quotes */
 .book-controls, .book-controls > div:not([hidden]) { display: flex; align-items: center; gap: 15px; }
@@ -321,14 +338,14 @@ p { margin: 0 0 18px; }
 .book-year ~ .book-year { margin-top: 28px; }
 .book-author, .quote-author-name, summary, cite { color: var(--muted); }
 .book-author { font-size: 15px; text-decoration: none; }
-button.quote-author-name { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+button.quote-author-name, .club-dregs summary { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .book-entry:target .book-title, .quote-author-group:target > blockquote, .quote-author-group blockquote:target { color: var(--link); }
-.quote-author-group {
-  margin-bottom: 26px;
+.quote-author-group { margin-bottom: 26px; }
+.quote-author-group, .club-dregs {
   box-shadow: inset 2px 0 transparent;
   transition: padding-left .22s ease, box-shadow .22s ease;
 }
-.quote-author-group:has(.quote-author-name[aria-expanded="true"]) {
+.quote-author-group:has(.quote-author-name[aria-expanded="true"]), .club-dregs[open] {
   padding-left: 16px;
   box-shadow: inset 2px 0 var(--blue);
 }
@@ -373,7 +390,7 @@ button.quote-author-name:is(:focus-visible, :active, [aria-expanded=true]) { col
   a:hover, button:hover,
   #open-search:hover, #archive-dates button:hover,
   .expanding-filter-options button:hover,
-  .visit-cities summary:hover > :first-child,
+  .visit-cities summary:hover > :first-child, .club-dregs summary:hover,
   #book-sort:hover, #reading-filters button:hover,
   #reading-articles a:hover { color: var(--blue); }
   .site-header a:hover { color: var(--blue); text-decoration: underline; }
@@ -402,8 +419,9 @@ button.quote-author-name:is(:focus-visible, :active, [aria-expanded=true]) { col
   .book-controls, .book-controls > div { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .visit-cities::details-content, .visit-cities summary > :first-child { transition: none; }
-  .quote-author-group, .quote-extras { transition: none; }
+  .visit-cities::details-content, .visit-cities summary > :first-child,
+  .club-dregs::details-content, .club-dregs summary { transition: none; }
+  .quote-author-group, .quote-extras, .club-dregs { transition: none; }
   .filter-indicator, .expanding-filter button, .expanding-filter-options, .writing-tools {
     transition: none !important;
     animation: none !important;

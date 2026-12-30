@@ -1,0 +1,13 @@
+<ul class="club-past" aria-label="{{ include.label | escape }}">
+  {% assign books = include.books | sort: 'month' | reverse %}
+  {% for book in books %}
+    <li>
+      <span><span class="book-title">{% include club-title.html book=book %}</span> <span class="book-author">by {{ book.author | escape }}{% if book.from %} <em class="long-read-mark">– Long Read</em>{% endif %}</span></span>
+      {% if book.from %}
+        <span class="article-date"><time datetime="{{ book.from }}">{{ book.from | append: '-01' | date: "%b" }}</time>–<time datetime="{{ book.month }}">{{ book.month | append: '-01' | date: "%b %Y" }}</time></span>
+      {% else %}
+        <time class="article-date" datetime="{{ book.month }}">{{ book.month | append: '-01' | date: "%B %Y" }}</time>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

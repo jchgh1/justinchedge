@@ -1,29 +1,27 @@
 # Clear the fields under current to hide this section. Both dates count as reading days.
 current:
-  title: On the Road
-  author: Jack Kerouac
-  cover: "https://images.penguinrandomhouse.com/cover/9780143129509"
+  title: Island
+  author: Aldous Huxley
+  cover: "https://cdn.penguin.co.uk/dam-assets/books/9780099477778/9780099477778-jacket-large.jpg"
   description: >-
-    Sal Paradise heads west from New York, drawn to the restless Dean Moriarty.
-    Their trips across America take them from late-night jazz clubs to long stretches
-    of open highway, often on the last few dollars between them.
-  pages: 320
-  start: "2026-12-01"
-  end: "2026-12-31"
-
-# Use Jan 1–Jun 30 or Jul 1–Dec 31. Set long_read to null to hide it.
-long_read:
-  title: The Histories
-  author: Herodotus
-  edition: The Landmark Herodotus
-  cover: "https://images.penguinrandomhouse.com/cover/9781400031146"
-  description: >-
-    Why did the Greeks and Persians go to war? Herodotus follows that question
-    from the court of a wealthy Lydian king to the banks of the Nile, stopping
-    along the way to weigh the stories people tell him.
-  pages: 1024
+    Will Farnaby comes to Pala with an eye on the island’s oil. The more time
+    he spends with the people who live there, the harder it gets to imagine
+    handing their home over to the men who sent him.
+  pages: 304
   start: "2027-01-01"
-  end: "2027-06-30"
+  end: "2027-01-31"
+
+# To add a Long Read, use the same fields as current, with dates
+# spanning Jan 1–Jun 30 or Jul 1–Dec 31. Leave null to hide it.
+long_read: null
+
+# Personal reads, separate from club selections. Use [] to hide the list.
+reading:
+  - title: The Complete Essays
+    author: Michel de Montaigne
+    note: I keep this one by my bed and dip in and out.
+  - title: Private Government
+    author: Elizabeth Anderson
 
 # File each book under its finishing month. For a Long Read, also add
 # from: "2026-01" with month: "2026-06", or from: "2026-07" with month: "2026-12".
@@ -49,3 +47,7 @@ past:
   - month: "2026-01"
     title: The Old Man and the Sea
     author: Ernest Hemingway
+
+# The Dregs of Jazz. Replace [] with a list like past, using the month
+# the club voted to stop reading. Put the book here only, not in past.
+dregs: []
